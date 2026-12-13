@@ -2264,6 +2264,34 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   justify-content:space-between;font-size:var(--t-ui);letter-spacing:0;transition:background .3s var(--ease)}
 .pcta::before{display:none}
 .pcta:hover{background:var(--accent);color:#fff}
+
+/* ---- menu, softened: a white page, light type, hairlines ---- */
+.menu{background:#fff;color:var(--vind-text);clip-path:none;opacity:0;transform:translateY(-10px);
+  transition:opacity .5s var(--ease),transform .6s var(--ease-settle),visibility 0s .6s}
+.menu.open{opacity:1;transform:none;clip-path:none;transition:opacity .5s var(--ease),transform .6s var(--ease-settle),visibility 0s}
+.menu-in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.menu-search{border-bottom-color:var(--vind-20);margin-bottom:clamp(8px,2vh,22px)}
+.menu-search svg{color:var(--vind-text);opacity:.7}
+.menu-search input{color:var(--vind-text);font-size:clamp(16px,1.3vw,20px)}
+.menu-search input::placeholder{color:var(--vind-60)}
+.menu-search:focus-within{border-bottom-color:var(--vind-text)}
+.menu nav{justify-content:flex-start;align-items:stretch}
+.menu nav a{color:var(--vind-text);font-weight:300;font-size:clamp(24px,4.4vh,44px);letter-spacing:-.015em;line-height:1.1;
+  padding-block:clamp(9px,1.7vh,18px);border-bottom:1px solid var(--vind-20);align-items:center;width:100%}
+.menu nav a::after{content:"↖";margin-inline-start:auto;font-size:.5em;color:var(--accent);opacity:0;transform:translate(6px,6px);
+  transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.menu nav:hover a{opacity:.45}
+.menu nav:hover a:hover{opacity:1;color:var(--vind-text);transform:none}
+.menu nav a:hover::after{opacity:1;transform:none}
+.menu nav a:hover .mn-i{color:var(--accent)}
+.mn-i{color:var(--vind-60);font-size:12px}
+.menu-contact span{color:var(--vind-80)}
+.mn-pv{background:none;overflow:visible}
+.mn-pv figure{inset:auto;top:50%;left:50%;width:min(340px,78%);aspect-ratio:4/5;transform:translate(-50%,-52%)}
+.mn-pv img{filter:none}
+.mn-pv figcaption{inset-inline:0;bottom:auto;top:calc(100% + 14px);color:var(--vind-80);text-shadow:none;font-size:13px}
+.menu-close span,.menu-close span:after{background:var(--vind-text);height:1.5px}
+@media (max-width:860px){.menu nav a{font-size:clamp(24px,4.6vh,38px)}}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
