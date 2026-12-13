@@ -3793,7 +3793,6 @@ const VIEWS = {home:homeHTML, projects:projectsHTML, project:projectHTML, vision
 function renderMenu(){
   document.getElementById('menu').innerHTML = `
     <button class="menu-close" id="menu-close" type="button" aria-label="סגירת תפריט"><span></span></button>
-    <p class="menu-label">תפריט</p>
     <div class="menu-in">
       <nav>
         ${NAV.map(([label,page],i)=>`<a href="#/${page==='projects'?'projects':''}" ${page?`data-nav="${page}"`:'data-soon'}
