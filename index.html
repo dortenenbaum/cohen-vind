@@ -2154,6 +2154,10 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .jn-alumni{padding-block:clamp(40px,6vw,120px)}
 .jn-quote{font-weight:300;font-size:clamp(26px,3.3vw,60px);line-height:1.22;letter-spacing:-.015em;max-width:30ch;margin:0}
 @media (max-width:760px){.jn-row{grid-template-columns:44px minmax(0,1fr);}.jn-b{grid-column:2}}
+.mlbl{position:absolute;transform:translate(-50%,7px);z-index:1;pointer-events:none;white-space:nowrap;
+  font-size:clamp(11px,calc(var(--cw) * .0088),16px);letter-spacing:.02em;color:#5f5f5b;line-height:1}
+.mlbl.water{transform:translate(-50%,-50%);color:#8a96a0;font-style:italic;letter-spacing:.14em}
+.pj-map .mlbl{font-size:clamp(9px,calc(var(--cw) * .0075),13px)}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -2927,6 +2931,13 @@ const MAPFIT = {a:307.2807,b:-9904.8980,c:17176.3276,d:10545.8114,w:1738,h:883};
 const ZMAX = 14;
 const mercY = lat => Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180));
 const toXY = p => ({x:MAPFIT.a*p.lng+MAPFIT.b, y:MAPFIT.c*-mercY(p.lat)+MAPFIT.d});
+/* place names are drawn by the page, in Hebrew and in a grey that reads on the pale ground —
+   the baked-in labels of the base picture are white and fade out against it */
+const MAP_LABELS = [['חיפה',32.794,34.99],['עכו',32.93,35.08],['נצרת',32.70,35.30],['טבריה',32.79,35.53],['צפת',32.965,35.496],
+  ['חדרה',32.434,34.92],['נתניה',32.33,34.857],['תל אביב',32.085,34.78],['ירושלים',31.768,35.214],['אשדוד',31.80,34.655],
+  ['אשקלון',31.669,34.571],['באר שבע',31.253,34.791],['דימונה',31.07,35.03],['ים המלח',31.45,35.45],['הים התיכון',32.25,34.35]];
+const mapLabels = () => MAP_LABELS.map(([n,la,lo])=>{const c=toPx({lat:la,lng:lo});
+  return `<span class="mlbl${n.startsWith('ים')||n.startsWith('הים')?' water':''}" style="left:${c.x.toFixed(2)}%;top:${c.y.toFixed(2)}%">${n}</span>`}).join('');
 const toPx = p => { const c=toXY(p); return {x:c.x/MAPFIT.w*100, y:c.y/MAPFIT.h*100}; };
 
 /* zoom far enough that the group genuinely comes apart — at least three
@@ -3341,6 +3352,7 @@ function mapHTML(items,cls){
   return `<div class="mapbox rv${cls?' '+cls:''}" id="mapbox">
     <div class="mapstage" id="mapstage">
       <img class="base" src="assets/map_base.jpg" alt="מפת הפרויקטים" loading="lazy" draggable="false">
+      ${mapLabels()}
       ${clusterPins(items,state.zoom).map(marker).join('')}
     </div>
     ${sel?panel(sel):''}
@@ -5164,7 +5176,7 @@ function mountGoogle(box){
         {featureType:'road.arterial',elementType:'geometry',stylers:[{color:'#ffffff'}]},
         {featureType:'road.highway',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
         {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#dcdcd8'},{weight:.6}]},
-        {elementType:'labels.text.fill',stylers:[{color:'#8c8c88'}]},
+        {elementType:'labels.text.fill',stylers:[{color:'#5f5f5b'}]},
         {elementType:'labels.text.stroke',stylers:[{color:'#f3f3f1'},{weight:3}]}
       ]
     });
