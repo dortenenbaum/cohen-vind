@@ -1408,6 +1408,7 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .pin .cpin text{font-family:var(--face);font-weight:700;fill:#fff}
 .pin img{height:clamp(32px,calc(var(--cw) * .03),50px);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.pin img.off,.pin .cpin.off{filter:none}
 .pin:hover,.pin.sel{z-index:6;transform:translate(-50%,-100%) scale(calc(var(--pz,1) * 1.16))}
 .mapzoom{position:absolute;bottom:16px;right:16px;display:flex;gap:8px;z-index:8}
 .mapzoom button{width:40px;height:40px;border-radius:8px;background:var(--accent-050);color:var(--accent);
@@ -2320,6 +2321,19 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mf-c{font-size:11px;opacity:.45}
 .mf-reset{align-self:flex-start;margin-top:4px;color:var(--vind-80);text-decoration:underline;text-underline-offset:3px;font-size:13px}
 .mf-reset:hover{color:var(--accent)}
+/* ---- real map (Leaflet) ---- */
+#gmap.leaflet-container{background:#f3f3f1;font-family:var(--face);outline:0}
+.lf-base{filter:grayscale(1) brightness(1.04) contrast(.92)}
+.lf-lbl{filter:grayscale(1);opacity:.8}
+.lf-city{width:0;height:0;overflow:visible}
+.lf-city span{position:absolute;transform:translate(-50%,7px);white-space:nowrap;font-size:12px;color:#5f5f5b;text-shadow:0 0 3px #f3f3f1,0 0 3px #f3f3f1;pointer-events:none}
+.lf-city.water span{transform:translate(-50%,-50%);color:#8a96a0;font-style:italic;letter-spacing:.14em}
+.lf-zoomed .lf-city{display:none}
+.lf-pin{width:0!important;height:0!important;overflow:visible}
+.lf-pin .pin{left:0;top:0;animation:none}
+.lf-pin .pin:hover,.lf-pin .pin.sel{z-index:6}
+#gmap .leaflet-control-attribution{background:rgba(255,255,255,.7);color:var(--vind-60);font-size:10px;font-family:var(--face)}
+#gmap .leaflet-control-attribution a{color:inherit}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3555,12 +3569,12 @@ function marker(g){
       const p=g.items[0];
       return `<button class="pin${state.selected===p.id?' sel':''}" data-pin="${p.id}"
         style="left:${x}%;top:${y}%" aria-label="${esc(p.title)}, ${esc(p.place)}"
-        ><img src="${pinSrc(p,!p.demo)}" alt="" draggable="false"></button>`;
+        ><img${p.demo?' class="off"':''} src="${pinSrc(p,!p.demo)}" alt="" draggable="false"></button>`;
     }
     const n=g.items.length, fs=n>99?9:n>9?12:15;
     return `<button class="pin cluster" data-cluster="${x},${y}" data-ids="${g.items.map(p=>p.id).join(',')}"
       style="left:${x}%;top:${y}%" aria-label="${n} פרויקטים באזור הזה — לחצו כדי להתקרב">
-      <svg class="cpin" viewBox="-4 0 41 43" aria-hidden="true">
+      <svg class="cpin${g.items.some(p=>!p.demo)?'':' off'}" viewBox="-4 0 41 43" aria-hidden="true">
         <path d="M16.5 42C12 36.5 1.5 27.5 1.5 16.5a15 15 0 0 1 30 0c0 11-10.5 20-15 25.5z" fill="${g.items.some(p=>!p.demo)?'#E55429':'#BDBDBA'}"/>
         <text x="16.5" y="17" text-anchor="middle" dominant-baseline="middle" font-size="${fs}">${n}</text>
       </svg></button>`;
@@ -5441,7 +5455,7 @@ function wireIndexPreview(){
 }
 
 /* ---------- map: real Google map when a key is present, raster otherwise ---------- */
-let gmapLoaded=false, googleBlocked=false, gmapError='';
+let gmapLoaded=false, googleBlocked=false, gmapError='', leafBlocked=false, leafLoading=null;
 
 function mapKey(){
   if(GOOGLE_MAPS_KEY) return GOOGLE_MAPS_KEY;
@@ -5454,6 +5468,7 @@ function wireMap(){
   const note=document.getElementById('mapnote');
 
   if(mapKey() && !googleBlocked){ mountGoogle(box); return; }
+  if(!leafBlocked){ mountLeaflet(box); return; }
 
   if(note){
     note.hidden=false;
@@ -5511,6 +5526,88 @@ function wireMap(){
     clearTimeout(stage._rz); stage._rz=setTimeout(repaintPins,260);  /* re-cluster when the gesture settles */
   },{passive:false});
   stage._applyZoom=apply;
+}
+
+
+/* ---------- a real map with no key: Leaflet over OpenStreetMap-based light tiles ---------- */
+const TILES = 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png';
+const TILES_LBL = 'https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png';
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(leafLoading) return leafLoading;
+  leafLoading=new Promise((ok,no)=>{
+    const l=document.createElement('link'); l.rel='stylesheet'; l.href='assets/vendor/leaflet.css'; document.head.appendChild(l);
+    const sc=document.createElement('script'); sc.src='assets/vendor/leaflet.js'; sc.onload=()=>ok(); sc.onerror=()=>no(); document.head.appendChild(sc);
+  });
+  return leafLoading;
+}
+function mountLeaflet(box){
+  const host=box.querySelector('#gmap');
+  const note=box.querySelector('#mapnote');
+  const items = state.page==='projects' ? visible() : ALL.filter(p=>matches(p));
+  loadLeaflet().then(()=>{
+    if(!host.isConnected) return;
+    const stage=box.querySelector('#mapstage');
+    host.hidden=false; stage.style.visibility='hidden'; if(note) note.hidden=true;
+    const map=L.map(host,{zoomControl:false,attributionControl:false,zoomSnap:.5,zoomDelta:1,minZoom:7,maxZoom:17,
+      scrollWheelZoom:false,worldCopyJump:false});
+    host._lmap=map;
+    const attr=L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map);
+    attr.addAttribution('© OpenStreetMap · © CARTO');
+    let loaded=0, failed=0;
+    const base=L.tileLayer(TILES,{subdomains:'abcd',maxZoom:19,className:'lf-base'}).addTo(map);
+    base.on('tileload',()=>loaded++);
+    base.on('tileerror',()=>{ failed++; if(!loaded && failed>=4){ leafBlocked=true; map.remove(); host._lmap=null; host.hidden=true; stage.style.visibility=''; refresh(); } });
+    L.tileLayer(TILES_LBL,{subdomains:'abcd',maxZoom:19,minZoom:12,className:'lf-lbl'}).addTo(map);
+    /* Hebrew names for the cities, so the overview reads like the rest of the page */
+    const lblLayer=L.layerGroup().addTo(map);
+    MAP_LABELS.forEach(([n,la,lo])=>{
+      const water=n.startsWith('ים')||n.startsWith('הים');
+      L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'lf-city'+(water?' water':''),html:`<span>${n}</span>`,iconSize:[0,0]})}).addTo(lblLayer);
+    });
+    map.on('zoomend',()=>{ map.getContainer().classList.toggle('lf-zoomed',map.getZoom()>=11.5); });
+
+    const pins=L.layerGroup().addTo(map);
+    const pt=p=>map.latLngToContainerPoint([p.lat,p.lng]);
+    const paint=()=>{
+      pins.clearLayers();
+      const R=40, taken=new Array(items.length).fill(false);
+      items.forEach((a,i)=>{
+        if(taken[i]) return; taken[i]=true;
+        const g=[a], pa=pt(a);
+        items.forEach((b,j)=>{ if(taken[j]) return; const pb=pt(b); if(Math.hypot(pa.x-pb.x,pa.y-pb.y)<R){ taken[j]=true; g.push(b); } });
+        const lat=g.reduce((t,p)=>t+p.lat,0)/g.length, lng=g.reduce((t,p)=>t+p.lng,0)/g.length;
+        let html, anchorCls='';
+        if(g.length===1){
+          const p=g[0];
+          html=`<button class="pin${state.selected===p.id?' sel':''}" data-pin="${p.id}" aria-label="${esc(p.title)}, ${esc(p.place)}"><img${p.demo?' class="off"':''} src="${pinSrc(p,!p.demo)}" alt="" draggable="false"></button>`;
+        }else{
+          const n=g.length, fs=n>99?9:n>9?12:15, real=g.some(p=>!p.demo);
+          html=`<button class="pin cluster" data-lcl="${g.map(p=>p.id).join(',')}" aria-label="${n} פרויקטים באזור הזה">
+            <svg class="cpin${real?'':' off'}" viewBox="-4 0 41 43" aria-hidden="true"><path d="M16.5 42C12 36.5 1.5 27.5 1.5 16.5a15 15 0 0 1 30 0c0 11-10.5 20-15 25.5z" fill="${real?'#E55429':'#BDBDBA'}"/><text x="16.5" y="17" text-anchor="middle" dominant-baseline="middle" font-size="${fs}">${n}</text></svg></button>`;
+        }
+        L.marker([lat,lng],{keyboard:false,icon:L.divIcon({className:'lf-pin',html,iconSize:[0,0]})}).addTo(pins);
+      });
+    };
+    box.style.setProperty('--cw',box.clientWidth);
+    if(items.length>1){
+      const b=L.latLngBounds(items.map(p=>[p.lat,p.lng]));
+      map.fitBounds(b,{padding:[50,50],maxZoom:8.5});
+    }else map.setView([31.72,34.95],8);
+    paint();
+    map.on('zoomend moveend',paint);
+    map.on('click',()=>{ if(state.selected) selectProject(null); });
+    host._lpaint=paint;
+    /* ctrl/cmd + wheel zooms on the home page, plain wheel zooms on the map page */
+    box.addEventListener('wheel',e=>{
+      if(e.target.closest('.mappanel,.mf-panel')) return;
+      const content = state.page==='projects' && state.view==='map';
+      if(!content && !(e.ctrlKey||e.metaKey)) return;
+      e.preventDefault();
+      map.setZoom(map.getZoom()+(e.deltaY<0?.5:-.5),{animate:true});
+    },{passive:false});
+    setTimeout(()=>map.invalidateSize(),50);
+  }).catch(()=>{ leafBlocked=true; refresh(); });
 }
 
 function mountGoogle(box){
@@ -5649,6 +5746,13 @@ document.addEventListener('click',e=>{
   }
   const pin=t.closest('[data-pin]'); if(pin){ selectProject(Number(pin.dataset.pin)); return }
 
+  const lcl=t.closest('[data-lcl]');
+  if(lcl){
+    const lm=document.getElementById('gmap')?._lmap;
+    if(lm){ const ids=new Set(lcl.dataset.lcl.split(',').map(Number)); const mem=ALL.filter(p=>ids.has(p.id));
+      lm.fitBounds(L.latLngBounds(mem.map(p=>[p.lat,p.lng])),{padding:[90,90],maxZoom:15}); }
+    return;
+  }
   const cluster=t.closest('[data-cluster]');
   if(cluster){
     const [fx,fy]=cluster.dataset.cluster.split(',').map(v=>Number(v)/100);
@@ -5669,6 +5773,7 @@ document.addEventListener('click',e=>{
       /* the frame just changed size, so the clustering has to be redrawn
          against the new one */
       requestAnimationFrame(()=>{
+        const lm=document.getElementById('gmap')?._lmap; if(lm){ lm.invalidateSize(); return; }
         const st=document.getElementById('mapstage');
         if(st && st._applyZoom) st._applyZoom();
         repaintPins();
@@ -5681,6 +5786,7 @@ document.addEventListener('click',e=>{
   if(zoom){
     if(state.selected) return;            /* locked while the drawer is open */
     const dir=Number(zoom.dataset.zoom);
+    const lm=document.getElementById('gmap')?._lmap; if(lm){ dir>0?lm.zoomIn():lm.zoomOut(); return; }
     state.zoom=Math.min(ZMAX,Math.max(1,state.zoom*(dir>0?1.55:1/1.55)));
     const stage=document.getElementById('mapstage');
     if(stage && stage._applyZoom){ stage._applyZoom(); clearTimeout(stage._rp); stage._rp=setTimeout(repaintPins,480); }
