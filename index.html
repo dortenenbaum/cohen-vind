@@ -2595,6 +2595,16 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .tools .chip.on,.tools .chip[aria-expanded=true],.views .view-btn[aria-pressed="true"],.views .view-btn[aria-pressed="true"]:hover,.windex-head .sortable.on{color:var(--accent)}
 .views .view-btn:hover,.windex-head .sortable:hover{color:var(--accent)}
 .tools .chip .cnt{color:inherit}
+/* everything in the toolbar sits on one baseline */
+.tools{align-items:baseline}
+.tool-right{align-items:baseline}
+.tools .count{align-items:baseline}
+.tools .chip-holder{align-items:baseline}
+.tools .chip{align-items:baseline}
+.views{align-items:baseline}
+.views .view-btn{align-items:baseline}
+.views .view-btn svg{align-self:center}
+.tools .count .pcount,.tools .chip .cnt,.tools .chip .x{line-height:1.3}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
