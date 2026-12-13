@@ -2387,6 +2387,13 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   transition:background .22s var(--ease),color .22s var(--ease)}
 .mf-btn:hover,.mf-btn[aria-expanded=true]{background:var(--vind-text);color:#fff}
 .mf-ico{width:16px;height:16px;stroke-width:1.6}
+/* project panel button, clearer: firmer outline, larger arrow in the disc */
+.mappanel .pcta{height:54px;border-color:rgba(0,0,0,.38);font-weight:400;font-size:clamp(15px,1.05vw,17px);color:var(--vind-text)}
+.mappanel .pcta svg{width:38px;height:38px;padding:11px 8px;stroke-width:1.6}
+.mappanel .pcta svg *{stroke-width:1.6}
+.mappanel .pcta:hover{border-color:var(--vind-text)}
+/* a live map does not breathe in with the scroll: the frame is already at full measure, so the map never slides sideways */
+.mapdraw.live{--sf:1!important}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -5634,7 +5641,7 @@ function mountLeaflet(box){
     host.hidden=false; stage.style.visibility='hidden'; if(note) note.hidden=true;
     const map=L.map(host,{zoomControl:false,attributionControl:false,zoomSnap:.5,zoomDelta:1,minZoom:7,maxZoom:17,maxBounds:[[27.8,32.0],[35.0,39.5]],maxBoundsViscosity:1,
       scrollWheelZoom:false,worldCopyJump:false});
-    host._lmap=map;
+    host._lmap=map; box.classList.add('live');
     const attr=L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map);
     attr.addAttribution('© OpenStreetMap · © CARTO');
     /* base: vector geography shipped with the page (Natural Earth), so the map is real and
