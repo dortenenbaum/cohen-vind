@@ -2394,6 +2394,11 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mappanel .pcta:hover{border-color:var(--vind-text)}
 /* a live map does not breathe in with the scroll: the frame is already at full measure, so the map never slides sideways */
 .mapdraw.live{--sf:1!important}
+/* scale ring sized to the glyphs beside it, so the three marks read as one row */
+.card .marks,.shot-marks .marks{gap:16px}
+.card .mk.lt,.windex-row .mk.lt{width:calc(var(--mark-sz) * .86);height:calc(var(--mark-sz) * .86);box-shadow:inset 0 0 0 1.3px currentColor;
+  font-size:calc(var(--mark-sz) * .44);font-weight:500}
+.card .mk.lt.xl,.windex-row .mk.lt.xl{font-size:calc(var(--mark-sz) * .36);font-weight:600;letter-spacing:-.05em}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
