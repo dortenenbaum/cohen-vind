@@ -3907,7 +3907,7 @@ function articleHTML(){
 function newsHTML(){
   return `
   <section class="wrap page-head rv">
-    <h1 class="t-display">חדשות ועדכונים</h1>
+    <h1 class="t-display">חדשות ומאמרים</h1>
   </section>
 
   <section class="wrap sec" style="padding-top:clamp(12px,1.4vw,24px)">
@@ -3921,6 +3921,15 @@ function newsHTML(){
           ${n.credit?`<div class="ncredit t-micro">${esc(n.credit)}</div>`:''}
         </div>
       </article>`).join('')}
+      <a class="nitem nart rv" href="#/" data-nav="article">
+        <div class="nimgs n1"><span class="rv-img" style="display:block"><img src="assets/articles/kopel-1.jpg" alt="${esc(ART.title)}" loading="lazy"></span></div>
+        <div class="ntxt">
+          <div class="ndate t-micro">מאמר · ${esc(ART.author)}</div>
+          <h2 class="t-title">${esc(ART.title)}</h2>
+          <p class="t-body">${esc(ART.sub||'')}</p>
+          <span class="link-btn t-ui">${icon('i-arrow')}<span>לקריאת המאמר</span></span>
+        </div>
+      </a>
     </div>
   </section>`;
 }
@@ -4070,7 +4079,7 @@ function projectHTML(){
 /* ---------- menu ---------- */
 const NAV = [
   ['בית','home'],['פרויקטים','projects'],['החזון שלנו','vision'],['הצוות','team'],
-  ['אודות המשרד','about'],['קריירה','join'],['חדשות','news'],['מאמרים','article'],['צרו קשר',null]
+  ['אודות המשרד','about'],['קריירה','join'],['חדשות ומאמרים','news'],['צרו קשר',null]
 ];
 /* ---------- one person --------------------------------------------- */
 function cvHTML(){
@@ -4226,7 +4235,7 @@ function renderMenu(){
       </div>
     </div>`;
   const m=document.getElementById('menu');
-  const cur=Math.max(0,NAV.findIndex(n=>n[1]===state.page));
+  const cur=Math.max(0,NAV.findIndex(n=>n[1]===(state.page==='article'?'news':state.page)));
   const show=i=>{ m.querySelectorAll('.mn-pv figure').forEach(f=>f.classList.toggle('on',Number(f.dataset.pv)===i)); };
   show(cur);
   m.querySelectorAll('nav a').forEach(el=>{
