@@ -2124,6 +2124,17 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mk.lt{display:inline-grid;place-items:center;width:auto;min-width:var(--mark-sz);font-weight:600;
   font-size:calc(var(--mark-sz) * .68);letter-spacing:0;line-height:1;font-style:normal}
 .attr .mk.lt,.row dd .mk.lt,.opt .mk.lt{min-width:22px;font-size:15px}
+
+/* ---- map: a quieter ground, controls in the tag language ---- */
+.mapbox{background:#f3f3f1}
+.mapstage>img.base{filter:grayscale(1) brightness(1.22) contrast(.95)}
+.mapzoom button,.mapfull-btn,.mapfull-out,.mapsearch{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--vind-text);
+  box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:background .22s var(--ease),color .22s var(--ease)}
+.mapzoom button{font-size:22px;font-weight:300;color:var(--vind-text)}
+.mapzoom button:hover,.mapfull-btn:hover,.mapfull-out:hover{background:var(--vind-text);color:#fff}
+.mapsearch svg,.mapfull-btn svg{color:currentColor}
+.mapfull-btn{top:72px}
+.mapnote{background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.08);color:var(--vind-80)}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -5126,9 +5137,18 @@ function mountGoogle(box){
         {elementType:'labels.icon',stylers:[{visibility:'off'}]},
         {featureType:'poi',stylers:[{visibility:'off'}]},
         {featureType:'transit',stylers:[{visibility:'off'}]},
-        {elementType:'geometry',stylers:[{saturation:-90},{lightness:10}]},
-        {featureType:'water',elementType:'geometry',stylers:[{color:'#ededec'}]},
-        {featureType:'road',elementType:'geometry',stylers:[{color:'#ffffff'}]}
+        {featureType:'administrative',elementType:'geometry',stylers:[{visibility:'off'}]},
+        {featureType:'administrative.country',elementType:'labels',stylers:[{visibility:'off'}]},
+        {featureType:'administrative.neighborhood',stylers:[{visibility:'off'}]},
+        {featureType:'road',elementType:'labels',stylers:[{visibility:'off'}]},
+        {featureType:'landscape',elementType:'geometry',stylers:[{color:'#f3f3f1'}]},
+        {featureType:'water',elementType:'geometry',stylers:[{color:'#e4e6e8'}]},
+        {featureType:'road.local',elementType:'geometry',stylers:[{color:'#ffffff'}]},
+        {featureType:'road.arterial',elementType:'geometry',stylers:[{color:'#ffffff'}]},
+        {featureType:'road.highway',elementType:'geometry.fill',stylers:[{color:'#ffffff'}]},
+        {featureType:'road.highway',elementType:'geometry.stroke',stylers:[{color:'#dcdcd8'},{weight:.6}]},
+        {elementType:'labels.text.fill',stylers:[{color:'#8c8c88'}]},
+        {elementType:'labels.text.stroke',stylers:[{color:'#f3f3f1'},{weight:3}]}
       ]
     });
     const info=new google.maps.InfoWindow();
