@@ -2061,6 +2061,22 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   .cslide .shot,.cslide.career .shot{height:48vw}
   .tools{align-items:stretch}.tool-right,.views{width:100%}
 }
+
+/* ---- projects gallery, strip ---- */
+.strip-grid{display:flex;flex-direction:column;gap:clamp(28px,3.2vw,56px);margin-top:clamp(32px,5vh,56px)}
+.strip-row{display:flex;align-items:flex-start;gap:3px}
+.gi{position:relative;display:block;min-width:0;overflow:hidden;background:var(--vind-20);
+  flex:calc(var(--ar) * var(--k)) 1 0;aspect-ratio:var(--ar)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.gi:hover img{transform:scale(1.04)}
+.gi-cap{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;display:flex;flex-direction:column;gap:2px;color:#fff;
+  background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));opacity:0;transform:translateY(8px);
+  transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.gi-cap b{font-weight:400;font-size:clamp(15px,1.25vw,22px);line-height:1.2}
+.gi-cap small{font-size:12px;opacity:.85}
+.gi:hover .gi-cap,.gi:focus-visible .gi-cap{opacity:1;transform:none}
+@media (hover:none){.gi-cap{opacity:1;transform:none}}
+@media (max-width:760px){.strip-row{flex-wrap:wrap}.gi{flex:1 1 calc(50% - 3px);aspect-ratio:var(--ar)}}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3145,15 +3161,23 @@ function resultsHTML(){
   return gridHTML(items);
 }
 
+/* Snøhetta-style strip: pictures laid flush in rows, top-aligned, each with its
+   own height. A picture's share of the row is its proportion times --k, so the
+   row always fills the width and the heights fall out of that. */
+const STRIP_K = [.92,.66,1,.58,.8,.7,.96,.6];
 function gridHTML(items){
-  return `<div class="grid">${items.map(p=>`
-    <a class="card rv" href="#/projects" data-project="${p.id}" style="--ar:${cardAR(p)}">
-      <div class="shot rv-img"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"></div>
-      <div class="meta">
-        <h3>${esc(p.title)}</h3>
-        <div class="sub"><div class="cap">${esc(p.place)}</div>${marks(p)}</div>
-      </div>
-    </a>`).join('')}</div>`;
+  const sizes=[4,5,3,4], rows=[]; let i=0,r=0;
+  while(i<items.length){
+    const n=Math.min(sizes[r%sizes.length], items.length-i); const take=items.slice(i,i+n);
+    rows.push(`<div class="strip-row">${take.map((p,j)=>{
+      const ar=IMG_AR[p.img]||1.5, k=STRIP_K[(i+j+r)%STRIP_K.length];
+      return `<a class="gi rv" href="#/projects" data-project="${p.id}" style="--ar:${ar};--k:${k}">
+        <img src="${p.img}" alt="${esc(p.title)}" loading="lazy">
+        <span class="gi-cap"><b>${esc(p.title)}</b><small>${esc(p.place)} · ${esc(PLAN[p.plan].label)}</small></span>
+      </a>`}).join('')}</div>`);
+    i+=n; r++;
+  }
+  return `<div class="strip-grid">${rows.join('')}</div>`;
 }
 
 /* An index rather than a data table: five columns, hairline rules, and
