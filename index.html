@@ -3197,7 +3197,7 @@ const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 /* The icon and pin files get repainted in place and keep their names,
    so a browser that has seen them once will keep serving the old paint.
    Bump this whenever those assets change. */
-const ASSET_V = '15';
+const ASSET_V = '16';
 
 /* One family of marks: bare line shapes on a 24 grid, no discs. They take the
    colour of whatever they stand in, so the page decides when one turns orange. */
@@ -3551,13 +3551,13 @@ function marker(g){
       const p=g.items[0];
       return `<button class="pin${state.selected===p.id?' sel':''}" data-pin="${p.id}"
         style="left:${x}%;top:${y}%" aria-label="${esc(p.title)}, ${esc(p.place)}"
-        ><img src="${pinSrc(p)}" alt="" draggable="false"></button>`;
+        ><img src="${pinSrc(p,!p.demo)}" alt="" draggable="false"></button>`;
     }
     const n=g.items.length, fs=n>99?9:n>9?12:15;
     return `<button class="pin cluster" data-cluster="${x},${y}" data-ids="${g.items.map(p=>p.id).join(',')}"
       style="left:${x}%;top:${y}%" aria-label="${n} פרויקטים באזור הזה — לחצו כדי להתקרב">
       <svg class="cpin" viewBox="-4 0 41 43" aria-hidden="true">
-        <path d="M16.5 42C12 36.5 1.5 27.5 1.5 16.5a15 15 0 0 1 30 0c0 11-10.5 20-15 25.5z" fill="#E55429"/>
+        <path d="M16.5 42C12 36.5 1.5 27.5 1.5 16.5a15 15 0 0 1 30 0c0 11-10.5 20-15 25.5z" fill="${g.items.some(p=>!p.demo)?'#E55429':'#BDBDBA'}"/>
         <text x="16.5" y="17" text-anchor="middle" dominant-baseline="middle" font-size="${fs}">${n}</text>
       </svg></button>`;
   }
@@ -5547,7 +5547,7 @@ function mountGoogle(box){
       const pos={lat:p.lat,lng:p.lng};
       bounds.extend(pos);
       const m=new google.maps.Marker({position:pos,map,title:p.title,
-        icon:{url:pinSrc(p),scaledSize:new google.maps.Size(33,43),anchor:new google.maps.Point(16,43)}});
+        icon:{url:pinSrc(p,!p.demo),scaledSize:new google.maps.Size(33,43),anchor:new google.maps.Point(16,43)}});
       m.addListener('click',()=>{
         info.setContent(
           `<div style="direction:rtl;text-align:right;font-family:var(--face);max-width:270px;padding:2px 4px 6px">
