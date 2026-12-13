@@ -2237,6 +2237,33 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   .menu nav a{font-size:clamp(30px,6.4vh,52px)}
 }
 @media (prefers-reduced-motion:reduce){.menu,.menu.open{transition:opacity .2s}.menu{clip-path:none;opacity:0}.menu.open{opacity:1}}
+
+/* ---- map panel: a clean card, tags and a quiet spec list ---- */
+.mappanel{top:14px;bottom:14px;right:14px;height:auto;border-radius:16px;background:#fff;backdrop-filter:none;
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05)}
+.pinner{gap:20px;padding:14px 14px 26px}
+.pinner>.rv-img{border-radius:10px;overflow:hidden}
+.mappanel img.shot{aspect-ratio:16/10;border-radius:10px}
+.mappanel .head{gap:8px;padding-inline:8px}
+.mappanel h4{font-weight:300;font-size:clamp(26px,calc(var(--cw) * .0245),40px);line-height:1.12;letter-spacing:-.015em}
+.mappanel .place{font-size:var(--t-ui);color:var(--vind-80);letter-spacing:.2px}
+.pclose{top:24px;right:24px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--vind-text);
+  font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pclose:hover{background:var(--vind-text);color:#fff}
+.pchips{gap:8px;padding-inline:8px}
+.pchip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 12px;border-radius:999px;background:#f2f2f0;
+  font-size:13px;color:var(--vind-text);white-space:nowrap}
+.pchip .mk{width:18px;height:18px;color:var(--accent)}
+.pchip .mk.lt{min-width:18px;font-size:12px}
+.pspecs{margin:0;gap:0;padding-inline:8px;border-top:1px solid var(--vind-20)}
+.pspec{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;padding-block:12px;border-bottom:1px solid var(--vind-20);align-items:baseline}
+.pspec dt{font-size:12px;letter-spacing:.3px;color:var(--vind-80)}
+.pspec dd{margin:0;font-size:var(--pb);line-height:1.55;color:var(--vind-text)}
+.pdesc{padding-inline:8px;font-size:clamp(13px,.95vw,15px);line-height:1.7;color:var(--vind-80)}
+.pcta{align-self:stretch;margin:6px 8px 0;height:50px;padding:0 22px;border-radius:999px;background:var(--vind-text);border:0;
+  justify-content:space-between;font-size:var(--t-ui);letter-spacing:0;transition:background .3s var(--ease)}
+.pcta::before{display:none}
+.pcta:hover{background:var(--accent);color:#fff}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -2861,6 +2888,62 @@ const PROJECTS = [
 
 const P = PROJECTS.map((r,i)=>({id:i+1,...r,img:IMGS[i%IMGS.length],tall:i%4===1}));
 
+/* The earlier prototype's sample projects. They are placeholders — not the firm's work — kept
+   only so the map is as full as it was; they appear on the map and nowhere else, and carry
+   demo:true so they can be removed in one line when the real list is complete.
+   [year,title,place,plan,domain,size,units,client,status,region,img,lat,lng,tall] */
+const DEMO_RAW = [
+[2025,"בשורה תכנונית חדשה שממשיכה את העיר הלבנה","שדה דב, תל אביב","master","mixed","L",4200,"עיריית תל אביב-יפו, רשות מקרקעי ישראל","approved","center",4,32.05434,34.79196,1],
+[2025,"תוכנית הקו הכחול","הרכבת הקלה, ירושלים","exec","infra","L",0,"נתיבי תחבורה עירוניים, עיריית ירושלים","building","jlm",2,31.74565,35.19875,1],
+[2024,"יצירה של מרקם עירוני משולב, קהילה של אנשים עובדים","מתחם הרכבת, בני ציון","detailed","business","M",900,"קרסו נדל״ן, לוינסקי-עופר","approved","center",3,31.97231,34.82776,0],
+[2024,"שכונה חדשה על קו פרשת המים","שכונת הסנסן, צור הדסה","detailed","living","M",1200,"משרד הבינוי והשיכון, מ.א. מטה יהודה","building","jlm",0,31.69174,35.15645,0],
+[2023,"מרחב מסטרו הרוא״ה","רמת גן","detailed","renewal","L",2100,"הרשות להתחדשות עירונית, עיריית רמת גן","approved","center",1,32.00343,34.82125,1],
+[2025,"מתחם תקווה","חולון","master","renewal","M",1450,"הרשות להתחדשות עירונית, עיריית חולון","planning","center",4,31.99777,34.75616,0],
+[2023,"מבואות חולון","חולון","detailed","living","S",620,"עיריית חולון","approved","center",0,32.01475,34.76918,0],
+[2022,"דרום מערב כסיפה","כסיפה, הנגב","master","living","M",1800,"רשות הבדואים, משרד הבינוי והשיכון","planning","south",0,31.73431,34.86356,1],
+[2024,"ציר תעסוקה מטרופוליני","פתח תקווה","detailed","business","L",0,"עיריית פתח תקווה","building","center",3,32.12216,34.85379,0],
+[2022,"חידוש הלב ההיסטורי","העיר העתיקה, באר שבע","master","renewal","M",740,"עיריית באר שבע","done","south",2,31.33627,34.76918,1],
+[2025,"שכונת הגנים המזרחית","מודיעין","detailed","living","L",3100,"משרד הבינוי והשיכון","planning","center",4,31.90154,34.92213,0],
+[2023,"מתחם התחנה","נתניה","detailed","mixed","M",1650,"עיריית נתניה, רכבת ישראל","approved","shfela",1,32.32252,34.85379,0],
+[2021,"שער הכניסה לעיר","אור יהודה","master","mixed","M",980,"עיריית אור יהודה","done","center",3,32.02606,34.82125,0],
+[2024,"מסדרון תחבורה ירוק","כביש 471, מרכז","exec","infra","L",0,"נתיבי ישראל","building","center",2,32.04868,34.87657,1],
+[2022,"התחדשות רובע ג׳","אשדוד","master","renewal","L",2600,"הרשות להתחדשות עירונית, עיריית אשדוד","approved","shfela",0,31.85622,34.68131,0],
+[2025,"קריית מחקר ותעשייה","רחובות","detailed","business","M",0,"עיריית רחובות, מכון ויצמן","planning","shfela",3,31.94684,34.73338,0],
+[2023,"שכונת הפסגה","מעלה אדומים","detailed","living","M",1120,"משרד הבינוי והשיכון","building","jlm",4,31.74849,35.25408,0],
+[2024,"מתחם מגורים ומסחר ברחוב הראשי","קריית אונו","detailed","mixed","S",480,"עיריית קריית אונו","approved","center",1,32.03737,34.83752,0],
+[2021,"תוכנית אב לחוף הים","חיפה","master","mixed","L",0,"עיריית חיפה, חברת נמלי ישראל","done","north",2,32.73034,35.0458,1],
+[2023,"מתחם תעסוקה צפוני","קריית ביאליק","detailed","business","S",0,"עיריית קריית ביאליק","approved","north",3,32.764,35.05231,0],
+[2025,"התחדשות שכונת נווה עופר","תל אביב-יפו","master","renewal","L",3400,"הרשות להתחדשות עירונית, עיריית תל אביב-יפו","planning","center",4,32.03171,34.80172,0],
+[2022,"שכונה כפרית בגליל","כרמיאל","detailed","living","S",540,"משרד הבינוי והשיכון, עיריית כרמיאל","done","north",0,32.58149,35.15645,0],
+[2024,"תוכנית מתאר כוללנית","טירת כרמל","master","mixed","M",0,"מנהל התכנון, עיריית טירת כרמל","approved","north",1,32.65735,35.00675,0],
+[2023,"קו מים ראשי","מוביל ההר, ירושלים","exec","infra","M",0,"מקורות","building","jlm",2,31.76551,35.22154,0],
+[2025,"שכונת מגורים מוטת תחבורה","לוד","detailed","living","M",1350,"עיריית לוד, רשות מקרקעי ישראל","planning","shfela",4,31.9525,34.84728,0],
+[2021,"מתחם מוסדות ציבור","רמלה","detailed","mixed","S",0,"עיריית רמלה","done","shfela",3,31.92419,34.86356,0],
+[2024,"תוכנית אב לאזור התעשייה","ראש העין","master","business","M",0,"עיריית ראש העין","approved","center",1,32.11086,34.90261,1],
+[2022,"התחדשות רחוב הרצל","חדרה","master","renewal","M",890,"עיריית חדרה","approved","shfela",0,32.43239,34.90261,0],
+[2025,"קריית ספורט ונופש","ראשון לציון","detailed","mixed","L",0,"עיריית ראשון לציון","planning","center",2,31.95816,34.80172,0],
+[2023,"שכונת מגורים במדבר","ירוחם","detailed","living","S",420,"משרד הבינוי והשיכון","building","south",0,30.87358,34.90586,0],
+[2024,"מתחם תחנת רכבת","כפר סבא","detailed","mixed","M",1080,"עיריית כפר סבא, רכבת ישראל","approved","center",4,32.16735,34.84078,0],
+[2021,"תוכנית מתאר","מצפה רמון","master","mixed","S",0,"מנהל התכנון, מ.מ. מצפה רמון","done","south",2,30.80484,34.88308,1],
+[2025,"קמפוס אקדמי","אריאל","detailed","business","M",0,"אוניברסיטת אריאל","planning","center",3,32.05999,34.9677,0],
+[2023,"התחדשות מתחם נווה שאנן","תל אביב-יפו","master","renewal","L",2250,"הרשות להתחדשות עירונית","approved","center",1,32.04303,34.79521,0],
+[2024,"מסילת רכבת מזרחית","עמק חפר","exec","infra","L",0,"רכבת ישראל","building","shfela",2,32.25767,34.87657,0],
+[2022,"שכונת מגורים חדשה","בית שמש","detailed","living","L",2900,"משרד הבינוי והשיכון, עיריית בית שמש","approved","jlm",0,31.73431,35.07509,0],
+[2025,"מרכז עירוני מתחדש","יבנה","master","renewal","M",1240,"עיריית יבנה","planning","shfela",4,31.87605,34.70735,0],
+[2023,"אזור תעסוקה ולוגיסטיקה","קריית גת","detailed","business","M",0,"עיריית קריית גת","building","south",3,31.63496,34.80498,0],
+[2024,"שכונת מגורים ותעסוקה","נצרת","detailed","mixed","M",960,"עיריית נצרת","approved","north",1,32.3817,35.2736,0],
+[2021,"תוכנית אב לאגן ההיסטורי","עכו","master","mixed","M",0,"עיריית עכו, רשות העתיקות","done","north",2,32.82009,35.01,0],
+[2025,"שדרוג צירי תחבורה","גוש דן","exec","infra","L",0,"נת״ע","building","center",3,32.06564,34.81149,0],
+[2023,"מתחם מגורים להשכרה","הרצליה","detailed","living","S",360,"עיריית הרצליה","approved","center",0,32.12216,34.80498,0],
+[2024,"התחדשות שכונת רמת אליהו","ראשון לציון","master","renewal","L",2800,"הרשות להתחדשות עירונית","planning","center",4,31.94684,34.79196,0],
+[2022,"מרכז תחבורה משולב","אשקלון","detailed","infra","M",0,"עיריית אשקלון, רכבת ישראל","done","south",2,31.72012,34.64551,0],
+[2025,"שכונת מגורים ירוקה","עפולה","detailed","living","M",1480,"משרד הבינוי והשיכון","planning","north",1,32.55338,35.13041,0]
+];
+const DEMO = DEMO_RAW.map((r,i)=>({id:100+i,demo:true,year:r[0],title:r[1],place:r[2],plan:r[3],domain:r[4],size:r[5],
+  units:r[6],client:r[7],status:r[8],region:r[9],img:IMGS[r[10]%IMGS.length],lat:r[11],lng:r[12],tall:!!r[13],
+  prog:[],partners:[],team:'',desc:[],blurb:'פרויקט להדגמה'}));
+const ALL = [...P,...DEMO];
+
 /* "אושר ב-12.2025" says more than "מאושר"; fall back to the plain label */
 const statusText = p => (p.statusNote && /\d/.test(p.statusNote)) ? p.statusNote : STATUS[p.status].label;
 /* the first paragraph, cut at a sentence end — for the map panel and the vision gallery */
@@ -3080,9 +3163,10 @@ const matches = (p,skip) =>
 
 const RECENT_N = 15;
 /* the base set every filter and counter works on */
-const pool = () => state.recent
-  ? [...P].sort((a,b)=>b.year-a.year||b.id-a.id).slice(0,RECENT_N)
-  : P;
+const pool = () => {
+  const base = state.view==='map' ? ALL : P;
+  return state.recent ? [...base].sort((a,b)=>b.year-a.year||b.id-a.id).slice(0,RECENT_N) : base;
+};
 
 function visible(){
   const by = {
@@ -3269,10 +3353,10 @@ function homeHTML(){
     <div class="lede leads rv">
       <div class="lede-in">
         <a class="lede-label" href="#/projects" data-nav="projects" data-view="map"><span class="u">אנחנו על המפה${icon('i-chevron')}</span></a>
-        <p class="lede-body">${P.length} פרויקטים נבחרים ברחבי הארץ. בחרו פרויקט על המפה לפרטים נוספים</p>
+        <p class="lede-body">${ALL.length} פרויקטים נבחרים ברחבי הארץ. בחרו פרויקט על המפה לפרטים נוספים</p>
       </div>
     </div>
-    ${mapHTML(P,'mapdraw')}
+    ${mapHTML(ALL,'mapdraw')}
   </section>
   </div>
 
@@ -3381,12 +3465,13 @@ function listHTML(items){
 const pinSrc = (p,on=true)=>`assets/pins/${p.plan}-${p.size==='XL'?'L':p.size}${on?'':'-off'}.svg?v=${ASSET_V}`;
 
 function spec(p){
-    return `<div class="pspecs">
-      <div><b>המזמין:</b> ${esc(p.client)}</div>
-      <div><b>מיקום:</b> ${esc(p.place)}</div>
-      ${p.prog.length?`<div><b>פרוגרמה:</b> ${esc(p.prog.join(', '))}</div>`:''}
-      ${p.team?`<div><b>צוות התכנון:</b> ${esc(p.team)}</div>`:''}
-    </div>`;
+    const row=(k,v)=>`<div class="pspec"><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+    return `<dl class="pspecs">
+      ${row('מזמין',p.client)}
+      ${row('מיקום',p.place)}
+      ${p.prog.length?row('פרוגרמה',p.prog.join(', ')):''}
+      ${p.team?row('צוות התכנון',p.team):''}
+    </dl>`;
 }
 const panel = p => `<aside class="mappanel rv">
       <button class="pclose" data-pin-close aria-label="סגירה">✕</button>
@@ -3397,14 +3482,14 @@ const panel = p => `<aside class="mappanel rv">
           <div class="place">${esc(p.place)}, ישראל</div>
         </div>
         <div class="pchips">
-          ${wxIco(PLAN[p.plan].label, av(p.plan))}
-          ${wxIco(SIZE[p.size].label, av(null,p.size))}
-          ${wxIco(DOMAIN[p.domain].label, av(p.domain))}
-          ${wxIco(statusText(p), av('approved'))}
+          <span class="pchip">${av(p.plan)}${esc(PLAN[p.plan].label)}</span>
+          <span class="pchip">${av(p.domain)}${esc(DOMAIN[p.domain].label)}</span>
+          <span class="pchip">${av(null,p.size)}${esc(SIZE[p.size].label)}</span>
+          <span class="pchip">${av('approved')}${esc(statusText(p))}</span>
         </div>
         ${spec(p)}
         <p class="pdesc">${esc(shortDesc(p))}</p>
-        <a class="pcta" href="#/projects" data-project="${p.id}">${icon('i-arrow')}<span>לעמוד הפרויקט</span></a>
+        ${p.demo?'':`<a class="pcta" href="#/projects" data-project="${p.id}">${icon('i-arrow')}<span>לעמוד הפרויקט</span></a>`}
       </div></div>
     </aside>`;
 
@@ -3430,7 +3515,7 @@ function mapHTML(items,cls){
 
   return `<div class="mapbox rv${cls?' '+cls:''}" id="mapbox">
     <div class="mapstage" id="mapstage">
-      <img class="base" src="assets/map_base.jpg" alt="מפת הפרויקטים" loading="lazy" draggable="false">
+      <img class="base" src="assets/map_base_clean.jpg" alt="מפת הפרויקטים" loading="lazy" draggable="false">
       ${mapLabels()}
       ${clusterPins(items,state.zoom).map(marker).join('')}
     </div>
@@ -3821,7 +3906,7 @@ function pjMap(p){
      closing in on the project never moves it off the middle */
   return `<div class="pj-map" id="pj-map">
     <div class="pj-stage">
-      <img class="base" src="assets/map_base.jpg" alt="" loading="lazy"
+      <img class="base" src="assets/map_base_clean.jpg" alt="" loading="lazy"
         style="left:${(50-c.x*PJ_ZX).toFixed(2)}%;top:${(50-c.y*PJ_ZY).toFixed(2)}%">
       <button class="pin" style="left:50%;top:50%"
         aria-label="${esc(p.title)}, ${esc(p.place)}"><img src="${pinSrc(p)}" alt=""></button>
@@ -4257,9 +4342,10 @@ function repaintPins(){
 /* changing view rebuilds only the results — the plan pills and filter row stay
    exactly as they are, with no re-animation */
 function setView(v){
+  const poolChanged=(v==='map')!==(state.view==='map');   /* the map shows the full sample set, the other views the real list */
   state.view=v; state.selected=null; state.zoom=1; state.pan={x:0,y:0};
   const holder=document.getElementById('results');
-  if(!holder){ refresh(true); return; }
+  if(!holder||poolChanged){ refresh(true); return; }
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
   holder.classList.remove('fade');
   holder.innerHTML=resultsHTML();
@@ -4283,7 +4369,7 @@ function selectProject(id){
     setTimeout(()=>open.remove(),500);
   }
   box.querySelectorAll('.pin').forEach(b=>b.classList.toggle('sel', Number(b.dataset.pin)===id));
-  const p=id && P.find(x=>x.id===id);
+  const p=id && ALL.find(x=>x.id===id);
   box.classList.toggle('panel-open', !!p);
   if(p) box.querySelector('#mapstage').insertAdjacentHTML('afterend', panel(p));
 }
@@ -5481,7 +5567,7 @@ document.addEventListener('click',e=>{
   if(cluster){
     const [fx,fy]=cluster.dataset.cluster.split(',').map(v=>Number(v)/100);
     const ids=new Set((cluster.dataset.ids||'').split(',').map(Number));
-    const members=P.filter(p=>ids.has(p.id));
+    const members=ALL.filter(p=>ids.has(p.id));
     state.zoom = members.length>1 ? zoomToSplit(members,state.zoom) : Math.min(ZMAX,state.zoom*1.6);
     const stage=document.getElementById('mapstage');
     if(stage && stage._panTo){ stage._panTo(fx,fy); clearTimeout(stage._rp); stage._rp=setTimeout(repaintPins,480); }
