@@ -1404,10 +1404,10 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   z-index:2;line-height:0;transition:filter .18s var(--ease),transform .18s var(--ease)}
 .pin{animation:pinPop .3s var(--ease) both}
 @keyframes pinPop{from{opacity:0}to{opacity:1}}
-.pin .cpin{display:block;height:clamp(34px,calc(var(--cw) * .032),52px);width:auto;
+.pin .cpin{display:block;height:clamp(26px,calc(var(--cw) * .02474),43px);width:auto;
   filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .pin .cpin text{font-family:var(--face);font-weight:700;fill:#E55429}
-.pin img{height:clamp(34px,calc(var(--cw) * .032),52px);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.pin img{height:clamp(26px,calc(var(--cw) * .02474),43px);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .pin:hover,.pin.sel{z-index:6;transform:translate(-50%,-100%) scale(calc(var(--pz,1) * 1.16))}
 .mapzoom{position:absolute;bottom:16px;right:16px;display:flex;gap:8px;z-index:8}
 .mapzoom button{width:40px;height:40px;border-radius:8px;background:var(--accent-050);color:var(--accent);
@@ -2939,7 +2939,7 @@ const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 /* The icon and pin files get repainted in place and keep their names,
    so a browser that has seen them once will keep serving the old paint.
    Bump this whenever those assets change. */
-const ASSET_V = '8';
+const ASSET_V = '7';
 
 /* One family of marks: bare line shapes on a 24 grid, no discs. They take the
    colour of whatever they stand in, so the page decides when one turns orange. */
@@ -3292,14 +3292,13 @@ function marker(g){
         style="left:${x}%;top:${y}%" aria-label="${esc(p.title)}, ${esc(p.place)}"
         ><img src="${pinSrc(p)}" alt="" draggable="false"></button>`;
     }
-    const n=g.items.length, fs=n>99?9:n>9?12:15;
+    const n=g.items.length, fs=n>99?8.4:n>9?10:12.5;
     return `<button class="pin cluster" data-cluster="${x},${y}" data-ids="${g.items.map(p=>p.id).join(',')}"
       style="left:${x}%;top:${y}%" aria-label="${n} פרויקטים באזור הזה — לחצו כדי להתקרב">
-      <svg class="cpin" viewBox="0 0 33 43" aria-hidden="true">
-        <path d="M16.5 31v10" stroke="#E55429" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="16.5" cy="42" r="1.2" fill="#E55429"/>
-        <circle cx="16.5" cy="16.5" r="14.2" fill="#fff" stroke="#E55429" stroke-width="1.6"/>
-        <text x="16.5" y="17" text-anchor="middle" dominant-baseline="middle" font-size="${fs}">${n}</text>
+      <svg class="cpin" viewBox="0 0 29 38" aria-hidden="true">
+        <circle cx="14.0008" cy="14.2361" r="11.2" fill="#FBE7E1"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1271 0C21.9284 0 28.2542 6.38858 28.2542 14.2736C28.2542 16.8217 27.3804 19.5948 25.9938 22.3679C24.6125 25.1305 22.7603 27.8251 20.8924 30.2058C19.0245 32.5812 17.1565 34.6166 15.7491 36.0554C15.0846 36.7356 14.5247 37.285 14.1218 37.6722C13.719 37.285 13.1591 36.7356 12.4946 36.0554C11.0924 34.6113 9.21923 32.576 7.35131 30.2058C5.4834 27.8251 3.63118 25.1305 2.24987 22.3679C0.873786 19.5948 0 16.8165 0 14.2736C0 6.38858 6.32579 0 14.1271 0ZM14.1271 5.81303C9.50177 5.81303 5.75548 9.60118 5.75548 14.2683C5.75548 18.9355 9.50177 22.7237 14.1271 22.7237C18.7524 22.7237 22.4987 18.9407 22.4987 14.2683C22.4987 9.59595 18.7524 5.81303 14.1271 5.81303Z" fill="#E55429"/>
+        <text x="14.1" y="14.6" text-anchor="middle" dominant-baseline="middle" font-size="${fs}">${n}</text>
       </svg></button>`;
   }
 
