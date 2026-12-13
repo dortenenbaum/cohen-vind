@@ -2155,9 +2155,9 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .jn-alumni{padding-block:clamp(40px,6vw,120px)}
 .jn-quote{font-weight:300;font-size:clamp(26px,3.3vw,60px);line-height:1.22;letter-spacing:-.015em;max-width:30ch;margin:0}
 @media (max-width:760px){.jn-row{grid-template-columns:44px minmax(0,1fr);}.jn-b{grid-column:2}}
-.mlbl{position:absolute;transform:translate(-50%,7px);z-index:1;pointer-events:none;white-space:nowrap;
+.mlbl{position:absolute;transform-origin:0 0;transform:scale(var(--pz,1)) translate(-50%,7px);z-index:1;pointer-events:none;white-space:nowrap;
   font-size:clamp(11px,calc(var(--cw) * .0088),16px);letter-spacing:.02em;color:#5f5f5b;line-height:1}
-.mlbl.water{transform:translate(-50%,-50%);color:#8a96a0;font-style:italic;letter-spacing:.14em}
+.mlbl.water{transform:scale(var(--pz,1)) translate(-50%,-50%);color:#8a96a0;font-style:italic;letter-spacing:.14em}
 .pj-map .mlbl{font-size:clamp(9px,calc(var(--cw) * .0075),13px)}
 
 /* ---- search ---- */
