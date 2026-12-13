@@ -2297,6 +2297,25 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mn-pv figcaption{inset-inline:0;bottom:auto;top:calc(100% + 14px);color:var(--vind-80);text-shadow:none;font-size:13px}
 .menu-close span,.menu-close span:after{background:var(--vind-text);height:1.5px}
 @media (max-width:860px){.menu nav a{font-size:clamp(24px,4.6vh,38px)}}
+/* ---- filter menu inside the home map ---- */
+.mf-wrap{position:absolute;top:14px;left:14px;z-index:12}
+.mf-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--vind-text);
+  box-shadow:0 2px 10px rgba(0,0,0,.12);transition:background .25s var(--ease),color .25s var(--ease)}
+.mf-btn:hover,.mf-btn[aria-expanded=true]{background:var(--vind-text);color:#fff}
+.mf-ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.mf-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;display:inline-grid;place-items:center}
+.mf-panel{position:absolute;top:calc(100% + 10px);left:0;width:min(340px,calc(100vw - 56px));padding:18px 18px 14px;border-radius:16px;
+  background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);display:none;flex-direction:column;gap:16px;max-height:min(70vh,560px);overflow:auto}
+.mf-panel.open{display:flex;animation:popIn .2s var(--ease)}
+.mf-t{color:var(--vind-60);margin-bottom:8px}
+.mf-opts{display:flex;flex-wrap:wrap;gap:6px}
+.mf-o{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;background:#f2f2f0;color:var(--vind-text);font-size:13px;
+  transition:background .2s var(--ease),color .2s var(--ease)}
+.mf-o .mk{width:15px;height:15px}
+.mf-o:hover{background:#e6e6e3}
+.mf-o[aria-pressed=true]{background:var(--vind-text);color:#fff}
+.mf-c{font-size:11px;opacity:.55}
+.mf-reset{align-self:flex-start;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:13px}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3389,7 +3408,7 @@ function homeHTML(){
         <p class="lede-body">${ALL.length} פרויקטים נבחרים ברחבי הארץ. בחרו פרויקט על המפה לפרטים נוספים</p>
       </div>
     </div>
-    ${mapHTML(ALL,'mapdraw')}
+    ${mapHTML(ALL.filter(p=>matches(p)),'mapdraw')}
   </section>
   </div>
 
@@ -3543,6 +3562,24 @@ function marker(g){
       </svg></button>`;
   }
 
+/* the filter menu that lives inside the home map: one button, one panel */
+function mapFilterHTML(){
+  const n=nFilters(), cnt=(g,v)=>ALL.filter(p=>p[g]===v&&matches(p,g)).length;
+  return `<div class="mf-wrap">
+    <button class="mf-btn t-ui${n?' on':''}" data-mfp aria-expanded="${!!state.mfOpen}">
+      <svg class="mf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6.5 12h11M10 18h4"/></svg>
+      <span>סינון</span>${n?`<span class="mf-n">${n}</span>`:''}
+    </button>
+    <div class="mf-panel${state.mfOpen?' open':''}" role="dialog" aria-label="סינון פרויקטים">
+      ${FILTERS.map(f=>`<div class="mf-grp"><div class="mf-t t-micro">${f.label}</div><div class="mf-opts">
+        ${Object.entries(f.dict).map(([k,v])=>`<button class="mf-o t-ui" data-filter="${f.key}" data-val="${k}" aria-pressed="${state.f[f.key].includes(k)}">
+          ${f.icons==='glyph'?av(k):f.icons==='letter'?av(null,k):''}<span>${v.label}</span><span class="mf-c">${cnt(f.key,k)}</span></button>`).join('')}
+      </div></div>`).join('')}
+      ${n?`<button class="mf-reset t-ui" id="reset">ניקוי סינון</button>`:''}
+    </div>
+  </div>`;
+}
+
 function mapHTML(items,cls){
   const sel = state.selected ? items.find(p=>p.id===state.selected) : null;
 
@@ -3554,6 +3591,7 @@ function mapHTML(items,cls){
     </div>
     ${sel?panel(sel):''}
     <div id="gmap" hidden></div>
+    ${cls==='mapdraw'?mapFilterHTML():''}
     <div class="mapsearch">${icon('i-search')}</div>
     <div class="mapzoom" id="mapzoom">
       <button data-zoom="1" aria-label="התקרבות">+</button>
@@ -5091,7 +5129,8 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.classList.contains('op
 burger.addEventListener('click',()=> burger.getAttribute('aria-expanded')==='true'?closeMenu():openMenu());
 
 const closePops = except => document.querySelectorAll('.pop.open').forEach(p=>{if(p!==except)p.classList.remove('open')});
-document.addEventListener('click',e=>{ if(!e.target.closest('.chip-holder')) closePops(); });
+document.addEventListener('click',e=>{ if(!e.target.closest('.chip-holder')) closePops();
+  if(state.mfOpen && !e.target.closest('.mf-wrap') && !e.target.closest('[data-filter]')){ state.mfOpen=false; document.querySelector('.mf-panel')?.classList.remove('open'); document.querySelector('[data-mfp]')?.setAttribute('aria-expanded','false'); } });
 
 /* the hero film plays once and then holds its last frame */
 let filmPlayed=false, veilDone=false, filmStill='';
@@ -5573,6 +5612,7 @@ document.addEventListener('click',e=>{
   const clear=t.closest('[data-clear]');
   if(clear){e.preventDefault();e.stopPropagation();state.f[clear.dataset.clear]=[];refresh();return}
 
+  if(t.closest('[data-mfp]')){ state.mfOpen=!state.mfOpen; document.querySelector('.mf-panel')?.classList.toggle('open',state.mfOpen); t.closest('[data-mfp]').setAttribute('aria-expanded',state.mfOpen); return }
   const pop=t.closest('[data-pop]');
   if(pop){const panel=pop.parentElement.querySelector('.pop');const open=!panel.classList.contains('open');closePops(panel);panel.classList.toggle('open',open);return}
 
