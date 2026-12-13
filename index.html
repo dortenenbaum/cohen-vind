@@ -1189,6 +1189,17 @@ img.icoimg.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
 .grid{--gap:20px;--rowgap:clamp(52px,5.2vw,92px);--gh:clamp(225px,24vw,408px);
   display:flex;flex-wrap:wrap;gap:var(--rowgap) var(--gap);align-items:flex-start;
   margin-top:clamp(40px,6vh,64px)}
+/* Gallery, AAT-style: three columns, staggered down by column so the
+   rows never line up, a big plate and a quiet caption. Pictures keep their own
+   proportion from cardAR. */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rowgap) clamp(20px,2.4vw,44px);align-items:start}
+.grid .card{flex:none}
+.grid .card:nth-child(3n+2){margin-top:clamp(50px,7vw,130px)}
+.grid .card:nth-child(3n){margin-top:clamp(20px,3vw,60px)}
+.grid .card .meta{margin-top:16px;gap:6px}
+.grid .card h3{font-size:var(--t-title);font-weight:300;letter-spacing:.01em}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-child(3n),.grid .card:nth-child(3n+2){margin-top:0}.grid .card:nth-child(even){margin-top:clamp(40px,8vw,90px)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.grid .card:nth-child(even){margin-top:0}}
 .view-map{margin-top:clamp(40px,6vh,64px)}
 /* The map on the projects page is given the same two rules as the one at
    home: the page's container decides its width, and its height stops at
@@ -2205,7 +2216,7 @@ const IMG_AR = {
    pattern instead, keyed to the project so it never moves between renders;
    the wide steps are the files' real ratios and the upright ones crop into
    the same plate. When the photographs arrive, return this to IMG_AR. */
-const AR_RHYTHM = [1.502, 0.66, 0.70, 1.792, 1.283, 0.68, 1.627, 1.729, 0.66];
+const AR_RHYTHM = [1.502, 0.80, 1.283, 1.0, 1.627, 0.85, 1.729, 1.1];
 const cardAR = p => AR_RHYTHM[p.id % AR_RHYTHM.length];
 
 /* ---- projects: from "טבלת משימות וטבלת תוכן פרויקטים.xlsx" (עירד).
