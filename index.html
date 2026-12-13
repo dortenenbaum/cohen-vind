@@ -2066,6 +2066,23 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   .cslide .shot,.cslide.career .shot{height:48vw}
   .tools{align-items:stretch}.tool-right,.views{width:100%}
 }
+
+/* ---- home: selected projects as a flush strip (Snøhetta) ---- */
+.hstrip{width:var(--vw,100vw);margin-inline:calc(50% - var(--vw,100vw) / 2);margin-top:clamp(28px,4vw,64px);
+  overflow-x:auto;scrollbar-width:none;cursor:grab}
+.hstrip::-webkit-scrollbar{display:none}
+.hstrip.dragging{cursor:grabbing;user-select:none}
+.hstrip-track{display:flex;align-items:flex-start;gap:4px;width:max-content;padding-inline:var(--gutter)}
+.hs-item{position:relative;flex:none;display:block;height:calc(var(--h) * 1vw);max-height:62vh;aspect-ratio:var(--ar);overflow:hidden;background:var(--vind-20)}
+.hs-item img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .9s var(--ease)}
+.hs-item:hover img{transform:scale(1.04)}
+.hs-cap{position:absolute;inset:auto 0 0 0;padding:36px 16px 14px;display:flex;flex-direction:column;gap:2px;color:#fff;
+  background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0));opacity:0;transition:opacity .35s var(--ease)}
+.hs-cap b{font-weight:400;font-size:clamp(15px,1.3vw,22px)}
+.hs-cap small{font-size:12px;opacity:.85}
+.hs-item:hover .hs-cap,.hs-item:focus-visible .hs-cap{opacity:1}
+@media (hover:none){.hs-cap{opacity:1}}
+@media (max-width:760px){.hs-item{height:calc(var(--h) * 2.2vw);max-height:none}}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -2990,6 +3007,8 @@ const CAREERS = [
   ['assets/c2.jpg','סיור שטח לפני הגשה','80% 50%'],
   ['assets/c3.jpg','סטודיו המודלים','25% 50%']
 ];
+/* heights of the home strip's pictures, in vw: uneven on purpose, top-aligned */
+const HSTRIP_H=[26,19,31,22,28,20];
 const CAROUSEL = [
   {p:P[1], img:'assets/pr1.jpg', w:'w1152'},   /* רובע שדה דב — full card, flush to the right gutter */
   {p:P[2], img:'assets/pr2.jpg', w:'w1111'},   /* סובב חולות — clipped by the page edge */
@@ -3052,23 +3071,14 @@ function homeHTML(){
     <div class="sec-head rv">
       <a class="sec-label" href="#/projects" data-nav="projects" data-view="grid"><span class="u">פרויקטים נבחרים${icon('i-chevron')}</span></a>
     </div>
-    <div class="crsl" data-crsl>
-      <div class="crsl-win"><div class="carousel">
-        ${CAROUSEL.map((c,i)=>`<a class="cslide rv" href="#/project" data-project="${c.p.id}">
-          <span class="csl-num" aria-hidden="true">${i+1}/${CAROUSEL.length}</span>
-          <div class="shot rv-img"><img src="${c.img}" alt="${esc(c.p.title)}" decoding="async" draggable="false">
-            ${marks(c.p,'shot-marks')}
-          </div>
-          <div class="meta">
-            <div class="titles">
-              <h3 class="t-display">${esc(c.p.title)}</h3>
-              <div class="place">${esc(c.p.place)}</div>
-            </div>
-          </div>
-        </a>`).join('')}
-      </div></div>
-      <button class="cbtn prev" data-step="1" aria-label="הקודם">${icon('i-chevron')}</button>
-      <button class="cbtn next" data-step="-1" aria-label="הבא">${icon('i-chevron')}</button>
+    <div class="hstrip rv" id="hstrip">
+      <div class="hstrip-track">
+        ${CAROUSEL.map((c,i)=>{const ar=IMG_AR[c.img]||1.5, hh=HSTRIP_H[i%HSTRIP_H.length];
+          return `<a class="hs-item" href="#/project" data-project="${c.p.id}" style="--ar:${ar};--h:${hh}">
+          <img src="${c.img}" alt="${esc(c.p.title)}" decoding="async" draggable="false">
+          <span class="hs-cap"><b>${esc(c.p.title)}</b><small>${esc(c.p.place)}</small></span>
+        </a>`}).join('')}
+      </div>
     </div>
 
     <div class="lede leads rv">
@@ -5376,5 +5386,17 @@ addEventListener('resize',()=>{
     if(Math.abs(scrollY-lastPut)>1){ target=clamp(target+(scrollY-current)); current=scrollY }
   },{passive:true});
   addEventListener('resize',()=>{ if(!driving) target=current=scrollY },{passive:true});
+})();
+
+/* drag the home strip sideways with the mouse; touch and wheel scroll natively */
+(function(){
+  document.addEventListener('pointerdown',e=>{
+    const el=e.target.closest&&e.target.closest('#hstrip'); if(!el||e.pointerType!=='mouse')return;
+    let x=e.clientX,sl=el.scrollLeft,moved=false;
+    const mv=ev=>{const d=ev.clientX-x; if(Math.abs(d)>4){moved=true;el.classList.add('dragging');} el.scrollLeft=sl-d;};
+    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);el.classList.remove('dragging');
+      if(moved){const stop=ev=>{ev.preventDefault();ev.stopPropagation();};el.addEventListener('click',stop,{capture:true,once:true});}};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);
+  });
 })();
 </script>
