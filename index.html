@@ -1031,7 +1031,7 @@ body:not(.map-full) .over{overflow-x:clip}
   inset-inline-start:clamp(36px,3vw,44px);bottom:clamp(14px,1.6vw,24px);
   opacity:0;transform:translateY(8px);pointer-events:none;
   transition:opacity .45s var(--ease),transform .55s var(--ease)}
-.cslide:hover .shot-marks,.cslide:focus-visible .shot-marks{
+.cslide:hover .shot-marks,.cslide:focus-visible .shot-marks,.card:hover .shot-marks,.card:focus-visible .shot-marks{
   opacity:1;transform:none;pointer-events:auto}
 .shot-marks img.icoimg,.shot-marks .ico,
 .opener-txt img.icoimg,.opener-txt .ico{flex:none;
@@ -1199,7 +1199,7 @@ img.icoimg.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
   height:min(calc(var(--cw) * 1080 / 1738),calc(var(--vh,100vh) * .95))}
 .card{display:block;min-width:0;
   flex:var(--ar,1.6) 1 calc(var(--ar,1.6) * var(--gh))}
-.card .shot{overflow:hidden;background:var(--vind-20);aspect-ratio:var(--ar,1.6)}
+.card .shot{position:relative;overflow:hidden;background:var(--vind-20);aspect-ratio:var(--ar,1.6)}
 .card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .card:hover .shot img{transform:scale(1.04)}
 
@@ -2112,6 +2112,8 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .card .marks{color:var(--vind-80)}
 .card .marks .mk,.wx-ico .mk{color:inherit}
 .card:hover .marks{color:var(--accent)}
+.card .shot-marks{inset-inline-start:14px;bottom:12px}
+.card .shot-marks .mk,.card .shot-marks .marks .mk{--mark-sz:22px;color:#fff}
 .shot-marks .mk{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
 .opt[aria-checked="true"] .mk,.opt:hover .mk{color:var(--accent)}
 .row dd .mk,.pchips .mk{color:var(--accent)}
@@ -3661,10 +3663,10 @@ function resultsHTML(){
 function gridHTML(items){
   return `<div class="grid">${items.map(p=>`
     <a class="card rv" href="#/projects" data-project="${p.id}" style="--ar:${cardAR(p)}">
-      <div class="shot rv-img"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"></div>
+      <div class="shot rv-img"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy">${marks(p,'shot-marks')}</div>
       <div class="meta">
         <h3>${esc(p.title)}</h3>
-        <div class="sub"><div class="cap">${esc(p.place)}</div>${marks(p)}</div>
+        <div class="sub"><div class="cap">${esc(p.place)}</div></div>
       </div>
     </a>`).join('')}</div>`;
 }
