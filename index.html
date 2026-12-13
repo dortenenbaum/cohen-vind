@@ -2570,6 +2570,16 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .views .view-btn:hover{color:var(--vind-text)}
 .views .view-btn[aria-pressed="true"],.views .view-btn[aria-pressed="true"]:hover{color:var(--vind-text);background:transparent!important}
 .views .view-btn+.view-btn::before{content:"/";position:absolute;inset-inline-start:-17px;top:0;color:var(--vind-60);box-shadow:none}
+/* ---- filters, after motherdesign.com: "Filter by:" and quiet underlined words ---- */
+.tool-right{gap:10px 22px;align-items:center}
+.flt-l{color:var(--vind-text);font-size:var(--t-body)}
+.tools .chip-holder{display:inline-flex}
+.tools .chip,.tools .chip:hover,.tools .chip.on{height:auto;padding:0 0 4px;border:0;border-radius:0;background:transparent!important;color:var(--vind-60);
+  box-shadow:inset 0 -1px 0 currentColor;font-size:var(--t-body);gap:6px}
+.tools .chip:hover,.tools .chip.on,.tools .chip[aria-expanded=true]{color:var(--vind-text)}
+.tools .chip .cnt{background:transparent;color:inherit;min-width:0;height:auto;padding:0;font-size:inherit}
+.tools .chip .cnt::before{content:"("}.tools .chip .cnt::after{content:")"}
+.tools .chip .x{margin-inline-start:2px;font-size:.8em}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3702,6 +3712,7 @@ function projectsHTML(){
     <div class="tools t-ui rv">
       <div class="tool-right">
         <span class="count">פרוייקטים<span class="pcount">${n}</span></span>
+        <span class="flt-l">סינון לפי:</span>
         ${FILTERS.map(f=>{
           const on = state.f[f.key].length;
           return `<div class="chip-holder" style="position:relative">
