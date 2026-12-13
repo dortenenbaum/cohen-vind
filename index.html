@@ -1248,8 +1248,8 @@ img.icoimg.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
    row dimming and the picture that rides the cursor.
    -------------------------------------------------------------------- */
 .windex{position:relative;margin-top:clamp(40px,6vh,64px)}
-.windex-head,.windex-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,56px);align-items:center}
-.windex-head{display:none}
+.windex-head,.windex-row{display:grid;grid-template-columns:minmax(0,1fr) 9em 3.2em 3.2em 7.5em;gap:clamp(14px,2vw,36px);align-items:center}
+.windex-head{padding:0 clamp(0px,.4vw,8px) 14px;border-bottom:1px solid var(--vind-20)}
 .windex-head span{font-size:var(--t-micro);font-weight:400;letter-spacing:.36px;
   color:var(--walnut);text-align:start;justify-self:start}
 .windex-head .sortable{cursor:pointer;transition:color .3s var(--ease)}
@@ -1258,8 +1258,8 @@ img.icoimg.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
   color:inherit;transition:background .25s var(--ease)}
 .windex-row:hover{background:var(--vind-light)}
 .windex-row:focus-visible{outline:2px solid var(--vind-text);outline-offset:-2px}
-.wx-title{font-size:clamp(26px,3.6vw,64px);font-weight:300;line-height:1.1;letter-spacing:-.01em;color:var(--vind-text)}
-.wx-place{font-size:clamp(14px,1.1vw,19px);font-weight:400;color:var(--walnut)}
+.wx-title{font-size:clamp(24px,2.9vw,50px);font-weight:300;line-height:1.1;letter-spacing:-.01em;color:var(--vind-text)}
+.wx-place,.wx-year{font-size:clamp(14px,1.1vw,19px);font-weight:400;color:var(--walnut)}
 .wx-type{font-size:var(--t-micro);font-weight:400;letter-spacing:.36px;color:var(--walnut)}
 /* the last two columns carry the marker rather than its name — the same
    avatars the cards and the map use, so one glance reads across all
@@ -1285,7 +1285,8 @@ img.icoimg.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
 .windex-preview.on{visibility:visible;opacity:1}
 .windex-preview img{width:100%;height:100%;object-fit:contain;display:block}
 @media (max-width:900px){
-  .wx-place{display:none}
+  .windex-head,.windex-row{grid-template-columns:minmax(0,1fr) 3.2em 3.2em}
+  .wx-place,.wx-year,.windex-head span:nth-child(2),.windex-head span:nth-child(5){display:none}
   .wx-size{display:none}
   .windex-preview{display:none}
 }
@@ -3160,13 +3161,18 @@ function gridHTML(items){
    The nine-column version with a tooltip on each cell asked the reader to
    work; this asks them to scan. Sorting still hangs off data-col. */
 function listHTML(items){
-  const cols=[['status','סטטוס'],['title','פרויקט'],['place','מיקום']];
+  const cols=[['title','פרויקט'],['place','מיקום'],['plan','סוג'],['size','קנה מידה'],['status','סטטוס']];
   return `<div class="windex rv" id="windex">
     <div class="windex-head">${cols.map(c=>`<span class="sortable" data-col="${c[0]}">${c[1]}</span>`).join('')}</div>
     ${items.map((p,ri)=>`<a class="windex-row" style="--ri:${ri}" href="#/projects" data-project="${p.id}"
         data-shot="${p.img}" data-tall="${p.tall?'1':''}" aria-label="${esc(p.title)}, ${esc(p.place)}">
       <span class="wx-title">${esc(p.title)}</span>
       <span class="wx-place">${esc(p.place)}</span>
+      <span class="wx-type"><span class="wx-ico" data-tip="${esc(PLAN[p.plan].label)}"
+        role="img" aria-label="${esc(PLAN[p.plan].label)}">${av(p.plan)}</span></span>
+      <span class="wx-size"><span class="wx-ico" data-tip="${esc(SIZE[p.size].label)}"
+        role="img" aria-label="${esc(SIZE[p.size].label)}">${av(null,p.size)}</span></span>
+      <span class="wx-year">${esc(statusText(p))}</span>
     </a>`).join('')}
     <span class="windex-preview" id="windex-preview" aria-hidden="true"><img alt=""></span>
   </div>`;
@@ -4927,7 +4933,7 @@ function wireIndexPreview(){
     const b=wrap.getBoundingClientRect();
     const w=pv.offsetWidth, h=pv.offsetHeight;
     /* inside the index, and clear of the pointer itself */
-    const nx=Math.min(Math.max(b.width*.08, 0), Math.max(0, b.width  - w));
+    const nx=Math.min(Math.max(b.width*.35, 0), Math.max(0, b.width  - w));
     const ny=Math.min(Math.max(y-b.top-h/2, 0), Math.max(0, b.height - h));
     pv.style.transform=`translate3d(${nx.toFixed(1)}px,${ny.toFixed(1)}px,0)`;
   };
@@ -5136,7 +5142,7 @@ document.addEventListener('click',e=>{
   if(t.closest('#reset')){state.f={status:[],size:[],domain:[],region:[]};state.plan='all';state.recent=false;refresh();return}
 
   const col=t.closest('[data-col]');
-  if(col){const m={year:'recent',title:'alpha',units:'scale'};state.sort=m[col.dataset.col]||(state.sort==='recent'?'oldest':'recent');refresh();return}
+  if(col){const m={year:'recent',title:'alpha',units:'scale',status:'recent',plan:'recent',place:'alpha',size:'scale'};state.sort=m[col.dataset.col]||(state.sort==='recent'?'oldest':'recent');refresh();return}
 
   if(t.closest('[data-pin-close]')){ selectProject(null); return }
 
