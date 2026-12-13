@@ -4758,13 +4758,21 @@ function repaintPins(){
 
 /* changing view rebuilds only the results — the plan pills and filter row stay
    exactly as they are, with no re-animation */
+/* the map counts the full sample set, the other views the real list: the numbers change in place, nothing is rebuilt */
+function recount(){
+  document.querySelectorAll('.plan[data-plan] .pcount').forEach(el=>{ el.textContent=countPlan(el.closest('.plan').dataset.plan) });
+  const c=document.querySelector('.tools .count .pcount'); if(c) c.textContent=visible().length;
+  document.querySelectorAll('.pop[data-popfor]').forEach(pop=>{ const g=pop.dataset.popfor;
+    pop.querySelectorAll('.opt[data-val] .badge').forEach(b=>{ b.textContent=countOpt(g,b.closest('.opt').dataset.val) }) });
+}
 function setView(v){
   if(v===state.view) return;
   const run=()=>{
     const poolChanged=(v==='map')!==(state.view==='map');   /* the map shows the full sample set, the other views the real list */
     state.view=v; state.selected=null; state.zoom=1; state.pan={x:0,y:0};
     const holder=document.getElementById('results');
-    if(!holder||poolChanged){ refresh(false); initReveal(document); return; }
+    if(!holder){ refresh(false); initReveal(document); return; }
+    if(poolChanged) recount();
     document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
     holder.innerHTML=resultsHTML();
     wireMap();
