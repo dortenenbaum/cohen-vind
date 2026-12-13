@@ -2102,6 +2102,22 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .view-btn svg{width:18px;height:18px}
 .views{gap:8px}
 .reset{border-bottom:0;color:var(--vind-80);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---- the icon family ---- */
+.mk{width:var(--mark-sz);height:var(--mark-sz);flex:none;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--vind-text);transition:color .25s var(--ease)}
+.mk.off{opacity:.4}
+.attr .mk,.row dd .mk,.opt .mk{width:22px;height:22px}
+.card .marks{color:var(--vind-80)}
+.card .marks .mk,.wx-ico .mk{color:inherit}
+.card:hover .marks{color:var(--accent)}
+.shot-marks .mk{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.opt[aria-checked="true"] .mk,.opt:hover .mk{color:var(--accent)}
+.row dd .mk,.pchips .mk{color:var(--accent)}
+.attr .mk{color:var(--vind-80)}
+.windex-row:hover .mk{color:var(--accent)}
+.mappanel .wx-ico .mk{color:var(--accent)}
+.opt .badge{border:0;background:none;color:var(--vind-80);font-weight:400;min-width:0}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -2114,6 +2130,16 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   <symbol id="pl-master" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.6 4.2a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.2 19z"/><path d="M14.5 6.3l3.2 3.2"/></symbol>
   <symbol id="pl-detailed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 10.5h17M10.5 10.5v10"/></symbol>
   <symbol id="pl-exec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13M5 7h13l-9-3M14 7v5M12 12h4v3h-4z"/></symbol>
+  <symbol id="mk-living" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="mk-business" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 13h17"/></symbol>
+  <symbol id="mk-mixed" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="11" height="11" rx="2"/><rect x="9.5" y="9.5" width="11" height="11" rx="2"/></symbol>
+  <symbol id="mk-infra" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+  <symbol id="mk-renewal" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="mk-approved" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="mk-S" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="mk-M" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="mk-L" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><rect x="6.5" y="6.5" width="11" height="11" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="mk-XL" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-all" viewBox="0 0 14 14"><g fill="currentColor"><rect y="0" width="3.4" height="3.4" rx=".5"/><rect x="5.3" width="3.4" height="3.4" rx=".5"/><rect x="10.6" width="3.4" height="3.4" rx=".5"/><rect y="5.3" width="3.4" height="3.4" rx=".5"/><rect x="5.3" y="5.3" width="3.4" height="3.4" rx=".5"/><rect x="10.6" y="5.3" width="3.4" height="3.4" rx=".5"/><rect y="10.6" width="3.4" height="3.4" rx=".5"/><rect x="5.3" y="10.6" width="3.4" height="3.4" rx=".5"/><rect x="10.6" y="10.6" width="3.4" height="3.4" rx=".5"/></g></symbol>
   <symbol id="i-master" viewBox="0 0 14 14"><path d="M10.3.9a1.3 1.3 0 0 1 1.9 0l.9.9a1.3 1.3 0 0 1 0 1.9l-7.4 7.4-3 .8.8-3z" fill="currentColor"/></symbol>
   <symbol id="i-detailed" viewBox="0 0 14 14"><g fill="currentColor"><rect width="14" height="14" rx="1.4" opacity=".2"/><rect x="1.6" y="1.6" width="4.4" height="3.2" rx=".5"/><rect x="7.6" y="1.6" width="4.8" height="3.2" rx=".5"/><rect x="1.6" y="6" width="4.4" height="2.2" rx=".5"/><rect x="7.6" y="6" width="4.8" height="2.2" rx=".5"/><rect x="1.6" y="9.4" width="10.8" height="3" rx=".5"/></g></symbol>
@@ -2912,9 +2938,11 @@ const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
    Bump this whenever those assets change. */
 const ASSET_V = '7';
 
-const av = (key,letter,big,off)=> letter
-  ? `<span class="ico lt${big?' big':''}${off?' off':''}">${letter}</span>`
-  : `<img class="icoimg${big?' big':''}" src="assets/icons/${key}${off?'-off':''}.svg?v=${ASSET_V}" alt="" width="32" height="32">`;
+/* One family of marks: bare line shapes on a 24 grid, no discs. They take the
+   colour of whatever they stand in, so the page decides when one turns orange. */
+const PLAN_KEYS = ['all','master','detailed','exec'];
+const av = (key,letter,big,off)=>
+  `<svg class="mk${off?' off':''}" aria-hidden="true"><use href="#${letter?'mk-'+letter:(PLAN_KEYS.includes(key)?'pl-':'mk-')+key}"/></svg>`;
 
 const matches = (p,skip) =>
   (skip==='plan'  || state.plan==='all' || p.plan===state.plan) &&
