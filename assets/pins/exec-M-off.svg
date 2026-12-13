@@ -1,6 +1,5 @@
 <svg width="33" height="43" viewBox="0 0 33 43" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M16.5 42C12 36.5 1.5 27.5 1.5 16.5a15 15 0 0 1 30 0c0 11-10.5 20-15 25.5z" fill="#BDBDBA"/>
-<g transform="translate(16.5 16.5) scale(.68) translate(-12 -12)" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13M5 7h13l-9-3M14 7v5M12 12h4v3h-4z"/></g>
-<rect x="21" y="0.6" width="11" height="11" rx="2.2" fill="#fff" stroke="#BDBDBA" stroke-width="1.2"/>
-<text x="26.5" y="6.4" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8" fill="#BDBDBA">M</text>
+<g transform="translate(16.5 12.6) scale(.58) translate(-12 -12)" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13M5 7h13l-9-3M14 7v5M12 12h4v3h-4z"/></g>
+<text x="16.5" y="25.6" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.5" fill="#fff">M</text>
 </svg>
