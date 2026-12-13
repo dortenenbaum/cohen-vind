@@ -2366,6 +2366,22 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mf-panel::-webkit-scrollbar-track{background:transparent;margin:14px 0}
 .mf-panel::-webkit-scrollbar-thumb{background:rgba(0,0,0,.16);border-radius:4px}
 .mf-panel::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.32)}
+/* project panel button: outlined, light, the arrow sits in its own small disc */
+.mappanel .pcta{height:52px;padding:0 10px 0 22px;border-radius:999px;background:transparent;color:var(--vind-text);
+  border:1px solid rgba(0,0,0,.22);font-weight:300;letter-spacing:.01em;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.mappanel .pcta svg{box-sizing:border-box;width:34px;height:34px;padding:11px 9px;border-radius:50%;background:var(--vind-text);color:#fff;
+  stroke:currentColor;transition:background .35s var(--ease),color .35s var(--ease),transform .45s var(--ease)}
+.mappanel .pcta:hover{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.mappanel .pcta:hover svg{background:#fff;color:var(--vind-text);transform:translateX(-4px)}
+/* the scale letter always sits in a ring, like the other marks' weight */
+.mk.lt,.attr .mk.lt,.row dd .mk.lt,.opt .mk.lt,.pchip .mk.lt,.mf-o .mk.lt{box-sizing:border-box;width:var(--mark-sz);height:var(--mark-sz);min-width:0;border-radius:50%;
+  box-shadow:inset 0 0 0 1.4px currentColor;font-size:calc(var(--mark-sz) * .52);font-weight:600;padding:0}
+.mk.lt.xl,.attr .mk.lt.xl,.row dd .mk.lt.xl,.opt .mk.lt.xl,.pchip .mk.lt.xl,.mf-o .mk.lt.xl{font-size:calc(var(--mark-sz) * .42);letter-spacing:-.04em}
+.pchip .mk.lt{width:20px;height:20px;font-size:9px}
+.pchip .mk.lt.xl{font-size:7.5px}
+.mf-o .mk.lt{width:19px;height:19px;font-size:9px}
+.mf-o .mk.lt.xl{font-size:7.5px}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3253,7 +3269,7 @@ const ASSET_V = '16';
    colour of whatever they stand in, so the page decides when one turns orange. */
 const PLAN_KEYS = ['all','master','detailed','exec'];
 const av = (key,letter,big,off)=> letter
-  ? `<span class="mk lt${off?' off':''}" aria-hidden="true">${letter}</span>`
+  ? `<span class="mk lt${letter==='XL'?' xl':''}${off?' off':''}" aria-hidden="true">${letter}</span>`
   : `<svg class="mk${off?' off':''}" aria-hidden="true"><use href="#${(PLAN_KEYS.includes(key)?'pl-':'mk-')+key}"/></svg>`;
 
 const matches = (p,skip) =>
@@ -5611,7 +5627,7 @@ function mountLeaflet(box){
     if(!host.isConnected) return;
     const stage=box.querySelector('#mapstage');
     host.hidden=false; stage.style.visibility='hidden'; if(note) note.hidden=true;
-    const map=L.map(host,{zoomControl:false,attributionControl:false,zoomSnap:.5,zoomDelta:1,minZoom:7,maxZoom:17,
+    const map=L.map(host,{zoomControl:false,attributionControl:false,zoomSnap:.5,zoomDelta:1,minZoom:7,maxZoom:17,maxBounds:[[27.8,32.0],[35.0,39.5]],maxBoundsViscosity:1,
       scrollWheelZoom:false,worldCopyJump:false});
     host._lmap=map;
     const attr=L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map);
@@ -5665,11 +5681,12 @@ function mountLeaflet(box){
         L.marker([lat,lng],{keyboard:false,icon:L.divIcon({className:'lf-pin',html,iconSize:[0,0]})}).addTo(pins);
       });
     };
-    box.style.setProperty('--cw',box.clientWidth);
     if(items.length>1){
       const b=L.latLngBounds(items.map(p=>[p.lat,p.lng]));
       map.fitBounds(b,{padding:[50,50],maxZoom:8.5});
     }else map.setView([31.72,34.95],8);
+    const fitMin=()=>{ map.setMinZoom(Math.max(6,map.getBoundsZoom(L.latLngBounds([27.8,32],[35,39.5]),true))); };
+    fitMin(); map.on('resize',()=>{ fitMin(); });
     paint();
     map.on('zoomend moveend',paint);
     map.on('click',()=>{ if(state.selected) selectProject(null); });
