@@ -4038,29 +4038,31 @@ function jobRow(j,i){
 
 function joinHTML(){
   return `
-  <section class="wrap jn-hero">
-    <div class="jn-kicker rv">קריירה</div>
-    <h1 class="jn-h1 rv">בואו לתכנן אתנו<br>את העתיד</h1>
-    <p class="jn-lede rv">אצלנו לא נשארים מאחורי הקלעים. כבר מהשלבים הראשונים, כל מתכנן ומתכננת לוקחים חלק בהובלת פרויקטים, בעבודה מול צוותי תכנון, יועצים ולקוחות, ובחשיפה ישירה לתהליכי קבלת ההחלטות. אנו מאמינים שהתפתחות מקצועית היא תהליך אישי.</p>
-    <div class="jn-tags rv" aria-label="תחומי עשייה">
-      ${AREAS.map(t=>`<span class="jn-tag">${esc(t)}</span>`).join('')}
+  <div class="band rv rv-img">
+    <img src="assets/band.jpg" data-par="6" alt="">
+    <div class="band-title">בואו לעבוד אתנו</div>
+  </div>
+
+  <section class="wrap page-head rv">
+    <h1 class="t-display meas">בואו לתכנן אתנו את העתיד</h1>
+    <p class="t-body" style="max-width:88ch">אצלנו לא נשארים מאחורי הקלעים. כבר מהשלבים הראשונים, כל מתכנן ומתכננת לוקחים חלק בהובלת פרויקטים, בעבודה מול צוותי תכנון, יועצים ולקוחות, ובחשיפה ישירה לתהליכי קבלת ההחלטות. אנו מאמינים שהתפתחות מקצועית היא תהליך אישי.</p>
+  </section>
+
+  <section class="wrap sec" style="padding-top:clamp(12px,1.4vw,24px)">
+    <div class="sec-head rv"><h2 class="t-display">מסלול ההתפתחות</h2></div>
+    <div class="tl">
+      ${TRACK.map(([t,b],i)=>`<div class="tl-row rv">
+        <img class="ph" src="${['assets/c2.jpg','assets/c3.jpg'][i%2]}" alt="" loading="lazy">
+        <div class="txt"><h3 class="t-title">${esc(t)}</h3><p class="t-body dim">${esc(b)}</p></div>
+      </div>`).join('')}
     </div>
   </section>
 
-  <section class="wrap jn-track">
-    <div class="sec-head rv"><h2 class="t-display">מסלול ההתפתחות</h2></div>
-    <ol class="jn-list">
-      ${TRACK.map(([t,b],i)=>`<li class="jn-row rv">
-        <span class="jn-n">${String(i+1).padStart(2,'0')}</span>
-        <h3 class="jn-t">${esc(t)}</h3>
-        <p class="jn-b">${esc(b)}</p>
-      </li>`).join('')}
-    </ol>
-  </section>
-
-  <section class="wrap jn-alumni rv">
-    <div class="jn-kicker">קהילת הבוגרים שלנו</div>
-    <p class="jn-quote">בוגרי המשרד ממלאים כיום תפקידי מפתח בעולם התכנון בישראל – במשרדים ממשלתיים, מחוזות, רשויות מקומיות וארגונים מובילים בתחום.</p>
+  <section class="wrap sec">
+    <div class="sec-head rv">
+      <h2 class="t-display">קהילת הבוגרים שלנו</h2>
+      <p class="t-body dim" style="max-width:88ch">בוגרי המשרד ממלאים כיום תפקידי מפתח בעולם התכנון בישראל – במשרדים ממשלתיים, מחוזות, רשויות מקומיות וארגונים מובילים בתחום.</p>
+    </div>
   </section>
 
   ${JOBS.length?`<section class="wrap sec">
