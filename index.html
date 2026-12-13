@@ -2399,6 +2399,14 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .card .mk.lt,.windex-row .mk.lt{width:calc(var(--mark-sz) * .86);height:calc(var(--mark-sz) * .86);box-shadow:inset 0 0 0 1.3px currentColor;
   font-size:calc(var(--mark-sz) * .44);font-weight:500}
 .card .mk.lt.xl,.windex-row .mk.lt.xl{font-size:calc(var(--mark-sz) * .36);font-weight:600;letter-spacing:-.05em}
+/* project panel button, third pass: one solid pill, label and arrow together, centred */
+.mappanel .pcta{height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--vind-text);color:#fff;
+  justify-content:center;gap:14px;flex-direction:row;font-weight:400;font-size:clamp(15px,1.05vw,17px);letter-spacing:.01em;
+  transition:background .3s var(--ease)}
+.mappanel .pcta svg{width:20px;height:20px;padding:0;border-radius:0;background:none;color:#fff;stroke:currentColor;stroke-width:1.4;transition:transform .4s var(--ease)}
+.mappanel .pcta svg *{stroke-width:1.4}
+.mappanel .pcta:hover{background:var(--accent);border:0;color:#fff}
+.mappanel .pcta:hover svg{background:none;color:#fff;transform:translateX(-5px)}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
