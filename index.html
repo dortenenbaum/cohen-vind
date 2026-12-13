@@ -2588,6 +2588,13 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .tools .count .pcount{color:#74746f}
 .tools .chip:hover,.tools .chip.on,.tools .chip[aria-expanded=true],.views .view-btn:hover,.views .view-btn[aria-pressed="true"],.windex-head .sortable:hover,.windex-head .sortable.on{color:var(--vind-text)}
 .views .view-btn+.view-btn::before{color:#74746f}
+/* black by default, the chosen one in orange */
+.tools .chip,.views .view-btn,.windex-head span,.tools .count .pcount{color:var(--vind-text)}
+.views .view-btn+.view-btn::before{color:var(--vind-text)}
+.tools .chip:hover{color:var(--accent)}
+.tools .chip.on,.tools .chip[aria-expanded=true],.views .view-btn[aria-pressed="true"],.views .view-btn[aria-pressed="true"]:hover,.windex-head .sortable.on{color:var(--accent)}
+.views .view-btn:hover,.windex-head .sortable:hover{color:var(--accent)}
+.tools .chip .cnt{color:inherit}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
