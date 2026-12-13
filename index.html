@@ -2269,7 +2269,7 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .menu{background:#fff;color:var(--vind-text);clip-path:none;opacity:0;transform:translateY(-10px);
   transition:opacity .5s var(--ease),transform .6s var(--ease-settle),visibility 0s .6s}
 .menu.open{opacity:1;transform:none;clip-path:none;transition:opacity .5s var(--ease),transform .6s var(--ease-settle),visibility 0s}
-.menu-in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.menu-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .menu-search{border-bottom-color:var(--vind-20);margin-bottom:clamp(8px,2vh,22px)}
 .menu-search svg{color:var(--vind-text);opacity:.7}
 .menu-search input{color:var(--vind-text);font-size:clamp(16px,1.3vw,20px)}
@@ -2280,15 +2280,20 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   padding-block:clamp(9px,1.7vh,18px);border-bottom:1px solid var(--vind-20);align-items:center;width:100%}
 .menu nav a::after{content:"↖";margin-inline-start:auto;font-size:.5em;color:var(--accent);opacity:0;transform:translate(6px,6px);
   transition:opacity .3s var(--ease),transform .4s var(--ease)}
-.menu nav:hover a{opacity:.45}
+.menu nav:hover a{opacity:.55}
+.menu nav a[aria-current=page]{color:var(--accent)}
+.menu nav:hover a[aria-current=page]{opacity:.8}
 .menu nav:hover a:hover{opacity:1;color:var(--vind-text);transform:none}
 .menu nav a:hover::after{opacity:1;transform:none}
 .menu nav a:hover .mn-i{color:var(--accent)}
 .mn-i{color:var(--vind-60);font-size:12px}
 .menu-contact span{color:var(--vind-80)}
 .mn-pv{background:none;overflow:visible}
-.mn-pv figure{inset:auto;top:50%;left:50%;width:min(340px,78%);aspect-ratio:4/5;transform:translate(-50%,-52%)}
-.mn-pv img{filter:none}
+.mn-pv figure{inset:auto;top:50%;left:50%;width:min(100%,calc(66vh*.8));aspect-ratio:4/5;transform:translate(-50%,-52%)}
+.mn-pv figure.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;aspect-ratio:3/2;width:min(88%,calc(62vh*1.5))}
+.mn-pv figure.collage img{min-height:0}
+.mn-pv figure.collage figcaption{grid-column:1/-1}
+.mn-pv img{filter:none;border-radius:4px}
 .mn-pv figcaption{inset-inline:0;bottom:auto;top:calc(100% + 14px);color:var(--vind-80);text-shadow:none;font-size:13px}
 .menu-close span,.menu-close span:after{background:var(--vind-text);height:1.5px}
 @media (max-width:860px){.menu nav a{font-size:clamp(24px,4.6vh,38px)}}
@@ -4217,7 +4222,7 @@ function renderMenu(){
         <div class="menu-contact"><span>משרדים בירושלים ובתל אביב</span></div>
       </div>
       <div class="mn-pv" aria-hidden="true">
-        ${NAV.map(([label,page],i)=>`<figure data-pv="${i}"><img src="${pv(page)[0]}" alt="" decoding="async"><figcaption>${esc(pv(page)[1])}</figcaption></figure>`).join('')}
+        ${NAV.map(([label,page],i)=>`<figure data-pv="${i}"${page==='team'?' class="collage"':''}>${page==='team'?TEAM_ROLES.map(r=>r[2]).filter(Boolean).slice(0,6).map(u=>`<img src="${u}" alt="" decoding="async">`).join(''):`<img src="${pv(page)[0]}" alt="" decoding="async">`}<figcaption>${esc(pv(page)[1])}</figcaption></figure>`).join('')}
       </div>
     </div>`;
   const m=document.getElementById('menu');
