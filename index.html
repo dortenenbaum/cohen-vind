@@ -2561,6 +2561,7 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   .windex-head,.windex-row{grid-template-columns:34px minmax(0,1fr)}
   .windex-head span:nth-child(n+3),.windex-row .wx-text,.windex-row .wx-place,.windex-row .wx-go{display:none}
 }
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 /* ---- view switch, after motherdesign.com: quiet text links with a hairline underline, a slash between ---- */
 .views{gap:26px;align-items:center}
 .views .view-btn{position:relative;height:auto;padding:0 0 4px;border:0;border-radius:0;background:transparent!important;color:var(--vind-60);gap:8px;
@@ -4747,18 +4748,21 @@ function repaintPins(){
 /* changing view rebuilds only the results — the plan pills and filter row stay
    exactly as they are, with no re-animation */
 function setView(v){
-  const poolChanged=(v==='map')!==(state.view==='map');   /* the map shows the full sample set, the other views the real list */
-  state.view=v; state.selected=null; state.zoom=1; state.pan={x:0,y:0};
-  const holder=document.getElementById('results');
-  if(!holder||poolChanged){ refresh(true); return; }
-  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
-  holder.classList.remove('fade');
-  holder.innerHTML=resultsHTML();
-  void holder.offsetWidth;
-  holder.classList.add('fade');
-  wireMap();
-  wireIndexPreview();
-  initReveal(holder);
+  if(v===state.view) return;
+  const run=()=>{
+    const poolChanged=(v==='map')!==(state.view==='map');   /* the map shows the full sample set, the other views the real list */
+    state.view=v; state.selected=null; state.zoom=1; state.pan={x:0,y:0};
+    const holder=document.getElementById('results');
+    if(!holder||poolChanged){ refresh(false); initReveal(document); return; }
+    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
+    holder.innerHTML=resultsHTML();
+    wireMap();
+    wireIndexPreview();
+    initReveal(holder);
+  };
+  /* the old picture dissolves into the new one — nothing blanks and rebuilds in front of the reader */
+  if(document.startViewTransition && !REDUCED){ const y=scrollY; document.startViewTransition(()=>{ run(); scrollTo(0,y); }); }
+  else run();
 }
 
 /* selecting a project swaps the panel in place — no re-render, so the map
