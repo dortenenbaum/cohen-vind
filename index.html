@@ -2299,23 +2299,27 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 @media (max-width:860px){.menu nav a{font-size:clamp(24px,4.6vh,38px)}}
 /* ---- filter menu inside the home map ---- */
 .mf-wrap{position:absolute;top:14px;left:14px;z-index:12}
-.mf-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--vind-text);
+.mf-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--vind-text);
   box-shadow:0 2px 10px rgba(0,0,0,.12);transition:background .25s var(--ease),color .25s var(--ease)}
 .mf-btn:hover,.mf-btn[aria-expanded=true]{background:var(--vind-text);color:#fff}
-.mf-ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.mf-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;display:inline-grid;place-items:center}
-.mf-panel{position:absolute;top:calc(100% + 10px);left:0;width:min(340px,calc(100vw - 56px));padding:18px 18px 14px;border-radius:16px;
-  background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);display:none;flex-direction:column;gap:16px;max-height:min(70vh,560px);overflow:auto}
+.mf-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.mf-n{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;display:grid;place-items:center}
+.mf-panel{position:absolute;top:calc(100% + 10px);left:0;width:min(360px,calc(100vw - 56px));padding:6px 22px 18px;border-radius:20px;
+  background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.16);display:none;flex-direction:column;max-height:min(72vh,600px);overflow:auto}
 .mf-panel.open{display:flex;animation:popIn .2s var(--ease)}
-.mf-t{color:var(--vind-60);margin-bottom:8px}
-.mf-opts{display:flex;flex-wrap:wrap;gap:6px}
-.mf-o{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;background:#f2f2f0;color:var(--vind-text);font-size:13px;
-  transition:background .2s var(--ease),color .2s var(--ease)}
-.mf-o .mk{width:15px;height:15px}
-.mf-o:hover{background:#e6e6e3}
-.mf-o[aria-pressed=true]{background:var(--vind-text);color:#fff}
-.mf-c{font-size:11px;opacity:.55}
-.mf-reset{align-self:flex-start;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.mf-grp{padding:16px 0 18px;border-bottom:1px solid var(--vind-20)}
+.mf-grp:last-of-type{border-bottom:0}
+.mf-t{color:var(--vind-60);margin-bottom:12px;letter-spacing:.04em}
+.mf-opts{display:flex;flex-wrap:wrap;gap:8px 6px}
+.mf-o{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+  color:var(--vind-text);font-size:13px;font-weight:300;transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+.mf-o .mk{width:15px;height:15px;color:var(--vind-80)}
+.mf-o:hover{box-shadow:inset 0 0 0 1px var(--vind-text)}
+.mf-o[aria-pressed=true]{background:var(--vind-text);color:#fff;box-shadow:none}
+.mf-o[aria-pressed=true] .mk{color:#fff}
+.mf-c{font-size:11px;opacity:.45}
+.mf-reset{align-self:flex-start;margin-top:4px;color:var(--vind-80);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.mf-reset:hover{color:var(--accent)}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3566,9 +3570,9 @@ function marker(g){
 function mapFilterHTML(){
   const n=nFilters(), cnt=(g,v)=>ALL.filter(p=>p[g]===v&&matches(p,g)).length;
   return `<div class="mf-wrap">
-    <button class="mf-btn t-ui${n?' on':''}" data-mfp aria-expanded="${!!state.mfOpen}">
-      <svg class="mf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6.5 12h11M10 18h4"/></svg>
-      <span>סינון</span>${n?`<span class="mf-n">${n}</span>`:''}
+    <button class="mf-btn t-ui${n?' on':''}" data-mfp aria-label="סינון פרויקטים" aria-expanded="${!!state.mfOpen}">
+      <svg class="mf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+      ${n?`<span class="mf-n">${n}</span>`:''}
     </button>
     <div class="mf-panel${state.mfOpen?' open':''}" role="dialog" aria-label="סינון פרויקטים">
       ${FILTERS.map(f=>`<div class="mf-grp"><div class="mf-t t-micro">${f.label}</div><div class="mf-opts">
