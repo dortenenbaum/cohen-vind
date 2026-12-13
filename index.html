@@ -2306,13 +2306,13 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mf-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .mf-n{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;display:grid;place-items:center}
 .mf-panel{position:absolute;top:calc(100% + 10px);left:0;width:min(360px,calc(100vw - 56px));padding:6px 22px 18px;border-radius:20px;
-  background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.16);display:none;flex-direction:column;max-height:min(72vh,600px);overflow:auto}
+  background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.16);display:none;flex-direction:column;max-height:calc(100vh - 120px);overflow:auto}
 .mf-panel.open{display:flex;animation:popIn .2s var(--ease)}
-.mf-grp{padding:16px 0 18px;border-bottom:1px solid var(--vind-20)}
+.mf-grp{padding:12px 0 14px;border-bottom:1px solid var(--vind-20)}
 .mf-grp:last-of-type{border-bottom:0}
-.mf-t{color:var(--vind-60);margin-bottom:12px;letter-spacing:.04em}
-.mf-opts{display:flex;flex-wrap:wrap;gap:8px 6px}
-.mf-o{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+.mf-t{color:var(--vind-60);margin-bottom:9px;letter-spacing:.04em}
+.mf-opts{display:flex;flex-wrap:wrap;gap:6px 5px}
+.mf-o{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
   color:var(--vind-text);font-size:13px;font-weight:300;transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
 .mf-o .mk{width:15px;height:15px;color:var(--vind-80)}
 .mf-o:hover{box-shadow:inset 0 0 0 1px var(--vind-text)}
@@ -2370,11 +2370,11 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mappanel .pcta:hover svg{background:#fff;color:var(--vind-text);transform:translateX(-4px)}
 /* the scale letter always sits in a ring, like the other marks' weight */
 .mk.lt,.attr .mk.lt,.row dd .mk.lt,.opt .mk.lt,.pchip .mk.lt,.mf-o .mk.lt{box-sizing:border-box;width:var(--mark-sz);height:var(--mark-sz);min-width:0;border-radius:50%;
-  box-shadow:inset 0 0 0 1.4px currentColor;font-size:calc(var(--mark-sz) * .52);font-weight:600;padding:0}
+  box-shadow:inset 0 0 0 1px currentColor;font-size:calc(var(--mark-sz) * .5);font-weight:500;padding:0}
 .mk.lt.xl,.attr .mk.lt.xl,.row dd .mk.lt.xl,.opt .mk.lt.xl,.pchip .mk.lt.xl,.mf-o .mk.lt.xl{font-size:calc(var(--mark-sz) * .42);letter-spacing:-.04em}
 .pchip .mk.lt{width:20px;height:20px;font-size:9px}
 .pchip .mk.lt.xl{font-size:7.5px}
-.mf-o .mk.lt{width:19px;height:19px;font-size:9px}
+.mf-o .mk.lt{width:17px;height:17px;font-size:8.5px}
 .mf-o .mk.lt.xl{font-size:7.5px}
 /* the filter button is one of the map's round controls, identical to search / full screen / zoom */
 .mf-btn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--vind-text);box-shadow:0 0 0 1px rgba(0,0,0,.08);
@@ -2390,9 +2390,9 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mapdraw.live{--sf:1!important}
 /* scale ring sized to the glyphs beside it, so the three marks read as one row */
 .card .marks,.shot-marks .marks{gap:16px}
-.card .mk.lt,.windex-row .mk.lt{width:calc(var(--mark-sz) * .86);height:calc(var(--mark-sz) * .86);box-shadow:inset 0 0 0 1.3px currentColor;
-  font-size:calc(var(--mark-sz) * .44);font-weight:500}
-.card .mk.lt.xl,.windex-row .mk.lt.xl{font-size:calc(var(--mark-sz) * .36);font-weight:600;letter-spacing:-.05em}
+.card .mk.lt,.windex-row .mk.lt{width:calc(var(--mark-sz) * .86);height:calc(var(--mark-sz) * .86);box-shadow:inset 0 0 0 1px currentColor;
+  font-size:calc(var(--mark-sz) * .44);font-weight:400}
+.card .mk.lt.xl,.windex-row .mk.lt.xl{font-size:calc(var(--mark-sz) * .36);font-weight:500;letter-spacing:-.05em}
 /* project panel button, third pass: one solid pill, label and arrow together, centred */
 .mappanel .pcta{height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--vind-text);color:#fff;
   justify-content:center;gap:14px;flex-direction:row;font-weight:400;font-size:clamp(15px,1.05vw,17px);letter-spacing:.01em;
