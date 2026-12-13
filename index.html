@@ -2322,12 +2322,12 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mf-reset{align-self:flex-start;margin-top:4px;color:var(--vind-80);text-decoration:underline;text-underline-offset:3px;font-size:13px}
 .mf-reset:hover{color:var(--accent)}
 /* ---- real map (Leaflet) ---- */
-#gmap.leaflet-container{background:#e8ecef;font-family:var(--face);outline:0}
+#gmap.leaflet-container{background:#e1e7ec;font-family:var(--face);outline:0}
 .lf-base{filter:grayscale(1) brightness(1.04) contrast(.92)}
 .lf-lbl{filter:grayscale(1);opacity:.8}
 .lf-city{width:0;height:0;overflow:visible}
-.lf-city span{position:absolute;transform:translate(-50%,7px);white-space:nowrap;font-size:12px;color:#5a5a56;text-shadow:0 0 3px #fafaf8,0 0 3px #fafaf8,0 0 2px #fafaf8;pointer-events:none}
-.lf-city.water span{transform:translate(-50%,-50%);color:#8d9aa4;font-style:italic;letter-spacing:.14em}
+.lf-city span{position:absolute;transform:translate(-50%,7px);white-space:nowrap;font-size:12px;color:#3f3f3c;text-shadow:0 0 3px #fafaf8,0 0 3px #fafaf8,0 0 2px #fafaf8;pointer-events:none}
+.lf-city.water span{transform:translate(-50%,-50%);color:#76858f;font-style:italic;letter-spacing:.14em}
 .lf-zoomed .lf-city{display:none}
 .lf-pin{width:0!important;height:0!important;overflow:visible}
 .lf-pin .pin{left:0;top:0;animation:none}
@@ -5813,16 +5813,16 @@ function mountLeaflet(box){
     fetch('assets/map/israel.json').then(r=>r.json()).then(D=>{
       if(!map._loaded && !host._lmap) return;
       const add=(arr,style,pane)=>arr.forEach(f=>L.geoJSON({type:'Feature',geometry:f.g,properties:f.t},{renderer:cv,interactive:false,style:()=>style}).addTo(vec));
-      add(D.land,{fillColor:'#fafaf8',fillOpacity:1,stroke:true,color:'#d2d5d6',weight:.9});
-      add(D.urban,{fillColor:'#efeeea',fillOpacity:1,stroke:false});
-      add(D.lakes,{fillColor:'#e8ecef',fillOpacity:1,stroke:true,color:'#d9dde0',weight:.6});
-      add(D.rivers,{color:'#e3e8eb',weight:1,fill:false});
+      add(D.land,{fillColor:'#fcfcfa',fillOpacity:1,stroke:true,color:'#bfc5c9',weight:1});
+      add(D.urban,{fillColor:'#e9e7e1',fillOpacity:1,stroke:false});
+      add(D.lakes,{fillColor:'#e1e7ec',fillOpacity:1,stroke:true,color:'#cdd4d9',weight:.6});
+      add(D.rivers,{color:'#d3dce2',weight:1,fill:false});
       const roads=D.roads.filter(f=>!/Ferry/.test(f.t.type||''));
       const rd=(f,o)=>L.geoJSON({type:'Feature',geometry:f.g},{renderer:cv,interactive:false,style:()=>o}).addTo(vec);
-      roads.forEach(f=>{ if(!/Major/.test(f.t.type||'')) rd(f,{color:'#e9e8e4',weight:1,fill:false}); });
-      roads.forEach(f=>{ if(/Major/.test(f.t.type||'')) rd(f,{color:'#dad9d4',weight:2.6,fill:false}); });
+      roads.forEach(f=>{ if(!/Major/.test(f.t.type||'')) rd(f,{color:'#dcdbd5',weight:1,fill:false}); });
+      roads.forEach(f=>{ if(/Major/.test(f.t.type||'')) rd(f,{color:'#c9c8c2',weight:2.7,fill:false}); });
       roads.forEach(f=>{ if(/Major/.test(f.t.type||'')) rd(f,{color:'#ffffff',weight:1.4,fill:false}); });
-      add(D.borders,{color:'#c4c4bf',weight:1,dashArray:'3 5',fill:false});
+      add(D.borders,{color:'#aeaea9',weight:1,dashArray:'3 5',fill:false});
     }).catch(()=>{ leafBlocked=true; map.remove(); host._lmap=null; host.hidden=true; stage.style.visibility=''; refresh(); });
     const base=L.tileLayer(TILES,{subdomains:'abcd',maxZoom:19,className:'lf-base'}).addTo(map);
     let tiled=false;
