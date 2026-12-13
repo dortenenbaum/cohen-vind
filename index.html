@@ -2578,8 +2578,12 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   box-shadow:inset 0 -1px 0 currentColor;font-size:var(--t-body);gap:6px}
 .tools .chip:hover,.tools .chip.on,.tools .chip[aria-expanded=true]{color:var(--vind-text)}
 .tools .chip .cnt{background:transparent;color:inherit;min-width:0;height:auto;padding:0;font-size:inherit}
-.tools .chip .cnt::before{content:"("}.tools .chip .cnt::after{content:")"}
+.tools .chip .cnt{color:var(--accent)}
 .tools .chip .x{margin-inline-start:2px;font-size:.8em}
+.tools .count,.tools .count .pcount,.tools .flt-l,.tools .chip,.tools .chip.on,.tools .reset,.tools .chip .cnt,.tools .chip .x{font-size:var(--t-body)!important;font-weight:400!important;letter-spacing:0}
+.tools .count .pcount{color:var(--vind-60)}
+.tools .reset{color:var(--vind-text);box-shadow:inset 0 -1px 0 currentColor;border:0;padding:0 0 4px}
+.tools .chip .x{font-size:.85em!important;opacity:.7}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
