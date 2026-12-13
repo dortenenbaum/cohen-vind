@@ -2334,6 +2334,26 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .lf-pin .pin:hover,.lf-pin .pin.sel{z-index:6}
 #gmap .leaflet-control-attribution{background:rgba(255,255,255,.7);color:var(--vind-60);font-size:10px;font-family:var(--face)}
 #gmap .leaflet-control-attribution a{color:inherit}
+/* ---- live results inside the menu ---- */
+.menu.searching nav,.menu.searching .menu-contact{display:none}
+.menu-live{display:flex;flex-direction:column;animation:popIn .2s var(--ease)}
+.menu-live[hidden]{display:none}
+.ml-row{display:grid;grid-template-columns:56px minmax(0,1fr) 1.1em;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--vind-20);color:var(--vind-text)}
+.ml-th{width:56px;height:56px;border-radius:6px;overflow:hidden;background:#f2f2f0;display:grid;place-items:center;color:var(--vind-60);font-style:normal}
+.ml-th img{width:100%;height:100%;object-fit:cover}
+.ml-th i{font-style:normal;font-size:18px;font-weight:300}
+.ml-b{display:grid;gap:2px;min-width:0}
+.ml-type{font-size:11px;color:var(--vind-60);letter-spacing:.06em}
+.ml-t{font-weight:300;font-size:clamp(18px,1.6vw,26px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-s{font-size:13px;color:var(--vind-80);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-row mark,.ml-t mark{background:none;color:var(--accent)}
+.ml-row .wx-arrow{width:1em;height:1em;color:var(--vind-60);transition:color .25s,transform .35s var(--ease)}
+.ml-row:hover .ml-t,.ml-row:focus-visible .ml-t{color:var(--accent)}
+.ml-row:hover .wx-arrow,.ml-row:focus-visible .wx-arrow{color:var(--accent);transform:translate(-3px,-3px)}
+.ml-row:focus-visible{outline:0}
+.ml-all{align-self:flex-start;margin-top:16px;height:40px;padding:0 20px;border-radius:999px;background:var(--vind-text);color:#fff;font-size:14px;transition:background .25s var(--ease)}
+.ml-all:hover{background:var(--accent)}
+.ml-none{padding:20px 0;color:var(--vind-80)}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -4280,6 +4300,7 @@ function renderMenu(){
     <div class="menu-in">
       <div class="mn-main">
         <form class="menu-search" role="search">${icon('i-search')}<input type="search" placeholder="חיפוש באתר" aria-label="חיפוש באתר" autocomplete="off"></form>
+        <div class="menu-live" id="menu-live" hidden></div>
         <nav>
           ${NAV.map(([label,page],i)=>`<a href="#/${page==='projects'?'projects':''}" ${page?`data-nav="${page}"`:'data-soon'} data-pv="${i}"
               style="--i:${i}" ${page===state.page?'aria-current="page"':''}><span class="mn-i">${String(i+1).padStart(2,'0')}</span><span class="mn-t">${label}</span></a>`).join('')}
@@ -4301,6 +4322,34 @@ function renderMenu(){
   m.querySelector('nav').addEventListener('mouseleave',()=>show(cur));
   const x=document.getElementById('menu-close');
   if(x) x.addEventListener('click',closeMenu);
+
+  /* live results: the pages that match show up while typing, before anything is submitted */
+  const inp=m.querySelector('.menu-search input'), live=m.querySelector('#menu-live');
+  const paintLive=()=>{
+    const q=inp.value.trim(), toks=normQ(q).split(/\s+/).filter(Boolean);
+    m.classList.toggle('searching',!!toks.length);
+    if(!toks.length){ live.hidden=true; live.innerHTML=''; return; }
+    const all=searchRun(q), top=all.slice(0,6);
+    live.hidden=false;
+    live.innerHTML = all.length
+      ? top.map(r=>`<a class="ml-row" href="#/" ${r.attr}>
+          <span class="ml-th">${r.img?`<img src="${r.img}" alt="" loading="lazy">`:`<i>${esc(r.type[0])}</i>`}</span>
+          <span class="ml-b"><span class="ml-type">${esc(r.type)}</span><b class="ml-t">${hl(r.title,toks)}</b>${r.sub?`<span class="ml-s">${hl(r.sub,toks)}</span>`:''}</span>
+          <svg class="wx-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M9.5 9.5l-7-7M8.5 2.5h-6v6"/></svg></a>`).join('')
+        + (all.length>top.length?`<button type="button" class="ml-all" data-allres>כל ${all.length} התוצאות</button>`:'')
+      : `<p class="ml-none">לא נמצאו תוצאות עבור “${esc(q)}”</p>`;
+  };
+  inp.addEventListener('input',paintLive);
+  inp.addEventListener('keydown',e=>{
+    const rows=[...live.querySelectorAll('.ml-row')]; if(!rows.length) return;
+    if(e.key==='ArrowDown'){ e.preventDefault(); rows[0].focus(); }
+  });
+  live.addEventListener('keydown',e=>{
+    const rows=[...live.querySelectorAll('.ml-row')], i=rows.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){ e.preventDefault(); (rows[i+1]||rows[i])?.focus(); }
+    if(e.key==='ArrowUp'){ e.preventDefault(); i>0?rows[i-1].focus():inp.focus(); }
+  });
+  live.addEventListener('click',e=>{ if(e.target.closest('[data-allres]')){ state.q=inp.value; state.sf='all'; go('search'); } });
 }
 
 /* ============================================================
