@@ -2506,9 +2506,11 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .menu.open .mn-main{transform:none}
 .mn-brand{margin-bottom:18px}
 .menu-close{top:30px;inset-inline:auto;left:40px}
+.mn-main{padding-top:30px}
+.menu-search{margin-inline-end:44px}
 .menu-search{margin-bottom:10px}
 .menu nav{flex-direction:row;flex-wrap:wrap;align-items:center;flex:none}
-.menu nav a.pri{width:100%;font-size:26px;padding-block:13px;gap:16px}
+.menu nav a.pri{width:100%;font-size:clamp(22px,3.4vh,26px);padding-block:clamp(8px,1.5vh,12px);gap:16px}
 .menu nav a.pri .mn-i{font-size:11px;width:22px}
 .menu nav a.sec{width:auto;font-size:14px;font-weight:400;letter-spacing:0;padding:8px 16px;margin:16px 6px 0 0;border:0;border-radius:999px;background:#f2f2f0}
 .menu nav a.sec::after{display:none}
@@ -4612,17 +4614,13 @@ function renderMenu(){
     <button class="menu-close" id="menu-close" type="button" aria-label="סגירת תפריט"><span></span></button>
     <div class="menu-in">
       <div class="mn-main">
-        <a class="mn-brand" href="#/" data-nav="home"><svg class="brand-mark" viewBox="0 0 63 63" aria-hidden="true"><use href="#cv-mark"/></svg><span>כהן וינד ושות׳<small>אדריכלות ותכנון ערים</small></span></a>
         <form class="menu-search" role="search">${icon('i-search')}<input type="search" placeholder="חיפוש באתר" aria-label="חיפוש באתר" autocomplete="off"></form>
         <div class="menu-live" id="menu-live" hidden></div>
         <nav>
-          ${NAV.map(([label,page],i)=>`${i===5?'<hr class="mn-hr">':''}<a class="${i>=5?'sec':'pri'}" href="#/${page==='projects'?'projects':''}" ${page?`data-nav="${page}"`:'data-soon'} data-pv="${i}"
-              style="--i:${i}" ${page===state.page?'aria-current="page"':''}>${i<5?`<span class="mn-i">${String(i+1).padStart(2,'0')}</span>`:''}<span class="mn-t">${label}</span></a>`).join('')}
+          ${NAV.map(([label,page],i)=>`<a class="pri" href="#/${page==='projects'?'projects':''}" ${page?`data-nav="${page}"`:'data-soon'} data-pv="${i}"
+              style="--i:${i}" ${page===state.page?'aria-current="page"':''}><span class="mn-i">${String(i+1).padStart(2,'0')}</span><span class="mn-t">${label}</span></a>`).join('')}
         </nav>
         <div class="menu-contact"><span>משרדים בירושלים ובתל אביב</span><span class="mn-lang"><b>HEB</b> / EN</span></div>
-      </div>
-      <div class="mn-pv" aria-hidden="true">
-        ${NAV.map(([label,page],i)=>`<figure data-pv="${i}"${page==='team'?' class="collage"':''}>${page==='team'?TEAM_ROLES.map(r=>r[2]).filter(Boolean).slice(0,6).map(u=>`<img src="${u}" alt="" decoding="async">`).join(''):`<img src="${pv(page)[0]}" alt="" decoding="async">`}<figcaption>${esc(pv(page)[1])}</figcaption></figure>`).join('')}
       </div>
     </div>`;
   const m=document.getElementById('menu');
