@@ -1192,31 +1192,14 @@ img.icoimg.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
 /* Gallery, AAT-style: three columns, staggered down by column so the
    rows never line up, a big plate and a quiet caption. Pictures keep their own
    proportion from cardAR. */
-.grid{container-type:inline-size;display:flex;flex-direction:column;align-items:stretch;row-gap:clamp(70px,11vw,210px)}
-/* Rows of three columns whose pictures take one or two of them, the way the
-   reference does: portrait + landscape, landscape + portrait, three portraits,
-   a single wide one. The picture that spans two sets the row's height; its
-   neighbours fill that height, and the captions line up on a shared row. */
-.batch{--g:clamp(20px,2.8vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);align-items:start;
-  --col:calc((100cqw - 2 * var(--g)) / 3);--span2:calc(var(--col) * 2 + var(--g))}
-.batch .card{display:block;min-width:0;flex:none}
-.batch .card .shot{aspect-ratio:auto;width:100%;height:var(--H);position:relative}
-.batch .card .shot img{position:absolute;inset:0}
-.b-pl,.b-lp{--H:calc(var(--span2) / 1.8)}
-.b-l{--H:calc(var(--span2) / 2.2)}
-.b-ppp,.b-pgp{--H:calc(var(--col) / .9)}
-.batch .card .meta{margin-top:16px;gap:6px}
-.batch .card h3{font-size:var(--t-title);font-weight:300;letter-spacing:.01em}
-.b-pl .card:nth-child(1){grid-column:1}.b-pl .card:nth-child(2){grid-column:2/span 2}
-.b-lp .card:nth-child(1){grid-column:1/span 2}.b-lp .card:nth-child(2){grid-column:3}
-.b-ppp .card:nth-child(1){grid-column:1}.b-ppp .card:nth-child(2){grid-column:2}.b-ppp .card:nth-child(3){grid-column:3}
-.b-pgp .card:nth-child(1){grid-column:1}.b-pgp .card:nth-child(2){grid-column:3}
-.b-l .card:nth-child(1){grid-column:2/span 2}
-@media (max-width:800px){
-  .batch{grid-template-columns:1fr;row-gap:48px}
-  .batch .card{grid-column:1 !important}
-  .batch .card .shot{height:auto;aspect-ratio:4/3}
-}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rowgap) clamp(20px,2.4vw,44px);align-items:start}
+.grid .card{flex:none}
+.grid .card:nth-child(3n+2){margin-top:clamp(50px,7vw,130px)}
+.grid .card:nth-child(3n){margin-top:clamp(20px,3vw,60px)}
+.grid .card .meta{margin-top:16px;gap:6px}
+.grid .card h3{font-size:var(--t-title);font-weight:300;letter-spacing:.01em}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-child(3n),.grid .card:nth-child(3n+2){margin-top:0}.grid .card:nth-child(even){margin-top:clamp(40px,8vw,90px)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.grid .card:nth-child(even){margin-top:0}}
 .view-map{margin-top:clamp(40px,6vh,64px)}
 /* The map on the projects page is given the same two rules as the one at
    home: the page's container decides its width, and its height stops at
@@ -3173,28 +3156,15 @@ function resultsHTML(){
   return gridHTML(items);
 }
 
-/* batch kinds: [name, items, aspect of the picture that sets the row's height,
-   which items carry it] */
-const BATCHES = [
-  ['pl',2,1.5,[1]], ['lp',2,1.5,[0]], ['ppp',3,.78,[0,1,2]],
-  ['l',1,1.9,[0]], ['pgp',2,.78,[0,1]]
-];
 function gridHTML(items){
-  const rows=[]; let k=0, i=0;
-  while(i<items.length){
-    let [name,n,ar,sz]=BATCHES[k%BATCHES.length]; k++;
-    let take=items.slice(i,i+n); i+=take.length;
-    if(take.length<n){ [name,n,ar,sz]=BATCHES[3]; }   /* a short last row falls back to the single wide one */
-    rows.push(`<div class="batch b-${name}">${take.map((p,j)=>`
-    <a class="card rv${sz.includes(j)?' sz':''}" href="#/projects" data-project="${p.id}" style="--sz:${ar}">
+  return `<div class="grid">${items.map(p=>`
+    <a class="card rv" href="#/projects" data-project="${p.id}" style="--ar:${cardAR(p)}">
       <div class="shot rv-img"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"></div>
       <div class="meta">
         <h3>${esc(p.title)}</h3>
         <div class="sub"><div class="cap">${esc(p.place)}</div>${marks(p)}</div>
       </div>
-    </a>`).join('')}</div>`);
-  }
-  return `<div class="grid">${rows.join('')}</div>`;
+    </a>`).join('')}</div>`;
 }
 
 /* An index rather than a data table: five columns, hairline rules, and
