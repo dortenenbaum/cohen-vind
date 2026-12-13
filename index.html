@@ -2462,7 +2462,6 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   border-top:1.5px solid var(--accent);border-left:1.5px solid var(--accent);opacity:0;transform:translate(8px,8px) rotate(0deg);transition:opacity .3s var(--ease),transform .4s var(--ease)}
 .menu nav a.pri:hover::after{opacity:1;transform:none}
 .menu nav a.sec{font-size:clamp(15px,2.1vh,19px);font-weight:300;color:var(--vind-80);padding-block:6px;position:relative}
-.menu nav a.sec::after{display:none}
 .menu nav a.sec::before{content:"";position:absolute;inset-inline:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s var(--ease)}
 .menu nav a.sec:hover::before{transform:scaleX(1)}
 .menu nav a.sec:hover{color:var(--vind-text)}
@@ -2495,34 +2494,59 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .menu-contact{flex-direction:row}
 .menu nav a.pri::after{content:"↖";width:auto;height:auto;border:0;font-size:.38em;color:var(--accent)}
 .menu nav:hover a.pri{opacity:.42}
-/* ---- menu, third direction: a floating white card beside the burger, picture as a second card ---- */
-.menu-backdrop{display:block;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.menu{background:transparent;overflow:visible;transform:none;transition:opacity .35s var(--ease),visibility 0s .35s}
+/* ---- menu, fourth direction, after motherdesign.com: a bar of hairline-boxed cells with a wipe on hover, a framed picture under it ---- */
+.menu-backdrop{display:none}
+.menu{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden;transform:none;
+  transition:opacity .35s var(--ease),visibility 0s .35s}
 .menu.open{transform:none;transition:opacity .35s var(--ease),visibility 0s}
-.menu-in{display:contents}
-.mn-main{--mw:min(420px,calc(100vw - 24px));position:absolute;top:14px;left:14px;bottom:auto;height:auto;flex:none;width:var(--mw);max-height:calc(100vh - 28px);overflow:auto;
-  padding:26px 26px 20px;background:#fff;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);
-  transform:translateY(-8px) scale(.985);transform-origin:top left;transition:transform .5s var(--ease-settle)}
-.menu.open .mn-main{transform:none}
-.mn-brand{margin-bottom:18px}
-.menu-close{top:30px;inset-inline:auto;left:40px}
-.menu-search{margin-bottom:10px}
-.menu nav{flex-direction:row;flex-wrap:wrap;align-items:center;flex:none}
-.menu nav a.pri{width:100%;font-size:26px;padding-block:13px;gap:16px}
-.menu nav a.pri .mn-i{font-size:11px;width:22px}
-.menu nav a.sec{width:auto;font-size:14px;font-weight:400;letter-spacing:0;padding:8px 16px;margin:16px 6px 0 0;border:0;border-radius:999px;background:#f2f2f0}
-.menu nav a.sec::after{display:none}
-.menu nav:hover a.sec{opacity:.6}
-.menu nav:hover a.sec:hover{opacity:1;background:#e8e8e5}
+.menu-in,.mn-main{display:contents}
+.menu-close{top:14px;inset-inline:auto;left:14px;width:48px;height:48px;border:1px solid #111;background:#fff;z-index:5}
+.menu-close:before{display:none}
+.menu-close span{left:11px;top:23px}
+.menu-close span,.menu-close span:after{background:#111}
+.mn-brand{position:absolute;z-index:4;top:14px;inset-inline-start:14px;height:48px;margin:0;padding:0 14px;gap:10px;border:1px solid #111;background:#fff}
+.mn-brand svg{width:28px;height:28px}
+.mn-brand span{font-size:13px;font-weight:600}
+.mn-brand small{display:none}
+.menu nav{position:absolute;z-index:4;top:14px;inset-inline-start:calc(14px + 200px);display:flex;flex-direction:row;flex-wrap:nowrap;width:auto;gap:0}
+.menu nav a,.menu nav a.pri,.menu nav a.sec{flex:0 0 auto;gap:0;position:relative;overflow:hidden;display:flex;align-items:center;width:auto;height:48px;margin:0;margin-inline-start:-1px;padding:0 18px;
+  border:1px solid #111;border-radius:0;background:#fff;font-size:15px;font-weight:400;letter-spacing:0;line-height:1;color:#111;white-space:nowrap;opacity:1!important;transform:none!important}
+.menu nav a::after,.menu nav a.pri::after,.menu nav a.sec::after{content:"";display:block;position:absolute;inset:0 -1px;width:auto;height:auto;border:0;align-self:auto;background:#111;opacity:1;font-size:0;margin:0;
+  transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease)}
+.menu nav a:hover::after,.menu nav a.pri:hover::after{transform:scaleY(1);opacity:1}
+.menu nav a .mn-t,.menu nav a .mn-i{position:relative;z-index:1;transition:color .2s var(--ease)}
+.menu nav a:hover .mn-t,.menu nav a:hover .mn-i{color:#fff}
+.menu nav a .mn-i{display:none}
+.menu nav a[aria-current=page]{background:#111}
+.menu nav a[aria-current=page] .mn-t{color:#fff}
 .mn-hr{display:none}
-.menu-contact{margin-top:22px;padding-top:14px;border-top:1px solid var(--vind-20);font-size:12px;display:flex;justify-content:space-between}
-.mn-pv{position:absolute;top:14px;left:calc(14px + min(420px,calc(100vw - 24px)) + 12px);width:min(380px,calc(100vw - 480px));height:min(620px,calc(100vh - 28px));
-  border-radius:24px;overflow:hidden;background:#eee;box-shadow:0 24px 70px rgba(0,0,0,.12)}
+.menu-search{position:absolute;z-index:4;top:calc(14px + 48px + 14px);inset-inline-start:14px;width:min(440px,calc(100vw - 28px));height:48px;margin:0;padding:0 16px;
+  border:1px solid #111;background:#fff}
+.menu-search:focus-within{border-color:#111;box-shadow:0 0 0 1px #111}
+.menu-live{position:absolute;z-index:4;top:calc(14px + 48px + 14px + 48px - 1px);inset-inline-start:14px;width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 190px);overflow:auto;
+  padding:0 16px 8px;background:#fff;border:1px solid #111}
+.menu-contact{position:absolute;z-index:4;bottom:14px;inset-inline-start:14px;margin:0;padding:0 16px;height:44px;display:flex;align-items:center;gap:20px;border:1px solid #111;background:#fff;font-size:13px}
+.menu.searching .mn-pv{opacity:.25}
+.mn-pv{position:absolute;inset:auto;top:calc(14px + 48px + 14px);inset-inline:14px;bottom:14px;width:auto;height:auto;border:1px solid #111;border-radius:0;background:#e9e9e6;overflow:hidden;box-shadow:none}
 .mn-pv figure,.mn-pv figure.collage{inset:0;top:0;left:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
-.mn-pv figure.collage{width:100%}
 .mn-pv img{border-radius:0}
-.mn-pv figcaption{inset-inline:auto;inset-inline-start:14px;top:auto;bottom:14px;color:var(--vind-text);text-shadow:none}
-@media (max-width:1000px){.mn-pv{display:none}}
+.mn-pv figcaption{inset-inline:auto;inset-inline-end:14px;top:auto;bottom:14px;color:#111;text-shadow:none}
+@media (max-width:1100px){.menu nav a,.menu nav a.pri,.menu nav a.sec{padding:0 12px;font-size:14px}}
+@media (max-width:900px){
+  /* phone: Mother's dark panel, big semibold links in the middle, offices at the foot */
+  .menu{background:#111;color:#fff}
+  .menu-close{background:#111;border-color:#fff;left:14px}.menu-close span,.menu-close span:after{background:#fff}
+  .mn-brand{background:#111;border-color:#fff;color:#fff}
+  .mn-pv{display:none}
+  .menu nav{position:absolute;top:84px;bottom:90px;inset-inline:14px;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px}
+  .menu nav a,.menu nav a.pri,.menu nav a.sec{height:auto;padding:6px 0;border:0;background:transparent;color:#fff;font-size:clamp(30px,8vw,52px);font-weight:600;margin:0;overflow:visible}
+  .menu nav a::after{display:none}
+  .menu nav a:hover .mn-t{color:var(--accent)}
+  .menu nav a[aria-current=page]{background:transparent}.menu nav a[aria-current=page] .mn-t{color:var(--accent)}
+  .menu-search{top:auto;bottom:62px;inset-inline:14px;width:auto;border-color:#fff;background:#111;color:#fff}
+  .menu-search input{color:#fff}.menu-search svg{color:#fff}
+  .menu-contact{background:transparent;border:0;color:#fff;padding:0;bottom:16px}.menu-contact span,.mn-lang b{color:#fff}
+}
 /* ---- gallery grid, after motherdesign.com/work: equal columns, one picture ratio, quiet caption ---- */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,3.6vw,64px) var(--gap);align-items:start}
 .grid .card{flex:none;min-width:0}
