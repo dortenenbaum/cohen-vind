@@ -2253,7 +2253,8 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .pclose:hover{background:var(--vind-text);color:#fff}
 .pchips{gap:8px;padding-inline:8px}
 .pchip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 12px;border-radius:999px;background:#f2f2f0;
-  font-size:13px;color:var(--vind-text);white-space:nowrap}
+  font-size:13px;color:var(--vind-text);white-space:nowrap;border:0;font-family:inherit;cursor:pointer;transition:background .2s var(--ease)}
+.pchip:hover{background:#e8e8e5}
 .pchip .mk{width:18px;height:18px;color:var(--accent)}
 .pchip .mk.lt{min-width:18px;font-size:12px}
 .pspecs{margin:0;gap:0;padding-inline:8px;border-top:1px solid var(--vind-20)}
@@ -3740,10 +3741,10 @@ const panel = p => `<aside class="mappanel rv">
           <div class="place">${esc(p.place)}, ישראל</div>
         </div>
         <div class="pchips">
-          <span class="pchip">${av(p.plan)}${esc(PLAN[p.plan].label)}</span>
-          <span class="pchip">${av(p.domain)}${esc(DOMAIN[p.domain].label)}</span>
-          <span class="pchip">${av(null,p.size)}${esc(SIZE[p.size].label)}</span>
-          <span class="pchip">${av('approved')}${esc(statusText(p))}</span>
+          <button class="pchip" data-pc="plan:${p.plan}">${av(p.plan)}${esc(PLAN[p.plan].label)}</button>
+          <button class="pchip" data-pc="domain:${p.domain}">${av(p.domain)}${esc(DOMAIN[p.domain].label)}</button>
+          <button class="pchip" data-pc="size:${p.size}">${av(null,p.size)}${esc(SIZE[p.size].label)}</button>
+          <button class="pchip" data-pc="status:${p.status}">${av('approved')}${esc(statusText(p))}</button>
         </div>
         ${spec(p)}
         ${pFacts(p)}
@@ -5362,7 +5363,7 @@ function behindCurtain(swap){
     });
   },510);
 }
-function go(page,view){
+function go(page,view,pre){
   closeMenu();
   behindCurtain(()=>{
     state.page=page; state.selected=null;
@@ -5371,6 +5372,7 @@ function go(page,view){
       state.view=view||'grid'; state.plan='all'; state.sort='recent'; state.recent=false;
       state.f={status:[],size:[],domain:[],region:[]};
       state.zoom=1; state.pan={x:0,y:0};
+      if(pre){ if(pre.k==='plan') state.plan=pre.v; else state.f[pre.k]=[pre.v]; }
     }
     render(); scrollTo(0,0); document.body.classList.remove('hdr-away');
   });
@@ -5987,6 +5989,7 @@ document.addEventListener('click',e=>{
   const pop=t.closest('[data-pop]');
   if(pop){const panel=pop.parentElement.querySelector('.pop');const open=!panel.classList.contains('open');closePops(panel);panel.classList.toggle('open',open);return}
 
+  const pc=t.closest('[data-pc]'); if(pc){const [k,v]=pc.dataset.pc.split(':'); go('projects','grid',{k,v}); return}
   const opt=t.closest('[data-filter]');
   if(opt){
     const g=opt.dataset.filter,v=opt.dataset.val,arr=state.f[g],i=arr.indexOf(v);
