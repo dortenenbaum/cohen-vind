@@ -2324,12 +2324,12 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mf-reset{align-self:flex-start;margin-top:4px;color:var(--vind-80);text-decoration:underline;text-underline-offset:3px;font-size:13px}
 .mf-reset:hover{color:var(--accent)}
 /* ---- real map (Leaflet) ---- */
-#gmap.leaflet-container{background:#e6e9ec;font-family:var(--face);outline:0}
+#gmap.leaflet-container{background:#e8ecef;font-family:var(--face);outline:0}
 .lf-base{filter:grayscale(1) brightness(1.04) contrast(.92)}
 .lf-lbl{filter:grayscale(1);opacity:.8}
 .lf-city{width:0;height:0;overflow:visible}
-.lf-city span{position:absolute;transform:translate(-50%,7px);white-space:nowrap;font-size:12px;color:#5f5f5b;text-shadow:0 0 3px #f3f3f1,0 0 3px #f3f3f1;pointer-events:none}
-.lf-city.water span{transform:translate(-50%,-50%);color:#8a96a0;font-style:italic;letter-spacing:.14em}
+.lf-city span{position:absolute;transform:translate(-50%,7px);white-space:nowrap;font-size:12px;color:#5a5a56;text-shadow:0 0 3px #fafaf8,0 0 3px #fafaf8,0 0 2px #fafaf8;pointer-events:none}
+.lf-city.water span{transform:translate(-50%,-50%);color:#8d9aa4;font-style:italic;letter-spacing:.14em}
 .lf-zoomed .lf-city{display:none}
 .lf-pin{width:0!important;height:0!important;overflow:visible}
 .lf-pin .pin{left:0;top:0;animation:none}
@@ -2382,6 +2382,11 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .pchip .mk.lt.xl{font-size:7.5px}
 .mf-o .mk.lt{width:19px;height:19px;font-size:9px}
 .mf-o .mk.lt.xl{font-size:7.5px}
+/* the filter button is one of the map's round controls, identical to search / full screen / zoom */
+.mf-btn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--vind-text);box-shadow:0 0 0 1px rgba(0,0,0,.08);
+  transition:background .22s var(--ease),color .22s var(--ease)}
+.mf-btn:hover,.mf-btn[aria-expanded=true]{background:var(--vind-text);color:#fff}
+.mf-ico{width:16px;height:16px;stroke-width:1.6}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -5639,13 +5644,16 @@ function mountLeaflet(box){
     fetch('assets/map/israel.json').then(r=>r.json()).then(D=>{
       if(!map._loaded && !host._lmap) return;
       const add=(arr,style,pane)=>arr.forEach(f=>L.geoJSON({type:'Feature',geometry:f.g,properties:f.t},{renderer:cv,interactive:false,style:()=>style}).addTo(vec));
-      add(D.land,{fillColor:'#f5f5f3',fillOpacity:1,stroke:true,color:'#d6d6d2',weight:.8});
-      add(D.urban,{fillColor:'#e8e8e4',fillOpacity:1,stroke:false});
-      add(D.lakes,{fillColor:'#e6e9ec',fillOpacity:1,stroke:false});
-      add(D.rivers,{color:'#e1e5e8',weight:1.2,fill:false});
-      D.roads.forEach(f=>{ if(/Ferry/.test(f.t.type||'')) return; const major=/Major/.test(f.t.type||'');
-        L.geoJSON({type:'Feature',geometry:f.g},{renderer:cv,interactive:false,style:()=>({color:major?'#cfcfca':'#dddcd8',weight:major?1.8:1,fill:false})}).addTo(vec); });
-      add(D.borders,{color:'#bdbdb8',weight:1,dashArray:'4 4',fill:false});
+      add(D.land,{fillColor:'#fafaf8',fillOpacity:1,stroke:true,color:'#d2d5d6',weight:.9});
+      add(D.urban,{fillColor:'#efeeea',fillOpacity:1,stroke:false});
+      add(D.lakes,{fillColor:'#e8ecef',fillOpacity:1,stroke:true,color:'#d9dde0',weight:.6});
+      add(D.rivers,{color:'#e3e8eb',weight:1,fill:false});
+      const roads=D.roads.filter(f=>!/Ferry/.test(f.t.type||''));
+      const rd=(f,o)=>L.geoJSON({type:'Feature',geometry:f.g},{renderer:cv,interactive:false,style:()=>o}).addTo(vec);
+      roads.forEach(f=>{ if(!/Major/.test(f.t.type||'')) rd(f,{color:'#e9e8e4',weight:1,fill:false}); });
+      roads.forEach(f=>{ if(/Major/.test(f.t.type||'')) rd(f,{color:'#dad9d4',weight:2.6,fill:false}); });
+      roads.forEach(f=>{ if(/Major/.test(f.t.type||'')) rd(f,{color:'#ffffff',weight:1.4,fill:false}); });
+      add(D.borders,{color:'#c4c4bf',weight:1,dashArray:'3 5',fill:false});
     }).catch(()=>{ leafBlocked=true; map.remove(); host._lmap=null; host.hidden=true; stage.style.visibility=''; refresh(); });
     const base=L.tileLayer(TILES,{subdomains:'abcd',maxZoom:19,className:'lf-base'}).addTo(map);
     let tiled=false;
