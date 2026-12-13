@@ -2135,6 +2135,25 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .mapsearch svg,.mapfull-btn svg{color:currentColor}
 .mapfull-btn{top:72px}
 .mapnote{background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.08);color:var(--vind-80)}
+
+/* ---- careers ---- */
+.jn-hero{padding-top:clamp(56px,9vw,150px);padding-bottom:clamp(48px,6vw,110px)}
+.jn-kicker{font-size:var(--t-ui);color:var(--accent);letter-spacing:.4px;margin-bottom:clamp(18px,2vw,32px)}
+.jn-h1{font-weight:300;font-size:clamp(44px,7.2vw,132px);line-height:1.02;letter-spacing:-.025em;margin:0;max-width:14ch}
+.jn-lede{font-size:clamp(18px,1.55vw,28px);line-height:1.5;color:var(--vind-80);max-width:46ch;margin:clamp(28px,3.4vw,60px) 0 0}
+.jn-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(32px,4vw,72px);max-width:62em}
+.jn-tag{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:#f2f2f0;
+  font-size:var(--t-ui);color:var(--vind-text);letter-spacing:.2px}
+.jn-track{padding-bottom:clamp(48px,6vw,110px)}
+.jn-list{list-style:none;margin:clamp(20px,2.4vw,40px) 0 0;padding:0;border-top:1px solid var(--vind-20)}
+.jn-row{display:grid;grid-template-columns:clamp(56px,6vw,110px) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,60px);
+  align-items:baseline;padding-block:clamp(22px,2.6vw,44px);border-bottom:1px solid var(--vind-20)}
+.jn-n{font-size:var(--t-ui);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.jn-t{margin:0;font-weight:400;font-size:clamp(20px,1.9vw,34px);line-height:1.2;letter-spacing:-.01em}
+.jn-b{margin:0;font-size:clamp(15px,1.15vw,20px);line-height:1.6;color:var(--vind-80)}
+.jn-alumni{padding-block:clamp(40px,6vw,120px)}
+.jn-quote{font-weight:300;font-size:clamp(26px,3.3vw,60px);line-height:1.22;letter-spacing:-.015em;max-width:30ch;margin:0}
+@media (max-width:760px){.jn-row{grid-template-columns:44px minmax(0,1fr);}.jn-b{grid-column:2}}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3562,31 +3581,29 @@ function jobRow(j,i){
 
 function joinHTML(){
   return `
-  <div class="band rv rv-img">
-    <img src="assets/band.jpg" data-par="6" alt="">
-    <div class="band-title">בואו לעבוד אתנו</div>
-  </div>
-
-  <section class="wrap page-head rv">
-    <h1 class="t-display meas">בואו לתכנן אתנו את העתיד</h1>
-    <p class="t-body" style="max-width:88ch">אצלנו לא נשארים מאחורי הקלעים. כבר מהשלבים הראשונים, כל מתכנן ומתכננת לוקחים חלק בהובלת פרויקטים, בעבודה מול צוותי תכנון, יועצים ולקוחות, ובחשיפה ישירה לתהליכי קבלת ההחלטות. אנו מאמינים שהתפתחות מקצועית היא תהליך אישי.</p>
+  <section class="wrap jn-hero">
+    <div class="jn-kicker rv">קריירה</div>
+    <h1 class="jn-h1 rv">בואו לתכנן אתנו<br>את העתיד</h1>
+    <p class="jn-lede rv">אצלנו לא נשארים מאחורי הקלעים. כבר מהשלבים הראשונים, כל מתכנן ומתכננת לוקחים חלק בהובלת פרויקטים, בעבודה מול צוותי תכנון, יועצים ולקוחות, ובחשיפה ישירה לתהליכי קבלת ההחלטות. אנו מאמינים שהתפתחות מקצועית היא תהליך אישי.</p>
+    <div class="jn-tags rv" aria-label="תחומי עשייה">
+      ${AREAS.map(t=>`<span class="jn-tag">${esc(t)}</span>`).join('')}
+    </div>
   </section>
 
-  <section class="wrap sec" style="padding-top:clamp(12px,1.4vw,24px)">
+  <section class="wrap jn-track">
     <div class="sec-head rv"><h2 class="t-display">מסלול ההתפתחות</h2></div>
-    <div class="tl">
-      ${TRACK.map(([t,b],i)=>`<div class="tl-row rv">
-        <img class="ph" src="${['assets/c2.jpg','assets/c3.jpg'][i%2]}" alt="" loading="lazy">
-        <div class="txt"><h3 class="t-title">${esc(t)}</h3><p class="t-body dim">${esc(b)}</p></div>
-      </div>`).join('')}
-    </div>
+    <ol class="jn-list">
+      ${TRACK.map(([t,b],i)=>`<li class="jn-row rv">
+        <span class="jn-n">${String(i+1).padStart(2,'0')}</span>
+        <h3 class="jn-t">${esc(t)}</h3>
+        <p class="jn-b">${esc(b)}</p>
+      </li>`).join('')}
+    </ol>
   </section>
 
-  <section class="wrap sec">
-    <div class="sec-head rv">
-      <h2 class="t-display">קהילת הבוגרים שלנו</h2>
-      <p class="t-body dim" style="max-width:88ch">בוגרי המשרד ממלאים כיום תפקידי מפתח בעולם התכנון בישראל – במשרדים ממשלתיים, מחוזות, רשויות מקומיות וארגונים מובילים בתחום.</p>
-    </div>
+  <section class="wrap jn-alumni rv">
+    <div class="jn-kicker">קהילת הבוגרים שלנו</div>
+    <p class="jn-quote">בוגרי המשרד ממלאים כיום תפקידי מפתח בעולם התכנון בישראל – במשרדים ממשלתיים, מחוזות, רשויות מקומיות וארגונים מובילים בתחום.</p>
   </section>
 
   ${JOBS.length?`<section class="wrap sec">
