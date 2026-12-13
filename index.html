@@ -3779,7 +3779,7 @@ function mapFilterHTML(){
       ${n?`<span class="mf-n">${n}</span>`:''}
     </button>
     <div class="mf-panel${state.mfOpen?' open':''}" role="dialog" aria-label="סינון פרויקטים">
-      ${FILTERS.map(f=>`<div class="mf-grp"><div class="mf-t t-micro">${f.label}</div><div class="mf-opts">
+      ${FILTERS.filter(f=>f.key!=="region").map(f=>`<div class="mf-grp"><div class="mf-t t-micro">${f.label}</div><div class="mf-opts">
         ${Object.entries(f.dict).map(([k,v])=>`<button class="mf-o t-ui" data-filter="${f.key}" data-val="${k}" aria-pressed="${state.f[f.key].includes(k)}">
           ${f.icons==='glyph'?av(k):f.icons==='letter'?av(null,k):''}<span>${v.label}</span><span class="mf-c">${cnt(f.key,k)}</span></button>`).join('')}
       </div></div>`).join('')}
