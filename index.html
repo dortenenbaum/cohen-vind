@@ -2083,6 +2083,22 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .hs-item:hover .hs-cap,.hs-item:focus-visible .hs-cap{opacity:1}
 @media (hover:none){.hs-cap{opacity:1}}
 @media (max-width:760px){.hs-item{height:calc(var(--h) * 2.2vw);max-height:none}}
+
+/* ---- tags: hairline black pills for the primary set, soft grey pills for the
+   secondary one, solid black when selected. Icons stay, but in grey. ---- */
+.plan{border:1px solid var(--vind-text);color:var(--vind-text);background:transparent;padding:8px 18px}
+.plan:hover{border-color:var(--vind-text);background:var(--vind-10)}
+.plan[aria-pressed="true"]{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.chip,.view-btn{background:#ececec;border-color:#ececec;color:var(--vind-text)}
+.chip:hover,.view-btn:hover{background:#e0e0e0;border-color:#e0e0e0;color:var(--vind-text)}
+.chip.on,.view-btn[aria-pressed="true"],.view-btn[aria-pressed="true"]:hover{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.chip .cnt{background:#fff;color:var(--vind-text)}
+.badge{border-color:currentColor;color:inherit;font-weight:400}
+.badge.on,.plan[aria-pressed="true"] .badge.on{background:#fff;border-color:#fff;color:var(--vind-text)}
+.count .badge.on{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.plan img.icoimg,.plan .ico{width:26px;height:26px;filter:grayscale(1)}
+.plan[aria-pressed="true"] img.icoimg,.plan[aria-pressed="true"] .ico{filter:grayscale(1) brightness(1.15)}
+.chip svg,.view-btn svg{opacity:1}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
