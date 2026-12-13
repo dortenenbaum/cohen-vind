@@ -2495,6 +2495,34 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .menu-contact{flex-direction:row}
 .menu nav a.pri::after{content:"↖";width:auto;height:auto;border:0;font-size:.38em;color:var(--accent)}
 .menu nav:hover a.pri{opacity:.42}
+/* ---- menu, third direction: a floating white card beside the burger, picture as a second card ---- */
+.menu-backdrop{display:block;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.menu{background:transparent;overflow:visible;transform:none;transition:opacity .35s var(--ease),visibility 0s .35s}
+.menu.open{transform:none;transition:opacity .35s var(--ease),visibility 0s}
+.menu-in{display:contents}
+.mn-main{--mw:min(420px,calc(100vw - 24px));position:absolute;top:14px;left:14px;bottom:auto;height:auto;flex:none;width:var(--mw);max-height:calc(100vh - 28px);overflow:auto;
+  padding:26px 26px 20px;background:#fff;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);
+  transform:translateY(-8px) scale(.985);transform-origin:top left;transition:transform .5s var(--ease-settle)}
+.menu.open .mn-main{transform:none}
+.mn-brand{margin-bottom:18px}
+.menu-close{top:30px;inset-inline:auto;left:40px}
+.menu-search{margin-bottom:10px}
+.menu nav{flex-direction:row;flex-wrap:wrap;align-items:center;flex:none}
+.menu nav a.pri{width:100%;font-size:26px;padding-block:13px;gap:16px}
+.menu nav a.pri .mn-i{font-size:11px;width:22px}
+.menu nav a.sec{width:auto;font-size:14px;font-weight:400;letter-spacing:0;padding:8px 16px;margin:16px 6px 0 0;border:0;border-radius:999px;background:#f2f2f0}
+.menu nav a.sec::after{display:none}
+.menu nav:hover a.sec{opacity:.6}
+.menu nav:hover a.sec:hover{opacity:1;background:#e8e8e5}
+.mn-hr{display:none}
+.menu-contact{margin-top:22px;padding-top:14px;border-top:1px solid var(--vind-20);font-size:12px;display:flex;justify-content:space-between}
+.mn-pv{position:absolute;top:14px;left:calc(14px + min(420px,calc(100vw - 24px)) + 12px);width:min(380px,calc(100vw - 480px));height:min(620px,calc(100vh - 28px));
+  border-radius:24px;overflow:hidden;background:#eee;box-shadow:0 24px 70px rgba(0,0,0,.12)}
+.mn-pv figure,.mn-pv figure.collage{inset:0;top:0;left:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
+.mn-pv figure.collage{width:100%}
+.mn-pv img{border-radius:0}
+.mn-pv figcaption{inset-inline:auto;inset-inline-start:14px;top:auto;bottom:14px;color:var(--vind-text);text-shadow:none}
+@media (max-width:1000px){.mn-pv{display:none}}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -5401,6 +5429,7 @@ const closeMenu=()=>{
   setTimeout(()=>{ if(!menu.classList.contains('open')){menu.hidden=true;scrim.hidden=true} },900);
 };
 if(scrim) scrim.addEventListener('click',closeMenu);
+menu.addEventListener('click',e=>{ if(e.target===menu) closeMenu() });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.classList.contains('open')) closeMenu(); });
 burger.addEventListener('click',()=> burger.getAttribute('aria-expanded')==='true'?closeMenu():openMenu());
 
