@@ -2616,6 +2616,13 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   font-size:12px;line-height:1;opacity:1;position:static;top:0;margin-inline-start:6px;font-variant-numeric:tabular-nums}
 .plan[aria-pressed="true"] .pcount{display:none!important}
 .windex-row>.wx-go{justify-self:end}
+/* active filters: orange word, a quiet count dot and a small cross, all on one line */
+.tools .chip{align-items:center;gap:8px;line-height:1.3;padding-bottom:5px}
+.tools .chip .cnt,.tools .count .pcount{min-width:20px!important;height:20px!important;padding:0 5px!important;font-size:11px!important;transform:none!important;margin:0!important;align-self:center}
+.tools .chip .x{font-size:11px!important;line-height:1;opacity:.55;margin:0;padding:2px 0 2px 2px}
+.tools .chip .x:hover{opacity:1}
+.tools .count{gap:8px;align-items:center}
+.tools .reset{color:#74746f;padding-bottom:5px}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
