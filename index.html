@@ -2061,6 +2061,82 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   .cslide .shot,.cslide.career .shot{height:48vw}
   .tools{align-items:stretch}.tool-right,.views{width:100%}
 }
+
+/* ====== Projects interface, second pass: editorial tabs, a segmented switch,
+   and a map that floats its controls and its card over the plate ============ */
+.plan-bar{gap:6px clamp(22px,3vw,52px);padding-block:clamp(28px,4vw,64px) 10px}
+.plan{border:0;border-radius:0;padding:8px 0 12px;position:relative;gap:10px;background:none;
+  font-size:clamp(22px,2.5vw,44px);font-weight:300;letter-spacing:-.01em;line-height:1.05;color:var(--vind-80)}
+.plan:hover{color:var(--vind-text);border:0}
+.plan::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;border-radius:3px;background:var(--accent);
+  transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
+.plan:hover::after{transform:scaleX(.35)}
+.plan[aria-pressed="true"]{background:none;border:0;color:var(--vind-text)}
+.plan[aria-pressed="true"]::after{transform:scaleX(1)}
+.plan .icoimg,.plan .ico{display:none}
+.plan .badge,.plan .badge.on,.plan[aria-pressed="true"] .badge.on{background:none;border:0;min-width:0;height:auto;padding:0;
+  align-self:flex-start;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.02em;margin-top:2px}
+.tool-rule{background:var(--vind-text);height:1px;opacity:.9}
+.tools{padding-block:18px 26px}
+.tool-right{gap:10px 28px}
+.chip{border:0;border-bottom:1px dashed var(--vind-60);border-radius:0;height:auto;padding:4px 0;background:none;color:var(--vind-80)}
+.chip:hover{border-color:var(--accent);color:var(--vind-text)}
+.chip.on{background:none;border-bottom:1px solid var(--accent);color:var(--accent)}
+.chip .cnt{background:var(--accent);color:#fff}
+.chip::before{content:"+";color:var(--accent);margin-inline-end:6px;font-weight:700}
+.chip.on::before{content:"";margin:0}
+.views{background:var(--vind-text);padding:4px;border-radius:999px;gap:2px}
+.view-btn{border:0;height:36px;padding:6px 18px;color:#d6d6d4;background:none}
+.view-btn:hover{color:#fff;border:0}
+.view-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.view-btn svg{opacity:.9}
+
+/* map: rounded plate, desaturated so the orange is the only colour on it */
+.view-map .mapbox,.mapbox.mapdraw{border-radius:22px}
+.mapbox.full{border-radius:0}
+.mapstage>img.base{filter:grayscale(.45) contrast(1.05) brightness(1.03)}
+/* the card floats over the plate instead of splitting it */
+.mappanel{top:14px;right:14px;height:calc(100% - 28px);border-radius:20px;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 34px 80px -30px rgba(0,0,0,.5)}
+.mappanel .pinner{padding-top:56px}
+.mappanel img.shot{border-radius:14px}
+.pclose{top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(23,23,23,.85);font-size:14px}
+.pclose:hover{background:var(--accent)}
+.pcta{border:0;border-radius:999px;height:46px;padding:4px 8px 4px 22px;gap:22px;overflow:hidden}
+.pcta::before{background:var(--accent-900)}
+/* controls: one glass cluster each, not three loose squares */
+.mapzoom{flex-direction:column;gap:0;bottom:auto;top:14px;right:14px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.mapzoom button{width:42px;height:42px;border-radius:0;background:none;box-shadow:none;color:var(--vind-text)}
+.mapzoom button+button{border-top:1px solid rgba(0,0,0,.08)}
+.mapzoom button:hover{background:var(--accent);color:#fff}
+.mapsearch,.mapfull-btn,.mapfull-out{border-radius:50%;width:42px;height:42px;background:rgba(255,255,255,.78);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.mapsearch{top:calc(14px + 84px + 10px)}
+.mapfull-btn{top:calc(14px + 84px + 10px + 52px)}
+.mapbox.panel-open .mapzoom,.mapbox.panel-open .mapsearch,.mapbox.panel-open .mapfull-btn{opacity:0;pointer-events:none}
+.mapnote{display:none}
+/* selected pin: a ring that breathes under it */
+.pin.sel::after{content:"";position:absolute;left:50%;bottom:-3px;width:22px;height:22px;margin-left:-11px;
+  border-radius:50%;border:2px solid var(--accent);animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(.4);opacity:.95}to{transform:scale(2.6);opacity:0}}
+/* the rail: every project on the map, in a row, one tap from its pin */
+.mrail{position:absolute;z-index:9;left:14px;right:14px;bottom:14px;display:flex;gap:8px;overflow-x:auto;padding:8px;
+  border-radius:18px;background:rgba(255,255,255,.74);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 20px 50px -24px rgba(0,0,0,.5);scrollbar-width:none;direction:rtl;transition:right .4s var(--ease)}
+.mrail::-webkit-scrollbar{display:none}
+.mapbox.panel-open .mrail{right:calc(min(33.43%,581px) + 28px)}
+.mr{flex:none;display:flex;align-items:center;gap:10px;padding:5px 14px 5px 6px;border-radius:12px;text-align:start;
+  transition:background .25s var(--ease),transform .25s var(--ease)}
+.mr img{width:46px;height:46px;border-radius:9px;object-fit:cover;display:block}
+.mr b{display:block;font-weight:400;font-size:13px;line-height:1.15;color:var(--vind-text);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr small{display:block;font-size:11px;color:var(--vind-80)}
+.mr:hover{background:rgba(255,255,255,.9);transform:translateY(-2px)}
+.mr.sel{background:var(--accent)}
+.mr.sel b,.mr.sel small{color:#fff}
+.mapbox.full .mrail{left:24px;right:24px;bottom:24px}
+@media (max-width:760px){.plan{font-size:20px}.mapbox.panel-open .mrail{right:14px;opacity:0;pointer-events:none}}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3236,6 +3312,7 @@ function mapHTML(items,cls){
       ${clusterPins(items,state.zoom).map(marker).join('')}
     </div>
     ${sel?panel(sel):''}
+    ${cls==='mapdraw'?'':`<div class="mrail" id="mrail">${items.map(p=>`<button class="mr${sel&&sel.id===p.id?' sel':''}" data-pin="${p.id}" type="button"><img src="${p.img}" alt="" loading="lazy"><span><b>${esc(p.title)}</b><small>${esc(p.place)}</small></span></button>`).join('')}</div>`}
     <div id="gmap" hidden></div>
     <div class="mapsearch">${icon('i-search')}</div>
     <div class="mapzoom" id="mapzoom">
@@ -3971,6 +4048,7 @@ function selectProject(id){
     setTimeout(()=>open.remove(),500);
   }
   box.querySelectorAll('.pin').forEach(b=>b.classList.toggle('sel', Number(b.dataset.pin)===id));
+  box.querySelectorAll('.mr').forEach(b=>b.classList.toggle('sel', Number(b.dataset.pin)===id));
   const p=id && P.find(x=>x.id===id);
   box.classList.toggle('panel-open', !!p);
   if(p) box.querySelector('#mapstage').insertAdjacentHTML('afterend', panel(p));
