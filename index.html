@@ -2121,6 +2121,9 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .pcount{font-size:.95em;opacity:.6;top:-.2em;margin-inline-start:4px}
 .plan[aria-pressed="true"] .pcount{opacity:.75}
 .count .pcount{font-size:.95em;top:-.1em}
+.mk.lt{display:inline-grid;place-items:center;width:auto;min-width:var(--mark-sz);font-weight:600;
+  font-size:calc(var(--mark-sz) * .68);letter-spacing:0;line-height:1;font-style:normal}
+.attr .mk.lt,.row dd .mk.lt,.opt .mk.lt{min-width:22px;font-size:15px}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -2939,13 +2942,14 @@ const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 /* The icon and pin files get repainted in place and keep their names,
    so a browser that has seen them once will keep serving the old paint.
    Bump this whenever those assets change. */
-const ASSET_V = '9';
+const ASSET_V = '10';
 
 /* One family of marks: bare line shapes on a 24 grid, no discs. They take the
    colour of whatever they stand in, so the page decides when one turns orange. */
 const PLAN_KEYS = ['all','master','detailed','exec'];
-const av = (key,letter,big,off)=>
-  `<svg class="mk${off?' off':''}" aria-hidden="true"><use href="#${letter?'mk-'+letter:(PLAN_KEYS.includes(key)?'pl-':'mk-')+key}"/></svg>`;
+const av = (key,letter,big,off)=> letter
+  ? `<span class="mk lt${off?' off':''}" aria-hidden="true">${letter}</span>`
+  : `<svg class="mk${off?' off':''}" aria-hidden="true"><use href="#${(PLAN_KEYS.includes(key)?'pl-':'mk-')+key}"/></svg>`;
 
 const matches = (p,skip) =>
   (skip==='plan'  || state.plan==='all' || p.plan===state.plan) &&

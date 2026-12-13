@@ -2,5 +2,5 @@
 <path d="M16.5 42C12 36.5 1.5 27.5 1.5 16.5a15 15 0 0 1 30 0c0 11-10.5 20-15 25.5z" fill="#BDBDBA"/>
 <g transform="translate(16.5 16.5) scale(.68) translate(-12 -12)" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 10.5h17M10.5 10.5v10"/></g>
 <rect x="21" y="0.6" width="11" height="11" rx="2.2" fill="#fff" stroke="#BDBDBA" stroke-width="1.2"/>
-<rect x="24.0" y="3.5999999999999996" width="5" height="5" rx=".6" fill="#BDBDBA"/>
+<text x="26.5" y="6.4" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8" fill="#BDBDBA">M</text>
 </svg>
