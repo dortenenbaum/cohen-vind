@@ -2082,6 +2082,26 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .plan img.icoimg,.plan .ico{width:26px;height:26px;filter:grayscale(1)}
 .plan[aria-pressed="true"] img.icoimg,.plan[aria-pressed="true"] .ico{filter:grayscale(1) brightness(1.15)}
 .chip svg,.view-btn svg{opacity:1}
+
+/* ---- toolbar, refined: line icons, quiet counts, softer edges ---- */
+.plan-bar{gap:12px;padding-block:28px 22px}
+.plan{border:1px solid rgba(0,0,0,.16);padding:0 22px 0 20px;height:50px;gap:12px;letter-spacing:.1px}
+.plan:hover{border-color:var(--vind-text);background:transparent}
+.plan[aria-pressed="true"]{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.plan-ico{width:22px;height:22px;flex:none;stroke-width:1.5}
+.pcount{font-size:.78em;font-variant-numeric:tabular-nums;opacity:.5;margin-inline-start:2px;position:relative;top:-.35em}
+.plan[aria-pressed="true"] .pcount{opacity:.65}
+.count{gap:6px}
+.count .pcount{top:-.2em;font-size:.8em}
+.tools{padding-block:20px 26px}
+.chip,.view-btn{height:40px;padding:0 20px;background:#f2f2f0;border-color:#f2f2f0;gap:10px}
+.chip:hover,.view-btn:hover{background:#e8e8e5;border-color:#e8e8e5}
+.chip .cnt{background:#fff;color:var(--vind-text);min-width:20px;height:20px;font-weight:600}
+.chip .x{font-size:.85em;opacity:.7;margin-inline-start:2px}
+.chip .x:hover{opacity:1}
+.view-btn svg{width:18px;height:18px}
+.views{gap:8px}
+.reset{border-bottom:0;color:var(--vind-80);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -2090,6 +2110,10 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   <symbol id="i-chevron" viewBox="0 0 12 20"><path d="M10 1.5 2 10l8 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-long" viewBox="0 0 39 21"><path d="M2.15108 8.15147C1.68245 8.6201 1.68245 9.3799 2.15108 9.84853L9.78784 17.4853C10.2565 17.9539 11.0163 17.9539 11.4849 17.4853C11.9535 17.0166 11.9535 16.2569 11.4849 15.7882L4.69667 9L11.4849 2.21177C11.9535 1.74314 11.9535 0.983346 11.4849 0.514716C11.0163 0.0460869 10.2565 0.0460869 9.78784 0.514716L2.15108 8.15147ZM36.5996 7.8L2.99961 7.8L2.99961 10.2L36.5996 10.2L36.5996 7.8Z" fill="currentColor"/></symbol>
   <symbol id="i-scroll" viewBox="0 0 25 19"><path d="M2 1.365 12.24 16.31 23 1.365" fill="none" stroke="currentColor" stroke-width="2.31" stroke-linecap="round"/></symbol>
+  <symbol id="pl-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="pl-master" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.6 4.2a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.2 19z"/><path d="M14.5 6.3l3.2 3.2"/></symbol>
+  <symbol id="pl-detailed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 10.5h17M10.5 10.5v10"/></symbol>
+  <symbol id="pl-exec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13M5 7h13l-9-3M14 7v5M12 12h4v3h-4z"/></symbol>
   <symbol id="i-all" viewBox="0 0 14 14"><g fill="currentColor"><rect y="0" width="3.4" height="3.4" rx=".5"/><rect x="5.3" width="3.4" height="3.4" rx=".5"/><rect x="10.6" width="3.4" height="3.4" rx=".5"/><rect y="5.3" width="3.4" height="3.4" rx=".5"/><rect x="5.3" y="5.3" width="3.4" height="3.4" rx=".5"/><rect x="10.6" y="5.3" width="3.4" height="3.4" rx=".5"/><rect y="10.6" width="3.4" height="3.4" rx=".5"/><rect x="5.3" y="10.6" width="3.4" height="3.4" rx=".5"/><rect x="10.6" y="10.6" width="3.4" height="3.4" rx=".5"/></g></symbol>
   <symbol id="i-master" viewBox="0 0 14 14"><path d="M10.3.9a1.3 1.3 0 0 1 1.9 0l.9.9a1.3 1.3 0 0 1 0 1.9l-7.4 7.4-3 .8.8-3z" fill="currentColor"/></symbol>
   <symbol id="i-detailed" viewBox="0 0 14 14"><g fill="currentColor"><rect width="14" height="14" rx="1.4" opacity=".2"/><rect x="1.6" y="1.6" width="4.4" height="3.2" rx=".5"/><rect x="7.6" y="1.6" width="4.8" height="3.2" rx=".5"/><rect x="1.6" y="6" width="4.4" height="2.2" rx=".5"/><rect x="7.6" y="6" width="4.8" height="2.2" rx=".5"/><rect x="1.6" y="9.4" width="10.8" height="3" rx=".5"/></g></symbol>
@@ -3118,16 +3142,16 @@ function projectsHTML(){
       ${Object.entries(PLAN).map(([k,v])=>{
         const on = state.plan===k;
         return `<button class="plan t-ui" data-plan="${k}" aria-pressed="${on}">
-          ${av(k,null,true,!on)}
+          <svg class="plan-ico" aria-hidden="true"><use href="#pl-${k}"/></svg>
           <span>${v.label}</span>
-          <span class="badge${on?' on':''}">${countPlan(k)}</span>
+          <span class="pcount">${countPlan(k)}</span>
         </button>`;
       }).join('')}
     </div>
     <div class="tool-rule"></div>
     <div class="tools t-ui rv">
       <div class="tool-right">
-        <span class="count">פרוייקטים<span class="badge on">${n}</span></span>
+        <span class="count">פרוייקטים<span class="pcount">${n}</span></span>
         ${FILTERS.map(f=>{
           const on = state.f[f.key].length;
           return `<div class="chip-holder" style="position:relative">
