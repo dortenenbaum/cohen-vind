@@ -3304,9 +3304,7 @@ function visionHTML(){
 
 /* [name, role, portrait] — add a third entry per person and the tile
    swaps its placeholder for the photograph, no other change needed. */
-/* The four partners named in the client's text. No portraits yet: the stand-in
-   photographs and invented names from the design pass were removed. Add a third
-   entry per person (a path) and the tile shows it. */
+/* First four are the partners named in the client's text; the rest are the design pass's stand-ins (names and portraits). */
 const BIOS = [{
   intro:'ארי כהן הוא מייסד המשרד ואדריכל ומתכנן ערים בעל יותר מ־35 שנות ניסיון.',
   blocks:[
@@ -3317,10 +3315,24 @@ const BIOS = [{
 }];
 
 const TEAM_ROLES = [
-  ['ארי כהן','שותף מייסד',null],
-  ['מיכאל וינד','שותף מנהל',null],
-  ['אמיר אלישע','שותף',null],
-  ['אלה זילברפרב','שותפה',null]
+  ['ארי כהן','שותף מייסד','assets/team/01.jpg'],
+  ['מיכאל וינד','שותף מנהל','assets/team/02.jpg'],
+  ['אמיר אלישע','שותף','assets/team/03.jpg'],
+  ['אלה זילברפרב','שותפה','assets/team/04.jpg'],
+  ['משה זילברשץ רוזנברג','מוביל צוות','assets/team/05.jpg'],
+  ['שם האדריכל','מתכננת גאוגרפית מרחבית','assets/team/06.jpg'],
+  ['משה זילברשץ רוזנברג','מוביל צוות','assets/team/07.jpg'],
+  ['שם האדריכל','מתכננת גאוגרפית מרחבית','assets/team/08.jpg'],
+  ['משה זילברשץ רוזנברג','מוביל צוות','assets/team/09.jpg'],
+  ['שם האדריכל','מתכננת גאוגרפית מרחבית','assets/team/10.jpg'],
+  ['משה זילברשץ רוזנברג','מוביל צוות','assets/team/11.jpg'],
+  ['שם האדריכל','מתכננת גאוגרפית מרחבית','assets/team/12.jpg'],
+  ['משה זילברשץ רוזנברג','מוביל צוות','assets/team/13.jpg'],
+  ['שם האדריכל','מתכננת גאוגרפית מרחבית','assets/team/14.jpg'],
+  ['משה זילברשץ רוזנברג','מוביל צוות','assets/team/15.jpg'],
+  ['שם האדריכל','מתכננת גאוגרפית מרחבית','assets/team/16.jpg'],
+  ['משה זילברשץ רוזנברג','מוביל צוות','assets/team/17.jpg'],
+  ['שם האדריכל','מתכננת גאוגרפית מרחבית','assets/team/18.jpg']
 ];
 
 function teamHTML(){
