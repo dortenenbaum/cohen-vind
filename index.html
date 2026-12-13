@@ -5685,8 +5685,9 @@ function wireIndexPreview(){
     raf=0;
     const b=wrap.getBoundingClientRect();
     const w=pv.offsetWidth, h=pv.offsetHeight;
-    /* inside the index, and clear of the pointer itself */
-    const nx=Math.min(Math.max(b.width*.35, 0), Math.max(0, b.width  - w));
+    /* follows the pointer, beside it; flips to the other side at the edge */
+    let nx=x-b.left+28; if(nx+w>b.width) nx=x-b.left-28-w;
+    nx=Math.min(Math.max(nx,0), Math.max(0, b.width-w));
     const ny=Math.min(Math.max(y-b.top-h/2, 0), Math.max(0, b.height - h));
     pv.style.transform=`translate3d(${nx.toFixed(1)}px,${ny.toFixed(1)}px,0)`;
   };
