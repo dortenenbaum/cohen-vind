@@ -4329,7 +4329,7 @@ function initReveal(scope){
    toolbar all stay put, so a zoom reads as one continuous move */
 function repaintPins(){
   const stage=document.getElementById('mapstage'); if(!stage) return;
-  const items = state.page==='projects' ? visible() : P;
+  const items = state.page==='projects' ? visible() : ALL;
   stage.querySelectorAll('.pin').forEach(p=>p.remove());
   const html=clusterPins(items,state.zoom).map(marker).join('');
   stage.querySelector('img.base')?.insertAdjacentHTML('afterend',html);
@@ -5437,7 +5437,7 @@ function mountGoogle(box){
   box.querySelector('#mapzoom').style.display='none';
 
   const draw=()=>{
-    const items = state.page==='projects' ? visible() : P;
+    const items = state.page==='projects' ? visible() : ALL;
     const map=new google.maps.Map(host,{
       center:{lat:31.72,lng:34.95}, zoom:8,
       mapTypeControl:false, streetViewControl:false, fullscreenControl:false,
