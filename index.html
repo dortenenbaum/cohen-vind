@@ -2663,6 +2663,31 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .psl-c b{font-weight:500;margin:8px 0 2px;line-height:1.3}
 .psl-c span{line-height:1.3;font-size:var(--t-micro);color:#74746f}
 .psl-c:hover b{color:var(--accent)}
+
+/* about: the page in the same voice as vision and home */
+.ab-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,56px);width:var(--lede-w);margin-inline:auto;padding-block:clamp(28px,4vw,64px);border-top:1px solid #1d1d1d;margin-top:clamp(20px,3vw,48px)}
+.ab-facts b{display:block;font-weight:300;font-size:clamp(44px,6.4vw,104px);line-height:1;letter-spacing:-.03em;color:var(--accent)}
+.ab-facts span{display:block;margin-top:14px;font-size:var(--t-body);color:var(--vind-60);line-height:1.4}
+.ab-split{display:grid;grid-template-columns:minmax(150px,.32fr) minmax(0,1fr);gap:clamp(20px,3vw,56px);width:var(--lede-w);margin-inline:auto;padding-block:clamp(28px,4vw,64px);border-top:1px solid var(--vind-20)}
+.ab-k{margin:0;font-weight:400;font-size:var(--t-micro);color:var(--walnut)}
+.ab-t{margin:0;font-weight:300;font-size:var(--t-title);line-height:1.5;color:var(--vind-80);max-width:62ch;text-wrap:pretty}
+.ab-areas{list-style:none;margin:clamp(28px,3.2vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,56px)}
+.ab-areas li{display:flex;gap:18px;align-items:baseline;padding:16px 0;border-top:1px solid #1d1d1d;font-size:var(--t-body);color:var(--vind-text)}
+.ab-areas i{font-style:normal;font-size:11px;color:#74746f;min-width:22px}
+.ab-work,.ab-next{width:var(--lede-w);margin-inline:auto;padding-block:clamp(40px,5vw,84px);border-top:1px solid var(--vind-20)}
+.ab-next{display:grid;gap:22px}
+.ab-next .ticker{margin-top:clamp(20px,3vw,48px)}
+.ab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(24px,3vw,48px);align-items:start}
+.ab-cards .ph{width:100%;aspect-ratio:1.3;object-fit:cover;display:block;background:var(--vind-20)}
+.ab-cards i{display:block;font-style:normal;margin-top:16px;font-size:11px;color:var(--accent)}
+.ab-cards h3{margin:6px 0 10px;font-weight:400;font-size:var(--t-title);line-height:1.2;color:var(--vind-text)}
+.ab-cards p{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--vind-80)}
+@media (max-width:900px){
+  .ab-facts{grid-template-columns:1fr}
+  .ab-split{grid-template-columns:1fr;gap:12px}
+  .ab-areas{grid-template-columns:1fr}
+  .ab-cards{grid-template-columns:1fr}
+}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -4139,54 +4164,55 @@ const AREAS = ['פרויקטים לאומיים, תכנון ארצי ואזור�
 const AREA_IMGS = ['assets/v1.jpg','assets/v2.jpg','assets/v3.jpg','assets/v4.jpg'];
 
 function aboutHTML(){
+  const lede=(label,body,cls='')=>`<section class="wrap lede rv ${cls}"><div class="lede-in"><h2 class="lede-label">${label}</h2><p class="lede-body">${esc(body)}</p></div></section>`;
+  const work=[[ABOUT[8],ABOUT[9]],['צוותי מומחים רב-תחומיים',ABOUT[5]],['ניהול וליווי פרויקטים',ABOUT[6]+' '+ABOUT[7]]];
   return `
   <div class="band rv rv-img">
     <img src="assets/band.jpg" data-par="8" alt="">
     <div class="band-title">אודות</div>
   </div>
 
-  <section class="wrap page-head rv">
-    <p class="t-display meas">${esc(ABOUT[0])}</p>
-    <p class="t-body dim" style="max-width:88ch">${esc(ABOUT[1])}</p>
+  ${lede('אודות המשרד',ABOUT[1])}
+
+  <section class="wrap ab-facts rv">
+    <div><b>1995</b><span>שנת ייסוד המשרד בירושלים</span></div>
+    <div><b>2</b><span>סניפים, בירושלים ובתל אביב</span></div>
+    <div><b>4</b><span>שותפים מובילים</span></div>
   </section>
 
-  <section class="wrap sec" style="padding-top:clamp(16px,1.8vw,32px)">
-    <div class="sec-head rv">
-      <h2 class="t-display">תחומי הפעילות</h2>
-      <p class="t-body dim" style="max-width:88ch">${esc(ABOUT[2])} ${esc(ABOUT[3])}</p>
+  <section class="wrap ab-split rv">
+    <h2 class="ab-k">הסיפור</h2>
+    <p class="ab-t">${esc(ABOUT[0])}</p>
+  </section>
+
+  <section class="wrap ab-split rv">
+    <h2 class="ab-k">תחומי הפעילות</h2>
+    <div>
+      <p class="ab-t">${esc(ABOUT[2])} ${esc(ABOUT[3])}</p>
+      <ol class="ab-areas">${AREAS.map((t,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i><span>${esc(t)}</span></li>`).join('')}</ol>
     </div>
-    <div class="cards4">
-      ${AREAS.map((t,i)=>`<article class="mini rv">
-        <span class="rv-img" style="display:block"><img class="ph" src="${AREA_IMGS[i%4]}" alt="" loading="lazy"></span>
-        <h3>${esc(t)}</h3>
-      </article>`).join('')}
-    </div>
   </section>
 
-  <section class="wrap sec">
-    <div class="sec-head rv"><h2 class="t-display">לקוחותינו</h2></div>
-    <p class="t-body dim rv" style="max-width:88ch">${esc(ABOUT[4])}</p>
-  </section>
+  ${lede('לקוחותינו',ABOUT[4])}
 
-  <section class="wrap sec">
-    <div class="sec-head rv"><h2 class="t-display">איך אנחנו עובדים</h2></div>
-    <div class="cards3">
-      ${[[ABOUT[8],ABOUT[9]],['צוותי מומחים רב-תחומיים',ABOUT[5]],['ניהול וליווי פרויקטים',ABOUT[6]+' '+ABOUT[7]]].map(([t,b],i)=>`<article class="mini rv">
+  <section class="wrap ab-work">
+    <h2 class="ab-k rv">איך אנחנו עובדים</h2>
+    <div class="ab-cards">
+      ${work.map(([t,b],i)=>`<article class="rv">
         <span class="rv-img" style="display:block"><img class="ph" src="${['assets/pr4.jpg','assets/pr6.jpg','assets/pr5.jpg'][i]}" alt="" loading="lazy"></span>
+        <i>${String(i+1).padStart(2,'0')}</i>
         <h3>${esc(t)}</h3>
         <p>${esc(b)}</p>
       </article>`).join('')}
     </div>
   </section>
 
-  <section class="wrap sec">
-    <p class="t-display meas rv">אנו פועלים מתוך מחויבות להיטיב עם הסביבה הפיזית - מרחבית, הפוליטית והחברתית באמצעות תכנון מוכוון תפישת עולם.</p>
-    <p class="t-body dim rv" style="max-width:88ch;margin-top:20px">${esc(ABOUT[11])}</p>
-  </section>
+  ${lede('הערכים שלנו','אנו פועלים מתוך מחויבות להיטיב עם הסביבה הפיזית - מרחבית, הפוליטית והחברתית באמצעות תכנון מוכוון תפישת עולם.')}
+  <section class="wrap ab-split rv"><span></span><p class="ab-t">${esc(ABOUT[11])}</p></section>
 
-  <section class="wrap sec" style="padding-top:0">
-    <h2 class="t-display meas rv" style="margin-bottom:20px">בונים את דור העתיד של מתכנני הערים</h2>
-    <p class="t-body dim rv" style="max-width:88ch;margin-bottom:40px">${esc(ABOUT[10])}</p>
+  <section class="wrap ab-next">
+    <h2 class="ab-k rv">בונים את דור העתיד של מתכנני הערים</h2>
+    <p class="ab-t rv">${esc(ABOUT[10])}</p>
     <div class="ticker rv"><div class="ticker-track">
       ${[...CAREERS,...CAREERS].map((c,i)=>`<figure class="cslide career" aria-hidden="${i>=CAREERS.length}">
         <div class="shot"><img src="${c[0]}" alt="" loading="lazy" draggable="false" style="object-position:${c[2]}"></div>
