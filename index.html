@@ -2640,6 +2640,29 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .ml-row .wx-arrow{width:12px;height:12px;opacity:.5}
 .ml-row:hover .wx-arrow{opacity:1}
 .ml-all{margin-top:12px;height:36px;font-size:13px}
+
+/* vision: link-like underline replaced by orange text */
+.umark{background-image:none!important;color:inherit;transition:color .9s var(--ease)}
+.umark.on,.prin.on .umark{color:var(--accent)}
+.umark.set{transition:none}
+/* examples slider */
+.psl{margin-top:clamp(28px,3.4vw,56px);font-size:var(--t-body)}
+.psl-h{display:flex;align-items:center;gap:18px;margin-bottom:18px;font-size:var(--t-micro);color:var(--walnut)}
+.psl-ctl{margin-inline-start:auto;display:flex;gap:6px}
+.psl-b{width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--vind-text);display:grid;place-items:center}
+.psl-b svg{width:11px;height:19px}
+.psl-b[data-psl="1"] svg{transform:scaleX(-1)}
+.psl-b:hover{color:var(--accent)}
+.psl-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.psl-track::-webkit-scrollbar{display:none}
+.psl-c{flex:0 0 min(340px,78%);scroll-snap-align:start;display:grid;gap:0;grid-auto-rows:min-content;align-content:start;text-decoration:none;color:inherit}
+.psl[data-n="1"] .psl-c{flex-basis:min(520px,100%)}
+.psl-c figure{margin:0;aspect-ratio:1.3;overflow:hidden;background:var(--vind-20)}
+.psl-c img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s}
+.psl-c:hover img{filter:brightness(.7)}
+.psl-c b{font-weight:500;margin:8px 0 2px;line-height:1.3}
+.psl-c span{line-height:1.3;font-size:var(--t-micro);color:#74746f}
+.psl-c:hover b{color:var(--accent)}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3991,6 +4014,20 @@ const PRINCIPLES = [
    needs / fair planning / innovation. 'רמלה הרכבת' is not in the table yet, so the first value has none. */
 const PRIN_EX = [[],[10,4],[3,2]];
 
+/* The examples sit under the value they belong to as a slider: from one
+   project to ten, whatever the list holds. A single project shows no controls. */
+function slidesHTML(i){
+  const ids=(PRIN_EX[i]||[]).slice(0,10), L=ids.map(n=>P[n-1]).filter(Boolean);
+  if(!L.length) return '';
+  const ctl=L.length>1?`<span class="psl-ctl"><button class="psl-b" data-psl="1" type="button" aria-label="הקודם">${icon('i-chevron')}</button><button class="psl-b" data-psl="-1" type="button" aria-label="הבא">${icon('i-chevron')}</button></span>`:'';
+  return `<div class="psl" data-n="${L.length}">
+    <div class="psl-h"><span class="psl-l">דוגמאות ליישום הערך בפרויקטים שלנו</span>${ctl}</div>
+    <div class="psl-track" tabindex="0">${L.map(x=>`<a class="psl-c" href="#/project" data-project="${x.id}">
+      <figure><img src="${x.img}" alt="" loading="lazy" draggable="false"></figure>
+      <b>${esc(x.title)}</b><span>${esc(x.place)}</span></a>`).join('')}</div>
+  </div>`;
+}
+
 function visionHTML(){
   return `
   <section class="wrap lede rv">
@@ -4005,21 +4042,10 @@ function visionHTML(){
       <div class="lede-in">
         <h2 class="lede-label">${esc(t)}</h2>
         <p class="lede-body">${k?`<span class="pkick">${esc(k)} </span>`:''}${esc(b)}</p>
-        ${(PRIN_EX[i]||[]).length?`<button class="prin-more" data-gal="${i}" type="button"><span class="pm"></span><span>דוגמאות ליישום הערך בפרויקטים שלנו</span></button>`:''}
+        ${slidesHTML(i)}
       </div>
     </article>`).join('')}
-  </section>
-
-  <div class="pgal" id="pgal" hidden>
-    <div class="pgal-bar">
-      <span class="pgal-val" id="pgal-val"></span>
-      <span class="pgal-n" id="pgal-n"></span>
-      <button class="pgal-x" id="pgal-x" type="button" aria-label="סגירה"></button>
-    </div>
-    <div class="pgal-stage" id="pgal-stage"></div>
-    <button class="pgal-arrow prev" id="pgal-prev" type="button" aria-label="הקודם">${icon('i-chevron')}</button>
-    <button class="pgal-arrow next" id="pgal-next" type="button" aria-label="הבא">${icon('i-chevron')}</button>
-  </div>`;
+  </section>`;
 }
 
 /* [name, role, portrait] — add a third entry per person and the tile
@@ -4638,6 +4664,7 @@ function renderMenu(){
       </div>
     </div>`;
   const m=document.getElementById('menu');
+  m.classList.remove('searching'); /* a stale class from the last search hid the links */
   const cur=Math.max(0,NAV.findIndex(n=>n[1]===(state.page==='article'?'news':state.page)));
   const show=i=>{ m.querySelectorAll('.mn-pv figure').forEach(f=>f.classList.toggle('on',Number(f.dataset.pv)===i)); };
   show(cur);
@@ -4919,7 +4946,7 @@ function render(reveal=true){
   app.innerHTML = (VIEWS[state.page] || homeHTML)();
   renderMenu();
   wireMap(); wireCarousels(); wireFilm(); wireOpener(); wireIndexPreview(); wireParallax();
-  wireHeroNotes(); wirePrinciples(); wireGallery(); wireSearch();
+  wireHeroNotes(); wirePrinciples(); wireSliders(); wireSearch();
   wireRules(); wireTicker(); fitLabels(); markPrinciples(); wireAutoType();
   if(reveal) initReveal();
 }
@@ -5401,6 +5428,20 @@ document.addEventListener('focusin',     e=>{ const ic=tipFor(e.target); if(ic) 
    open rather than rendered five times into the page, and torn down with
    the rest on every re-render. */
 let galTeardown=null;
+function wireSliders(){
+  if(galTeardown){ galTeardown(); galTeardown=null }
+  const on=e=>{
+    const b=e.target.closest('.psl-b'); if(!b) return;
+    const tr=b.closest('.psl').querySelector('.psl-track');
+    /* RTL: arrow "previous" (1) moves toward the start, i.e. rightwards */
+    tr.scrollBy({left:Number(b.dataset.psl)*tr.clientWidth*.8,behavior:REDUCED?'auto':'smooth'});
+  };
+  const fit=()=>document.querySelectorAll('.psl').forEach(x=>{const t=x.querySelector('.psl-track'),c=x.querySelector('.psl-ctl'); if(c) c.style.display=t.scrollWidth>t.clientWidth+4?'':'none'});
+  fit(); addEventListener('resize',fit);
+  document.addEventListener('click',on);
+  galTeardown=()=>{document.removeEventListener('click',on);removeEventListener('resize',fit)};
+}
+
 function wireGallery(){
   if(galTeardown){ galTeardown(); galTeardown=null }
   const gal=document.getElementById('pgal');
