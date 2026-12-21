@@ -2710,6 +2710,15 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .opener-txt .attr .mk svg{stroke-width:1.9}
 .opener-txt .attr .mk.lt{border-width:2px;font-size:13px}
 .opener-txt .attr .mk.lt.xl{font-size:calc(34px * .42)}
+/* place names on the live maps, four quiet tiers; they stay at every zoom (the base has no names of its own) */
+.lf-zoomed .lf-city{display:block}
+.lf-city span{font-weight:400;letter-spacing:.02em}
+.lf-city.t1 span{font-size:14px;color:#2f2f2c}
+.lf-city.t2 span{font-size:12.5px;color:#4a4a46}
+.lf-city.t3 span{font-size:11.5px;color:#5d5d58}
+.lf-city.t4 span{font-size:10.5px;color:#76766f;letter-spacing:.03em}
+.lf-city.water span{font-size:12px}
+.lf-city.t3.water span,.lf-city.t4.water span{font-size:11px}
 </style>
 <!--EN-CSS-START--><style id="css-en" disabled>
 /* ============================================================
@@ -5418,6 +5427,15 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .opener-txt .attr .mk svg{stroke-width:1.9}
 .opener-txt .attr .mk.lt{border-width:2px;font-size:13px}
 .opener-txt .attr .mk.lt.xl{font-size:calc(34px * .42)}
+/* place names on the live maps, four quiet tiers; they stay at every zoom (the base has no names of its own) */
+.lf-zoomed .lf-city{display:block}
+.lf-city span{font-weight:400;letter-spacing:.02em}
+.lf-city.t1 span{font-size:14px;color:#2f2f2c}
+.lf-city.t2 span{font-size:12.5px;color:#4a4a46}
+.lf-city.t3 span{font-size:11.5px;color:#5d5d58}
+.lf-city.t4 span{font-size:10.5px;color:#76766f;letter-spacing:.03em}
+.lf-city.water span{font-size:12px}
+.lf-city.t3.water span,.lf-city.t4.water span{font-size:11px}
 
 
 /* ---- English (LTR) overrides — appended to the rtlcss mirror of the Hebrew sheet ---- */
@@ -6300,6 +6318,169 @@ const toXY = p => ({x:MAPFIT.a*p.lng+MAPFIT.b, y:MAPFIT.c*-mercY(p.lat)+MAPFIT.d
 const MAP_LABELS = [['חיפה',32.794,34.99],['עכו',32.93,35.08],['נצרת',32.70,35.30],['טבריה',32.79,35.53],['צפת',32.965,35.496],
   ['חדרה',32.434,34.92],['נתניה',32.33,34.857],['תל אביב',32.085,34.78],['ירושלים',31.768,35.214],['אשדוד',31.80,34.655],
   ['אשקלון',31.669,34.571],['באר שבע',31.253,34.791],['דימונה',31.07,35.03],['ים המלח',31.45,35.45],['הים התיכון',32.25,34.35]];
+/* place names for the live maps: [he, en, lat, lng, minimum zoom, water?] — shown from that zoom on */
+const PLACES = [
+ ['חיפה','Haifa',32.794,34.990,7.5],
+ ['תל אביב','Tel Aviv',32.085,34.781,7.5],
+ ['ירושלים','Jerusalem',31.768,35.214,7.5],
+ ['באר שבע','Beer Sheva',31.253,34.791,7.5],
+ ['אילת','Eilat',29.558,34.952,7.5],
+ ['נצרת','Nazareth',32.699,35.304,8],
+ ['עכו','Acre',32.928,35.083,8.5],
+ ['טבריה','Tiberias',32.794,35.531,8.5],
+ ['צפת','Safed',32.965,35.496,8.5],
+ ['חדרה','Hadera',32.434,34.919,8.5],
+ ['נתניה','Netanya',32.332,34.857,8.5],
+ ['אשדוד','Ashdod',31.804,34.655,8.5],
+ ['אשקלון','Ashkelon',31.669,34.571,8.5],
+ ['דימונה','Dimona',31.070,35.033,8.5],
+ ['ראשון לציון','Rishon LeZion',31.973,34.789,8.5],
+ ['פתח תקווה','Petah Tikva',32.087,34.887,8.5],
+ ['רחובות','Rehovot',31.894,34.811,8.5],
+ ['כרמיאל','Karmiel',32.914,35.296,8.5],
+ ['נהריה','Nahariya',33.006,35.098,8.5],
+ ['קריית שמונה','Kiryat Shmona',33.208,35.570,8.5],
+ ['עפולה','Afula',32.607,35.289,8.5],
+ ['בית שאן','Beit She\'an',32.500,35.500,8.5],
+ ['מודיעין','Modi\'in',31.898,35.010,8.5],
+ ['בית שמש','Beit Shemesh',31.747,34.988,8.5],
+ ['לוד','Lod',31.952,34.895,8.5],
+ ['רמלה','Ramla',31.928,34.871,8.5],
+ ['חולון','Holon',32.011,34.774,8.5],
+ ['בת ים','Bat Yam',32.017,34.750,8.5],
+ ['בני ברק','Bnei Brak',32.084,34.834,8.5],
+ ['רמת גן','Ramat Gan',32.068,34.824,8.5],
+ ['ערד','Arad',31.259,35.213,8.5],
+ ['מצפה רמון','Mitzpe Ramon',30.610,34.801,8.5],
+ ['קריית גת','Kiryat Gat',31.610,34.764,9],
+ ['הרצליה','Herzliya',32.166,34.844,9.5],
+ ['רעננה','Ra\'anana',32.184,34.871,9.5],
+ ['כפר סבא','Kfar Saba',32.178,34.907,9.5],
+ ['הוד השרון','Hod HaSharon',32.150,34.888,9.5],
+ ['ראש העין','Rosh HaAyin',32.095,34.957,9.5],
+ ['גבעתיים','Givatayim',32.071,34.812,9.5],
+ ['קריית אונו','Kiryat Ono',32.063,34.855,9.5],
+ ['אור יהודה','Or Yehuda',32.030,34.855,9.5],
+ ['יבנה','Yavne',31.877,34.739,9.5],
+ ['נס ציונה','Ness Ziona',31.930,34.799,9.5],
+ ['גדרה','Gedera',31.814,34.778,9.5],
+ ['שדרות','Sderot',31.525,34.596,9.5],
+ ['נתיבות','Netivot',31.420,34.589,9.5],
+ ['אופקים','Ofakim',31.314,34.620,9.5],
+ ['רהט','Rahat',31.392,34.754,9.5],
+ ['ירוחם','Yeruham',30.988,34.929,9.5],
+ ['מעלות','Ma\'alot',33.016,35.272,9.5],
+ ['טירת כרמל','Tirat Carmel',32.760,34.972,9.5],
+ ['קריית אתא','Kiryat Ata',32.809,35.107,9.5],
+ ['קריית מוצקין','Kiryat Motzkin',32.837,35.075,9.5],
+ ['נשר','Nesher',32.771,35.040,9.5],
+ ['יקנעם','Yokneam',32.659,35.109,9.5],
+ ['מגדל העמק','Migdal HaEmek',32.678,35.239,9.5],
+ ['נוף הגליל','Nof HaGalil',32.707,35.327,9.5],
+ ['אום אל-פחם','Umm al-Fahm',32.519,35.153,9.5],
+ ['קיסריה','Caesarea',32.500,34.892,9.5],
+ ['זכרון יעקב','Zikhron Ya\'akov',32.570,34.953,9.5],
+ ['פרדס חנה','Pardes Hanna',32.473,34.973,9.5],
+ ['באקה אל-גרבייה','Baqa al-Gharbiyye',32.417,35.040,9.5],
+ ['טירה','Tira',32.234,34.950,9.5],
+ ['טייבה','Tayibe',32.266,35.010,9.5],
+ ['מבשרת ציון','Mevaseret Zion',31.800,35.150,9.5],
+ ['מעלה אדומים','Ma\'ale Adumim',31.777,35.299,9.5],
+ ['אלעד','Elad',32.052,34.951,10],
+ ['שוהם','Shoham',32.000,34.947,10],
+ ['קריית מלאכי','Kiryat Malakhi',31.729,34.745,10],
+ ['עומר','Omer',31.267,34.846,10.5],
+ ['להבים','Lehavim',31.370,34.815,10.5],
+ ['מיתר','Meitar',31.327,34.934,10.5],
+ ['כסייפה','Kuseife',31.267,35.047,10.5],
+ ['תל שבע','Tel Sheva',31.250,34.870,10.5],
+ ['שדה בוקר','Sde Boker',30.870,34.780,10.5],
+ ['עין גדי','Ein Gedi',31.460,35.390,10.5],
+ ['מצדה','Masada',31.315,35.353,10.5],
+ ['ראש פינה','Rosh Pina',32.969,35.543,10.5],
+ ['מטולה','Metula',33.280,35.578,10.5],
+ ['חצור הגלילית','Hatzor HaGlilit',32.980,35.543,10.5],
+ ['קצרין','Katzrin',32.990,35.693,10.5],
+ ['שפרעם','Shefa-\'Amr',32.805,35.170,10.5],
+ ['סח\'נין','Sakhnin',32.864,35.297,10.5],
+ ['טמרה','Tamra',32.853,35.198,10.5],
+ ['כפר כנא','Kafr Kanna',32.746,35.341,10.5],
+ ['כפר קאסם','Kafr Qasim',32.114,34.976,10.5],
+ ['קלנסווה','Qalansawe',32.283,34.985,10.5],
+ ['ג\'לג\'וליה','Jaljulia',32.152,34.953,10.5],
+ ['כפר קרע','Kafr Qara',32.505,35.057,10.5],
+ ['אור עקיבא','Or Akiva',32.506,34.920,10.5],
+ ['בנימינה','Binyamina',32.520,34.945,10.5],
+ ['מזכרת בתיה','Mazkeret Batya',31.853,34.846,10.5],
+ ['גן יבנה','Gan Yavne',31.788,34.706,10.5],
+ ['כפר יונה','Kfar Yona',32.316,34.934,10.5],
+ ['תל מונד','Tel Mond',32.255,34.917,10.5],
+ ['אבן יהודה','Even Yehuda',32.268,34.888,10.5],
+ ['קדימה-צורן','Kadima-Zoran',32.280,34.912,10.5],
+ ['רמת השרון','Ramat HaSharon',32.146,34.839,10.5],
+ ['יהוד','Yehud',32.033,34.892,10.5],
+ ['אזור','Azor',32.025,34.805,10.5],
+ ['גני תקווה','Ganei Tikva',32.062,34.873,10.5],
+ ['קריית ביאליק','Kiryat Bialik',32.837,35.085,11],
+ ['קריית ים','Kiryat Yam',32.850,35.067,11],
+ ['עתלית','Atlit',32.693,34.940,11],
+ ['טבעון','Tivon',32.719,35.126,11],
+ ['דלית אל-כרמל','Daliyat al-Karmel',32.693,35.045,11],
+ ['עספיא','Isfiya',32.719,35.059,11],
+ ['עראבה','Arraba',32.852,35.337,11],
+ ['נמל התעופה בן גוריון','Ben Gurion Airport',32.011,34.887,11],
+ ['תל השומר','Tel HaShomer',32.047,34.842,11],
+ ['רמת אביב','Ramat Aviv',32.114,34.797,11.5],
+ ['יפו','Jaffa',32.050,34.752,11],
+ ['בית דגן','Beit Dagan',32.000,34.830,11.5],
+ ['רמות','Ramot',31.820,35.190,12],
+ ['פסגת זאב','Pisgat Ze\'ev',31.820,35.250,12],
+ ['גילה','Gilo',31.720,35.190,12],
+ ['תלפיות','Talpiot',31.750,35.220,12],
+ ['הר חומה','Har Homa',31.690,35.240,12],
+ ['הר הצופים','Mount Scopus',31.795,35.243,12],
+ ['עין כרם','Ein Karem',31.765,35.155,12],
+ ['גבעת שאול','Givat Shaul',31.790,35.180,12],
+ ['קריית יובל','Kiryat Yovel',31.760,35.170,12],
+ ['העיר העתיקה','Old City',31.777,35.234,12],
+ ['אבו תור','Abu Tor',31.760,35.230,12.5],
+ ['אל-עיסוויה','Isawiya',31.797,35.250,12.5],
+ ['בית צפפא','Beit Safafa',31.730,35.210,12.5],
+ ['אבו גוש','Abu Ghosh',31.806,35.108,12],
+ ['מוצא','Motza',31.790,35.150,12.5],
+ ['פלורנטין','Florentin',32.057,34.769,12.5],
+ ['נווה צדק','Neve Tzedek',32.061,34.763,12.5],
+ ['רמת החייל','Ramat HaHayal',32.113,34.842,12.5],
+ ['בבלי','Bavli',32.101,34.795,12.5],
+ ['הים התיכון','Mediterranean Sea',32.25,34.35,7,1],
+ ['ים המלח','Dead Sea',31.45,35.45,7.5,1],
+ ['הכנרת','Sea of Galilee',32.82,35.59,9,1],
+ ['מפרץ חיפה','Haifa Bay',32.85,34.95,10,1]
+];
+function addPlaces(map,avoid){
+  const g=L.layerGroup().addTo(map);
+  const ms=PLACES.map(([he,en,la,lo,z,w])=>{ const t=z<=8.5?1:z<=9.5?2:z<=11?3:4, name=EN_ON?en:he, fs=[0,14,12.5,11.5,10.5][t];
+    return {z,la,lo,w:name.length*fs*.56+10,h:fs+6,t,m:L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'lf-city t'+t+(w?' water':''),html:`<span>${name}</span>`,iconSize:[0,0]})})}; });
+  ms.sort((a,b)=>a.z-b.z);
+  /* greedy placement: most important names first, anything that would sit on a name or a project pin stays out */
+  const upd=()=>{
+    if(!map._loaded) return;
+    const zz=map.getZoom(), boxes=[];
+    (avoid?avoid():[]).forEach(p=>boxes.push([p.x-18,p.y-54,p.x+18,p.y+8]));
+    ms.forEach(o=>{
+      let on=zz>=o.z;
+      if(on){
+        const p=map.latLngToContainerPoint([o.la,o.lo]);
+        const box=o.m.options.icon.options.className.includes('water')?[p.x-o.w/2,p.y-o.h/2,p.x+o.w/2,p.y+o.h/2]:[p.x-o.w/2,p.y+5,p.x+o.w/2,p.y+5+o.h];
+        if(box[2]<0||box[0]>map.getSize().x||box[3]<0||box[1]>map.getSize().y) on=false;
+        else if(boxes.some(q=>box[0]<q[2]&&box[2]>q[0]&&box[1]<q[3]&&box[3]>q[1])) on=false;
+        else boxes.push(box);
+      }
+      if(on&&!g.hasLayer(o.m)) g.addLayer(o.m); else if(!on&&g.hasLayer(o.m)) g.removeLayer(o.m);
+    });
+  };
+  map.on('zoomend resize load',upd); upd();
+}
 const mapLabels = () => MAP_LABELS.map(([n,la,lo])=>{const c=toPx({lat:la,lng:lo});
   return `<span class="mlbl${n.startsWith('ים')||n.startsWith('הים')?' water':''}" style="left:${c.x.toFixed(2)}%;top:${c.y.toFixed(2)}%">${n}</span>`}).join('');
 const toPx = p => { const c=toXY(p); return {x:c.x/MAPFIT.w*100, y:c.y/MAPFIT.h*100}; };
@@ -7213,13 +7394,7 @@ function wirePjMap(){
     }).catch(()=>{});
     const base=L.tileLayer(TILES,{subdomains:'abcd',maxZoom:19,className:'lf-base'}).addTo(map);
     let tiled=false; base.on('tileload',()=>{ if(!tiled){ tiled=true; map.removeLayer(vec); } });
-    L.tileLayer(TILES_LBL,{subdomains:'abcd',maxZoom:19,minZoom:12,className:'lf-lbl'}).addTo(map);
-    const lbl=L.layerGroup().addTo(map);
-    MAP_LABELS.forEach(([n,la,lo])=>{
-      const water=n.startsWith('ים')||n.startsWith('הים');
-      L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'lf-city'+(water?' water':''),html:`<span>${n}</span>`,iconSize:[0,0]})}).addTo(lbl);
-    });
-    map.on('zoomend',()=>{ map.getContainer().classList.toggle('lf-zoomed',map.getZoom()>=11.5); });
+    addPlaces(map,()=>[map.latLngToContainerPoint([lat,lng])]);
     const q=ALL.find(x=>x.lat===lat&&x.lng===lng)||pr;
     L.marker([lat,lng],{keyboard:false,icon:L.divIcon({className:'lf-pin',iconSize:[0,0],
       html:`<button class="pin" tabindex="-1" aria-label="${esc(q.title||'')}"><img src="${pinSrc(q,true)}" alt="" draggable="false"></button>`})}).addTo(map);
@@ -8876,14 +9051,7 @@ function mountLeaflet(box){
     const base=L.tileLayer(TILES,{subdomains:'abcd',maxZoom:19,className:'lf-base'}).addTo(map);
     let tiled=false;
     base.on('tileload',()=>{ if(!tiled){ tiled=true; map.removeLayer(vec); } });
-    L.tileLayer(TILES_LBL,{subdomains:'abcd',maxZoom:19,minZoom:12,className:'lf-lbl'}).addTo(map);
-    /* Hebrew names for the cities, so the overview reads like the rest of the page */
-    const lblLayer=L.layerGroup().addTo(map);
-    MAP_LABELS.forEach(([n,la,lo])=>{
-      const water=n.startsWith('ים')||n.startsWith('הים');
-      L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'lf-city'+(water?' water':''),html:`<span>${n}</span>`,iconSize:[0,0]})}).addTo(lblLayer);
-    });
-    map.on('zoomend',()=>{ map.getContainer().classList.toggle('lf-zoomed',map.getZoom()>=11.5); });
+    addPlaces(map,()=>items.map(p=>map.latLngToContainerPoint([p.lat,p.lng])));
 
     const pins=L.layerGroup().addTo(map);
     const pt=p=>map.latLngToContainerPoint([p.lat,p.lng]);
