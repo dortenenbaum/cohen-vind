@@ -3,7 +3,7 @@
 <title>כהן וינד ושות׳</title>
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/SimplerPro_V3-Light.otf" crossorigin>
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/SimplerPro_V3-Regular.otf" crossorigin>
-<style>
+<style id="css-he">
 /* ============================================================
    Cohen Vind & Co. — every value below is read off the Figma
    file (Section 2): type sizes, tracking, line-heights, radii,
@@ -2474,6 +2474,8 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .menu-contact{flex:none;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--vind-20)}
 .menu-contact span{font-size:12px;letter-spacing:.06em;color:var(--vind-60)}
 .mn-lang b{color:var(--vind-text);font-weight:400}
+.mn-lang button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mn-lang button:hover{color:var(--vind-text)}
 /* the picture: one tall plate that fills its column */
 .mn-pv{position:relative;overflow:visible;background:none;align-self:stretch;min-height:0}
 .mn-pv figure{position:absolute;inset:clamp(52px,8vh,84px) 0 0 0;top:auto;left:0;width:100%;height:calc(100% - clamp(52px,8vh,84px));aspect-ratio:auto;transform:none;
@@ -2701,7 +2703,2734 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 .pj-map .pj-lf.leaflet-container{background:#e1e7ec;font-family:var(--face);outline:0}
 .pj-map .mapzoom,.pj-map .mapfull-btn,.pj-map .mapfull-out{z-index:5}
 .pj-map .lf-pin .pin{pointer-events:none}
+/* opener attribute marks: white, larger and heavier so they read over the picture */
+.opener-txt .attrs{gap:10px 26px}
+.opener-txt .attr{gap:11px;font-size:clamp(14px,1.05vw,17px);text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.opener-txt .attr .mk{color:#fff;--mark-sz:34px;width:34px;height:34px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
+.opener-txt .attr .mk svg{stroke-width:1.9}
+.opener-txt .attr .mk.lt{border-width:2px;font-size:13px}
+.opener-txt .attr .mk.lt.xl{font-size:calc(34px * .42)}
 </style>
+<!--EN-CSS-START--><style id="css-en" disabled>
+/* ============================================================
+   Cohen Vind & Co. — every value below is read off the Figma
+   file (Section 2): type sizes, tracking, line-heights, radii,
+   paddings, gaps and the colour variables of the Vind library.
+   ============================================================ */
+
+/* ---- the face ------------------------------------------------------
+   Narkiss Block — Zvi Narkiss's 1957 design in the 2019 Fontef release by
+   Yanek Iontef and Daniel Grumer. Three cuts, Light, Regular and Bold,
+   which is exactly the three weights this site sets.
+
+   No Narkiss file is served from here: it is licensed and not ours to
+   ship, so the site asks for it by name and falls back to SimplerPro,
+   which is. Point --face at a self-hosted @font-face when a webfont
+   licence is in hand and the whole site follows from this one line.
+   -------------------------------------------------------------------- */
+@font-face{font-family:"SimplerPro_V3";src:url("assets/fonts/SimplerPro_V3-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"SimplerPro_V3";src:url("assets/fonts/SimplerPro_V3-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"SimplerPro_V3";src:url("assets/fonts/SimplerPro_V3-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  /* ------------------------------------------------------------------
+     White ground. The neutrals are neutral — no warm bias in any
+     surface or rule — and the only warmth left on the page is the
+     terracotta that marks what you can act on, and the clay the map
+     markers are drawn in.
+     ------------------------------------------------------------------ */
+  --paper:#ffffff;          /* the ground                            */
+  --paper-hi:#ffffff;       /* kept as a name; the page is one sheet */
+  --paper-2:#f2f2f1;        /* a raised surface on the ground        */
+  --ink:#242424;            /* text and drawn edges                  */
+  /* One colour on the whole site, and its scale. Anything that is not
+     on this ramp is neutral — ink, paper and the greys between them.
+     Colour means marked; grey means not. */
+  --accent-900:#5c2210;
+  --accent-700:#97371b;     /* the step white sits on                */
+  --accent:#e55429;         /* PRIMARY — marks, pins, grounds        */
+  --accent-300:#f1a38b;
+  --accent-100:#fbe7e1;
+  --accent-050:#fef7f5;
+  --accent-tint:var(--accent-100);
+  --marker:var(--accent);       /* the map and the icon avatars are on */
+  --marker-tint:var(--accent-100);  /* the same ramp as everything else */
+  --accent-ink:#ffffff;
+  --walnut:#6b6b6b;         /* secondary text and small labels       */
+  --sand:#dededc;           /* hairlines                             */
+
+  /* Figma library names, repointed at the paper system, so every rule
+     in the sheet restyles without being touched. */
+  --vind-light-b:var(--paper-2);
+  --vind-light:#f2f2f1;
+  --vind-medium:#dededc;
+  --vind-dark:var(--ink);
+  --vind-10:#fafafa;        /* was used twice but never defined */
+  --vind-20:#ededec;
+  --vind-40:#d8d8d6;
+  --vind-60:#bcbcba;
+  --vind-80:#767674;
+  --vind-text:#242424;
+  --white:#ffffff;
+  --ground:var(--paper);
+
+  /* layout — 1920 breakpoint, 1740 content, 90px gutters */
+  /* the measure comes in with it: the large setting and everything else
+     that sits in .wrap share this one container */
+  /* The page's container is nine tenths of the window at every width —
+     the lockup in the bar, the footer's content, and the plates that
+     close on it all end on those two lines. It had capped at 2090 with a
+     116px gutter, so a wide screen took it down to about three quarters
+     and the page drifted into the middle of the glass.
+     Measured off the document's width rather than 100vw, which counts the
+     scrollbar; the floor keeps a phone's gutter usable. */
+  --maxw:var(--vw,100vw);
+  --gutter:max(16px,calc(var(--vw,100vw) * .05));
+  --hdr-h:91px;
+  /* The bar's transitions live in one place because the preloader has its
+     own rule for the same element: the shorthand there was replacing this
+     list wholesale, which is why the bar was jumping in and out of view
+     instead of sliding. Anything adding to it adds var(--hdr-tr) first. */
+  --hdr-tr:background .5s var(--ease),transform .6s var(--ease);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* the attribute rows — plan, size, domain — read as a caption under a
+     card, not as body copy. one place for their size and their marker. */
+  --attr-fs:clamp(11px,.72vw,16px);
+  --ico-sz:clamp(19px,1.29vw,28px);
+  --ico-sz-lg:clamp(23px,1.55vw,34px);
+  --mark-sz:clamp(22px,1.45vw,29px);  /* plan, scale and domain, one size everywhere */
+  /* what .wrap leaves inside its gutter. Measured off the document's own
+     width: 100vw counts the scrollbar, which made this fifteen pixels
+     wider than the container it is supposed to describe, and anything
+     lining up against it sat that much outside the page. */
+  --cw:calc(min(var(--maxw), var(--vw,100vw)) - 2*var(--gutter));
+
+  /* type — exact Figma values at 1920, scaled fluidly below it */
+  /* The large setting stops growing with the window. It had been fluid all
+     the way up, which on a wide screen took it far past the size it wants
+     to be read at; it holds at 47px from a laptop upward and steps down
+     below that. Steps rather than a ramp, because the size is now a
+     decision at each width rather than a consequence of the width.
+     (The steps are in the block under this one.) */
+  --t-hero:47px;
+  /* the tracking the large setting reads at — a fixed measure, not a
+     ratio, so it stays the same however the size moves */
+  --lede-ls:.375px;
+  /* the leading of the large setting. Four rules read it — the paragraph,
+     the wrapper whose line box the label centres itself in, the label's
+     own offset, and the footer's claim — and they have to agree or the
+     label walks off the first line. */
+  --lede-lh:1.14;
+  /* The narrower measure the large setting keeps, as a length rather than
+     a percentage — the plates that close on it sit in other containers.
+     It stops at 1200 however wide the window gets, which is also what
+     keeps the rail modest: a plate at this measure is 1200 by 774. */
+  --lede-w:min(calc(var(--cw) * .8),1200px);
+  /* The plates keep a measure of their own. They had been closing on the
+     one above, which is right for the rail — a picture in a rail is read
+     beside the paragraph — but a photograph and a map are plates, and the
+     1200 that keeps the rail modest left them small on a wide screen.
+     They take the page's own container — the one the header's lockup and
+     the footer's content sit in — so a plate ends on the same two lines
+     as the logo above it and the address below. That is --cw, which is
+     exactly what .wrap leaves inside its gutter. */
+  --plate-w:var(--cw);
+  /* where a plate starts, before it closes on --plate-w. Past the glass on
+     both sides: the container is already nine tenths of the window, so a
+     plate that began at the window edge had 77 pixels of travel a side —
+     there, but not something you could see happen. */
+  --plate-open:calc(var(--vw,100vw) * 1.16);
+  /* Fixed, like the large setting above it: it holds at 35px from a
+     laptop upward and steps down below that, rather than growing with the
+     window. (The steps are in the block under this one.) */
+  --t-display:35px;                       /* 46 / 1.2 / -0.46 / Light */
+  --t-title:clamp(22px,1.9271vw,46px);     /* 37 / 1.2 /  0.74 / Light  */
+  --t-ui:clamp(15px,1.0417vw,25px);        /* 20 / norm /  0.40 / Reg   */
+  --t-body:clamp(14px,0.9375vw,22px);      /* 18 / 1.4  /  0.54 / Reg   */
+  --t-micro:clamp(13px,0.9375vw,22px);     /* 18 / norm /  0.36 / Reg   */
+  --t-badge:clamp(11px,0.625vw,15px);      /* 12 / 1.2                  */
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-settle:cubic-bezier(.76,0,.24,1);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;direction:ltr;background:var(--ground);color:var(--vind-text);
+  font-family:var(--face);
+  font-weight:400;font-size:var(--t-body);line-height:1.4;letter-spacing:.54px;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--vind-dark);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* ---------- type roles ---------- */
+.t-hero{font-weight:300;font-size:var(--t-hero);line-height:1;letter-spacing:0;color:var(--vind-text);margin:0}
+.t-display{font-weight:300;font-size:var(--t-display);line-height:1.2;letter-spacing:-.46px;color:var(--vind-text);margin:0}
+.t-title{font-weight:300;font-size:var(--t-title);line-height:1.2;letter-spacing:.74px;color:var(--vind-text);margin:0}
+.t-ui{font-weight:400;font-size:var(--t-ui);line-height:normal;letter-spacing:.4px}
+.t-body{font-weight:400;font-size:var(--t-body);line-height:1.4;letter-spacing:.54px;margin:0}
+.t-micro{font-weight:400;font-size:var(--t-micro);line-height:normal;letter-spacing:.36px}
+.dim{color:var(--vind-80)}
+.meas{max-width:1149px}
+
+/* ---------- header ---------- */
+/* The bar is not a shelf you carry with you: it leaves when you go down the
+   page and comes back the moment you turn around. Sticky is kept rather
+   than fixed, so its space in the flow stays where it always was and the
+   opener's negative top margin still reckons with it — only the transform
+   moves, which costs a composite and no layout. */
+.hdr{position:sticky;top:0;z-index:60;background:var(--ground);
+  transition:var(--hdr-tr);will-change:transform}
+body.hdr-away .hdr{transform:translateY(-101%)}
+@media (prefers-reduced-motion:reduce){ .hdr{--hdr-tr:background .5s var(--ease)} }
+
+/* ---- header over the film ------------------------------------------
+   While the opener is still uncovered the bar has no ground of its own
+   and everything on it turns white. The logo mark steps aside rather
+   than being forced into white — it is five tones of terrain, and a
+   flat silhouette would throw that away — and returns when the bar
+   gets its ground back.
+   -------------------------------------------------------------------- */
+/* One mark, everywhere. A white knockout had stood in over film, but a
+   redrawn mark is a different mark: over the film the positive keeps
+   its own five tones and simply softens, and a shadow under the disc
+   holds its edge over whatever the frame happens to be. */
+.brand-lockup{position:relative;width:63px;height:63px;flex:none}
+/* only the header stacks the two marks on each other; anywhere else the
+   positive stands alone and needs a box of its own, which this rule was
+   taking away from it — the footer's logo had no size at all */
+.brand-lockup .brand-mark{position:absolute;inset:0;
+  width:100%;height:100%;display:block;
+  transition:opacity .42s var(--ease),filter .42s var(--ease)}
+.brand-txt,.lang button,.burger,.burger i{
+  transition:color .5s var(--ease),background .5s var(--ease),box-shadow .5s var(--ease)}
+
+body.hdr-clear .hdr{background:transparent}
+body.hdr-clear .brand-mark{opacity:.88}
+body.hdr-clear .brand-txt{color:#fff}
+body.hdr-clear .brand-txt span{color:rgba(255,255,255,.72)}
+body.hdr-clear .lang{color:#fff}
+body.hdr-clear .burger{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+/* an open menu always needs its own ground */
+/* the drawer brings its own ground, so the bar stays as the film left
+   it — lighting it up mid-open was a flash of the wrong colour */
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--hdr-h)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:63px;height:63px;flex:none;display:block}
+.brand-txt{font-weight:700;font-size:var(--t-micro);line-height:18px;letter-spacing:.36px;color:var(--vind-text)}
+.brand-txt span{display:block;color:var(--vind-60)}
+.hdr-left{display:flex;align-items:center;gap:20px;flex-direction:row-reverse}
+/* A bare glyph, not a button: three 1px rules in a 20x13 box, drawn in
+   currentColor so the header's existing over-the-film logic keeps driving
+   it. The 44px pseudo-element is the tap target the visible mark is too
+   small to provide. */
+.burger{width:26px;height:17px;position:relative;background:none;border:0;padding:0;
+  color:var(--vind-text);cursor:pointer;
+  transition:opacity var(--ease) .2s}
+.burger:hover{opacity:.6}
+.burger:before{content:"";position:absolute;top:50%;right:50%;width:44px;height:44px;
+  transform:translate(50%,-50%)}
+.burger i{position:absolute;right:0;width:100%;height:2px;border-radius:2px;background:currentColor;
+  transition:transform .4s var(--ease),opacity .25s var(--ease),width .3s var(--ease)}
+.burger i:nth-child(1){top:0}
+.burger i:nth-child(2){top:7.5px;width:68%}
+.burger i:nth-child(3){top:15px}
+.burger:hover i:nth-child(2){width:100%}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7.5px) rotate(-45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0;width:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7.5px) rotate(45deg)}
+/* both languages and the stroke between them read in one colour — the
+   rule under the live one is what marks it, the way it is everywhere
+   else on this site */
+.lang{display:flex;align-items:center;gap:5px;color:var(--vind-text)}
+.lang button{padding-bottom:3px}
+.lang button[aria-pressed="true"]{border-bottom:1.5px solid currentColor;
+  transition:color .5s var(--ease),border-color .5s var(--ease)}
+
+/* ---------- menu ---------- */
+/* A drawer off the left edge rather than a full-screen takeover: a
+   translucent warm panel over a heavy backdrop blur, so the page stays
+   legible behind it. Left, not the reading side — it opens from under the
+   burger, which sits on the left in this header. */
+.menu-backdrop{position:fixed;inset:0;z-index:98;background:rgba(22,17,13,.15);
+  opacity:0;visibility:hidden;
+  transition:opacity .5s var(--ease-rv),visibility 0s .5s}
+.menu-backdrop.open{opacity:1;visibility:visible;
+  transition:opacity .5s var(--ease-rv),visibility 0s}
+
+.menu{position:fixed;top:0;bottom:0;right:0;z-index:99;
+  width:min(420px,86vw);padding:120px 56px 56px;
+  display:flex;flex-direction:column;
+  background:rgba(10,10,10,.66);
+  -webkit-backdrop-filter:blur(30px) saturate(110%) brightness(.58);
+  backdrop-filter:blur(30px) saturate(110%) brightness(.58);
+  color:#fff;
+  box-shadow:0 0 60px rgba(22,17,13,0);
+  transform:translateX(100%);
+  transition:transform .6s var(--ease-settle),box-shadow .6s var(--ease-settle)}
+.menu.open{transform:translateX(0);box-shadow:0 0 60px rgba(22,17,13,.18)}
+/* without backdrop-filter the panel has to carry its own ground */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .menu{background:rgba(8,8,8,.97)}
+}
+/* 500 asked for a Medium the site never loads — only Light, Regular and
+   Bold exist, so it was quietly falling back to Regular anyway. */
+.menu-label{font-size:10px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin:0 0 36px}
+.menu-in{display:flex;flex-direction:column;flex:1;min-height:0}
+.menu nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.menu nav a{position:relative;display:block;text-align:start;text-decoration:none;
+  font-family:var(--font-display,inherit);font-weight:300;
+  font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.01em;
+  color:#fff;padding-block:7px;
+  transition:opacity .4s var(--ease),color .3s var(--ease),transform .5s var(--ease-settle);
+  animation:navIn .42s var(--ease) backwards;animation-delay:calc(var(--i) * 45ms)}
+@keyframes navIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.menu nav a .ar{display:none}
+.menu nav a:hover{opacity:1;color:var(--accent);transform:translateX(8px)}
+.menu nav a[aria-current="page"]{opacity:1}
+/* the current page is marked by a rule in the margin, not a colour */
+.menu nav a[aria-current="page"]:before{content:"";position:absolute;top:50%;
+  inset-inline-start:-20px;width:10px;height:1px;background:var(--accent)}
+.menu-side{margin-top:auto;padding-top:40px;display:flex;flex-direction:column;gap:6px;
+  animation:navIn .5s var(--ease) backwards;animation-delay:.2s}
+.menu-contact{display:flex;flex-direction:column;gap:6px}
+.menu-contact a{font-size:13px;font-weight:300;color:rgba(255,255,255,.88);text-decoration:none;
+  width:fit-content;transition:color .4s var(--ease)}
+.menu-contact a:hover{color:#fff}
+.menu-contact span{font-size:11px;font-weight:300;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* close control, mirroring the reference's two crossed rules */
+.menu-close{position:absolute;top:clamp(24px,4vh,40px);inset-inline-end:clamp(24px,5vw,40px);
+  width:32px;height:32px;background:none;border:0;cursor:pointer;z-index:1}
+.menu-close:before{content:"";position:absolute;top:50%;right:50%;width:44px;height:44px;
+  transform:translate(50%,-50%)}
+.menu-close span{position:absolute;top:50%;right:3px;display:block;width:26px;height:2px;
+  border-radius:2px;background:#fff;transform:rotate(-45deg);transition:background .3s var(--ease)}
+.menu-close span:after{content:"";position:absolute;display:block;width:26px;height:2px;
+  border-radius:2px;background:#fff;transform:rotate(90deg)}
+.menu-close:hover span,.menu-close:hover span:after{background:rgba(255,255,255,.7)}
+
+.menu-contact{display:grid;gap:6px;margin-top:18px;color:var(--vind-80)}
+.menu-contact a:hover{color:var(--vind-dark)}
+
+/* ---------- link button (arrow + underline) ---------- */
+.link-btn{display:inline-flex;align-items:center;gap:14px;flex-direction:row-reverse;width:max-content;
+  padding-bottom:10px;border-bottom:1px solid var(--vind-40);color:var(--vind-text);
+  transition:border-color .2s var(--ease),color .2s var(--ease),gap .2s var(--ease)}
+.link-btn svg{width:19px;height:12px;flex:none;transition:transform .25s var(--ease)}
+.link-btn:hover{color:var(--accent);border-color:var(--accent);gap:20px}
+.link-btn:hover svg{transform:translateX(4px)}
+/* going back runs against the reading direction: the arrow turns, moves
+   to the reading edge ahead of the words, and leans the other way */
+.link-btn.back{flex-direction:row}
+.link-btn.back svg{transform:scaleX(-1)}
+.link-btn.back:hover svg{transform:scaleX(-1) translateX(4px)}
+
+/* ---------- home ---------- */
+/* the statement that meets you off the film — centred, and at the
+   largest size the page owns */
+/* The paragraph the page lands on after the film. It used to be centred
+   and capped at 32ch with the about link as a button underneath; it now
+   takes the same shape as the vision page's claim — the label hangs in the
+   margin and carries the link itself, so the button has nothing left to do. */
+.intro{padding-block:clamp(90px,13vh,190px) clamp(60px,8vh,120px)}
+/* ---- the opener ----------------------------------------------------
+   The film fills the first screen and then stays exactly where it is.
+   Everything after it is opaque and sits one layer up, so scrolling
+   draws the page over the film like a curtain rather than pushing it
+   off the top. Sticky, not fixed — the film keeps its place in flow,
+   so the router can swap the page without leaving a ghost behind.
+   -------------------------------------------------------------------- */
+.opener{position:sticky;top:0;height:100svh;margin-block-start:calc(-1 * var(--hdr-h));
+  z-index:0;overflow:hidden;background:var(--ink)}
+/* The reference keeps its hero permanently in slow motion — 45s from
+   scale(1) to scale(1.2), linear, alternating, so it breathes in and back
+   out over a minute and a half and never settles. Ours plays a film that
+   then holds its closing frame, and this is what keeps that frame alive.
+   It sits on a wrapper because the film's own transform is written inline
+   by the parallax on every scroll frame. */
+.opener-zoom{position:absolute;inset:0;animation:opener-zoom 45s linear infinite alternate}
+@keyframes opener-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.opener-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.07);transform-origin:0% 100%;will-change:transform}
+.opener-scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(16,15,13,.80) 0%,rgba(16,15,13,.46) 30%,rgba(16,15,13,.12) 58%,rgba(16,15,13,0) 78%),
+             linear-gradient(to bottom,rgba(16,15,13,.52) 0%,rgba(16,15,13,.12) 16%,rgba(16,15,13,0) 30%)}
+/* ---- the line under the phrase --------------------------------------
+   The rule is not laid over the words, it belongs to them: a background
+   on the inline run itself, grown from no width to full. That way it can
+   never drift — a face arriving late, a column changing width, the page
+   settling, all move the words and the rule with them, with nothing to
+   measure and nothing to re-place.
+
+   Anchored to the reading edge, so it is drawn from the right, the way
+   the line was read. box-decoration-break makes each fragment of a run
+   that breaks across two lines paint its own rule rather than sharing
+   one sliced between them.
+   -------------------------------------------------------------------- */
+.umark{position:relative;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background-image:linear-gradient(var(--accent),var(--accent));
+  background-repeat:no-repeat;
+  background-position:left bottom;
+  background-size:0 max(3px,.075em)}
+.umark.on,.prin.on .umark{background-size:100% max(3px,.075em);
+  transition:background-size 1s cubic-bezier(.22,.61,.36,1)}
+.umark.set{transition:none}
+
+/* ---------- vision: the principles, in the opening voice --------------
+   The page speaks in one size. Each principle takes the shape the claim
+   takes — its title hanging small in the margin, its text at --t-hero —
+   so reading down the page is one continuous voice rather than a claim
+   followed by four columns of small print. The label column is wider here
+   because a principle names itself in more words than "החזון שלנו" does.
+
+   They arrive one at a time: each block is a reveal unit, so the page
+   hands them over as you come to them instead of presenting all five at
+   once. */
+/* Twelve columns, and each principle takes its own width and its own
+   start on them. Five paragraphs all beginning at the same edge read as a
+   list however large the type is; staggered, the page has a rhythm you
+   follow rather than a column you scan. --c1 is the start, --cn the span. */
+/* One measure down the page. The principles had sat in a twelve-column
+   grid at differing spans and offsets; they take the claim's measure now,
+   so every paragraph on the page is the same width and starts on the same
+   line. */
+.prins{display:block;
+  padding-block:clamp(40px,7vh,110px) clamp(80px,11vh,180px)}
+/* A screen each. The point is centred in its own viewport height, so the
+   one before it and the one after are a full screen away and neither is on
+   the page with it. The rest is the fade: during the scroll between two
+   points both would be on screen at once, so everything but the one at the
+   centre drops back — you read one thing at a time, which is the whole
+   reason for giving each of them a screen.
+
+   Done with a class rather than a scroll-driven animation because this
+   page drives its own inertial scroll; anything reading scroll position
+   per frame would be fighting that loop for the same pixels. */
+.prin{min-height:100svh;display:grid;align-content:center;
+  padding-block:clamp(40px,7vh,90px);
+  opacity:.16;transition:opacity .55s var(--ease)}
+.prin.on{opacity:1}
+.prin .pkick{color:var(--vind-80)}
+
+/* Each principle is something the practice says, so it is set as speech.
+   The marks take the accent and sit a little smaller than the words they
+   hold, with the leading closed to nothing so they never open a gap in the
+   line — a quotation mark that changes the line height stops being
+   punctuation and becomes a character. */
+/* The claim is spoken too, so it takes the marks as well — but only once
+   it has finished writing itself: a closing mark standing at the end of a
+   sentence that has not been said yet is a mark with nothing to close. */
+.prin .lede-body::before,
+.prin .lede-body::after,
+[data-autotype] .tp-live.done::before,
+[data-autotype] .tp-live.done::after{content:"\05F4";color:var(--accent);
+  font-size:.8em;line-height:0;vertical-align:.06em}
+.prin .lede-body::before,
+[data-autotype] .tp-live.done::before{margin-inline-end:.22em}
+.prin .lede-body::after,
+[data-autotype] .tp-live.done::after{margin-inline-start:.16em}
+
+/* A principle names itself the way the claim does: a small label hanging
+   in the margin, with the paragraph indented past it. It had been set in
+   the accent above the text instead — a different mark for a different
+   job — but one lockup down the page reads as one argument. */
+
+@media (max-width:900px){ .prin{min-height:0;opacity:1} }
+@media (prefers-reduced-motion:reduce){ .prin{opacity:1;transition:none} }
+
+/* the way in to the examples: the same plus the page already uses */
+.prin-more{display:inline-flex;align-items:center;gap:14px;
+  margin-top:clamp(26px,3.2vw,56px);padding:0;border:0;background:none;cursor:pointer;
+  font-family:inherit;font-size:var(--t-micro);color:var(--walnut);
+  transition:color .25s var(--ease)}
+.prin-more:hover{color:var(--vind-text)}
+.prin-more .pm{width:22px;height:22px;flex:none;position:relative}
+.prin-more .pm::before,.prin-more .pm::after{content:"";position:absolute;
+  right:50%;top:50%;background:currentColor;
+  transform:translate(50%,-50%) rotate(0deg);
+  transition:transform .35s var(--ease)}
+.prin-more .pm::before{width:13px;height:1.2px}
+.prin-more .pm::after{width:1.2px;height:13px}
+
+.prin-wrap{display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .55s var(--ease)}
+.prin.open .prin-wrap{grid-template-rows:1fr}
+/* ---------- the examples, as a gallery -------------------------------
+   A drawer under a point that has just been given a whole screen either
+   pushed the point off the top or ran off the bottom. The examples take a
+   screen of their own instead, one project at a time, with the value they
+   belong to held at the top — without it a picture of a scheme is just a
+   picture, and the whole reason it is here is the claim it stands for. */
+.pgal{position:fixed;inset:0;z-index:120;background:var(--paper);
+  display:grid;grid-template-rows:auto 1fr;
+  opacity:0;transition:opacity .4s var(--ease)}
+.pgal.on{opacity:1}
+.pgal[hidden]{display:none}
+
+.pgal-bar{display:flex;align-items:center;gap:clamp(14px,2vw,32px);
+  padding:clamp(18px,2.4vh,34px) var(--gutter);border-bottom:1px solid var(--vind-20)}
+.pgal-val{font-size:var(--t-ui);letter-spacing:-.01em;color:var(--accent);
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgal-n{margin-inline-start:auto;flex:none;
+  font:400 clamp(10px,.62vw,12px)/1 var(--mono);letter-spacing:.14em;color:var(--vind-60)}
+.pgal-x{flex:none;width:26px;height:26px;padding:0;border:0;background:none;
+  cursor:pointer;position:relative;color:var(--vind-text)}
+.pgal-x::before,.pgal-x::after{content:"";position:absolute;right:50%;top:50%;
+  width:15px;height:1.2px;background:currentColor;
+  transform:translate(50%,-50%) rotate(-45deg)}
+.pgal-x::after{transform:translate(50%,-50%) rotate(45deg)}
+
+.pgal-stage{min-height:0;display:grid;align-content:center;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,80px);padding:clamp(24px,4vh,56px) clamp(56px,7vw,120px)}
+.pgal-shot{margin:0;min-height:0;overflow:hidden;background:var(--vind-20);
+  aspect-ratio:3/2;max-height:72svh}
+.pgal-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.pgal-t{display:grid;gap:8px;justify-items:start;align-content:center;max-width:46ch}
+.pgal-t h3{margin:0;font-weight:300;font-size:var(--t-display);line-height:1.14;
+  letter-spacing:-.02em;color:var(--vind-text)}
+.pgal-pl{font-size:var(--t-micro);color:var(--walnut);letter-spacing:.04em}
+.pgal-t p{margin:clamp(12px,1.4vw,22px) 0 0;font-size:var(--t-body);line-height:1.7;
+  color:var(--vind-80)}
+.pgal-t .link-btn{margin-top:clamp(14px,1.6vw,26px)}
+
+.pgal-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:clamp(40px,4vw,62px);height:clamp(40px,4vw,62px);padding:0;border:0;
+  background:none;cursor:pointer;color:var(--vind-text);
+  display:grid;place-items:center;transition:color .2s var(--ease),transform .2s var(--ease)}
+.pgal-arrow svg{width:13px;height:22px}
+/* The chevron is drawn pointing left. In an RTL gallery the reading
+   direction continues leftward, so the arrow on the left is "next" and
+   keeps the glyph as drawn; the one on the right is "previous" and turns
+   it. The flip goes on the svg, not the button, or it would fight the
+   transform that centres it. This is what the site's own carousel does. */
+.pgal-arrow.prev{inset-inline-start:clamp(8px,1.4vw,26px)}
+.pgal-arrow.prev svg{transform:scaleX(-1)}
+.pgal-arrow.next{inset-inline-end:clamp(8px,1.4vw,26px)}
+.pgal-arrow:hover{color:var(--accent)}
+.pgal-arrow[disabled]{opacity:.22;pointer-events:none}
+
+@media (max-width:900px){
+  .pgal-stage{grid-template-columns:1fr;align-content:start;overflow-y:auto;
+    padding-inline:var(--gutter);gap:18px}
+  .pgal-shot{aspect-ratio:4/3;max-height:none}
+  .pgal-arrow{top:auto;bottom:14px;transform:none}
+}
+@media (prefers-reduced-motion:reduce){ .pgal{transition:none} }
+
+@media (max-width:900px){
+  .prins{grid-template-columns:1fr;row-gap:clamp(64px,10vh,130px)}
+  .prin{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){
+  .prin-more .pm::before,.prin-more .pm::after{transition:none}
+}
+
+/* ---------- the opening claim ---------------------------------------
+   A small label hanging in the margin, level with the first line, and the
+   claim itself at --t-hero. Used by the vision page and by the paragraph
+   the home page lands on after the film.
+   The first line is indented past the label, so the two share a top edge
+   without a rule or a column between them — the label reads as a note in
+   the margin rather than as a heading the paragraph hangs under. */
+/* ---- the page's vertical rhythm ------------------------------------
+   Two gaps and no others: one between sections, and a shorter one tying a
+   label to the thing it names. Where two blocks meet, only one of them
+   pays for the space between — otherwise the two paddings add up and the
+   break reads twice as wide as the one before it.
+   -------------------------------------------------------------------- */
+:root{
+  --face:"Narkiss Block","SimplerPro_V3","Assistant","Arial Hebrew",system-ui,sans-serif;
+  --lede-lab:clamp(96px,10vw,180px);
+  --gap-sec:clamp(80px,11vh,172px);     /* between one section and the next */
+  --gap-tie:clamp(24px,3.4vh,48px);     /* between a label and what it names */
+  --gap-wide:clamp(120px,16vh,250px);   /* where a break wants more air than the rest */
+  /* A large text stands the same distance from whatever follows it,
+     whether that is a photograph, a map or a rail — it had been holding
+     the map and the careers rail closer than it holds the studio plate. */
+  --gap-lead:var(--gap-sec)}
+
+/* the two large settings, stepped down as the window narrows */
+@media (max-width:1500px){ :root{--t-hero:43px;--t-display:33px} }
+@media (max-width:1280px){ :root{--t-hero:39px;--t-display:31px} }
+@media (max-width:1000px){ :root{--t-hero:35px;--t-display:28px} }
+@media (max-width:760px) { :root{--t-hero:31px;--t-display:26px} }
+@media (max-width:560px) { :root{--t-hero:27px;--t-display:23px} }
+.lede{padding-block:var(--gap-sec)}
+/* A lede that runs straight into the thing it introduces holds it close —
+   but not as close as a 13px label holds its own content: a paragraph set
+   at display size needs more room under it than a caption does. */
+.lede.leads{padding-bottom:var(--gap-lead)}
+.lede.leads + .sec,
+.lede + .strip > .sec{padding-top:0}
+.strip + .lede,.sec + .lede{padding-top:0}
+/* two handovers carry more white than the common break: the rail to the
+   map below it, and the page to the footer it ends on */
+.crsl + .lede{padding-top:var(--gap-wide)}
+.sec.to-footer{padding-bottom:var(--gap-wide)}
+/* the map is a full plate, and what follows it starts a new thought */
+.sec.wide-end{padding-bottom:var(--gap-wide)}
+/* the wrapper's top edge is the paragraph's, so the label needs no arithmetic
+   to land on the first line — it inherits the line-height and sits in it */
+.lede-in{position:relative}
+/* Inheriting the paragraph's line box centred a one-line label on the first
+   line, but a principle names itself in more words than "החזון שלנו" does,
+   and at 44px leading a wrapped label walked down over the text. It keeps
+   its own leading now and is pushed down by half the difference, so its
+   FIRST line still centres on the paragraph's first line however many lines
+   follow it. */
+/* The label states itself on one line, and the paragraph starts just past
+   where it ends: the indent is the label's own width, measured, rather
+   than a column every label has to fit into. Two of the five principles
+   were breaking across two lines in a fixed column. */
+.lede-label{position:absolute;inset-inline-start:0;top:0;z-index:2;
+  width:auto;max-width:none;white-space:nowrap;margin:0;
+  font-size:var(--t-micro);font-weight:400;letter-spacing:.06em;color:var(--walnut);
+  line-height:1.35;
+  padding-top:calc((var(--t-hero) * var(--lede-lh) - var(--t-micro) * 1.35) / 2)}
+/* a length, not a ratio: a unitless line-height inherits as the number, so
+   the 13px label was building a 14px line box instead of the paragraph's */
+/* The large setting keeps a narrower measure than the rest of the page
+   and stands in the middle of it — the block is centred, the reading
+   inside it is not: the type stays ranged to the reading edge, and the
+   label in the margin travels in with the block it belongs to. */
+.lede-in{width:var(--lede-w);margin-inline:auto;
+  font-size:var(--t-hero);line-height:calc(var(--t-hero) * var(--lede-lh))}
+.lede-body{margin:0;font-weight:300;font-size:var(--t-hero);
+  line-height:calc(var(--t-hero) * var(--lede-lh));
+  letter-spacing:var(--lede-ls);color:var(--vind-text);
+  /* the browser's own orphan control: it will pull a word back from the
+     line above rather than leave one alone at the end */
+  text-wrap:pretty}
+/* anything that hangs a label in the margin clears one — the opening
+   claim and, now, each principle */
+.lede-in > .lede-body{font-size:inherit;line-height:inherit;
+  text-indent:calc(var(--lede-lab) + clamp(24px,2.4vw,56px))}
+
+a.lede-label,a.sec-label{text-decoration:none;color:var(--walnut);
+  transition:color .25s var(--ease)}
+a.lede-label:hover,a.lede-label:focus-visible,
+a.sec-label:hover,a.sec-label:focus-visible{color:var(--vind-text)}
+.lede-label .u,.sec-label .u{background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0% 100%;background-size:0 1px;
+  padding-bottom:3px;transition:background-size .34s var(--ease)}
+a.lede-label:hover .u,a.lede-label:focus-visible .u,
+a.sec-label:hover .u,a.sec-label:focus-visible .u{background-size:100% 1px}
+@media (prefers-reduced-motion:reduce){ .lede-label .u,.sec-label .u{transition:none} }
+/* Every small heading is a way through, so every one of them says so: a
+   chevron the size of the type's own stem, pointing the way the page
+   reads, leaning a little further on the way in. */
+a.lede-label svg,a.sec-label svg{width:6px;height:10px;display:inline-block;
+  vertical-align:-1px;margin-inline-start:7px;opacity:.65;
+  transition:transform .34s var(--ease),opacity .25s var(--ease)}
+a.lede-label:hover svg,a.lede-label:focus-visible svg,
+a.sec-label:hover svg,a.sec-label:focus-visible svg{opacity:1;transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){ a.lede-label svg,a.sec-label svg{transition:none} }
+/* A section names itself the way the opening claim does — the same small
+   label at the reading edge — rather than with a display-size heading
+   centred over the thing it names. Here it stands on its own line, so it
+   takes none of the margin-hanging the lede's label needs. */
+.sec-label{justify-self:start;font-size:var(--t-micro);font-weight:400;
+  letter-spacing:.06em;line-height:1.35}
+
+/* below the labelled measure there is no margin to hang in */
+@media (max-width:820px){
+  /* stacked above the paragraph at this width, so it may wrap again —
+     nowrap here would simply run a long label off the page */
+  .lede-label{position:static;width:auto;white-space:normal;
+    line-height:1.4;margin-bottom:6px}
+  .lede-in > .lede-body{text-indent:0}
+}
+
+/* ---------- hero notes ----------------------------------------------
+   The reference hangs survey annotations over its elevation and lets you
+   find them with the cursor: a small mark on the drawing, and on approach
+   a panel in the primary carrying a reference and a line of text, with
+   hairline guides running out to the edges of the frame.
+
+   Ours does the same over the project's photograph. Each mark draws its
+   own guides rather than a crosshair chasing the pointer — the cursor is
+   already at the mark when the panel opens, so the lines read as the
+   annotation's own leader rather than as a second thing to watch. The hit
+   area is 52px around a 10px mark, so they are found by sweeping rather
+   than by aiming. The marks sit clear of the lower third, where the claim
+   and the scroll cue live.                                              */
+.hnotes{position:absolute;inset:0;z-index:2;pointer-events:none;--hdot:11.7px}
+.hnote{position:absolute;inset-inline-start:var(--x);top:var(--y);
+  width:52px;height:52px;margin:-26px -26px 0 0;padding:0;border:0;background:none;
+  display:grid;place-items:center;cursor:crosshair;pointer-events:auto}
+/* A dot, and a ring that breathes out of it — a mark that sits still on a
+   photograph is scenery, and nobody thinks to go near it. The ring is the
+   invitation. They are staggered off --i so the six read as six separate
+   invitations rather than one blinking chorus, and it stops on approach:
+   once you are there the dot has done its job. */
+.hnote-pin{position:relative;width:var(--hdot);height:var(--hdot);border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 1px rgba(255,255,255,.5);
+  transition:transform .32s var(--ease)}
+.hnote-pin::after{content:"";position:absolute;right:50%;top:50%;
+  width:var(--hdot);height:var(--hdot);border-radius:50%;border:1px solid var(--accent);
+  transform:translate(50%,-50%);
+  animation:hnote-ping 2.8s var(--ease) infinite;
+  animation-delay:calc(var(--i,0) * .42s)}
+@keyframes hnote-ping{
+  0%   {transform:translate(50%,-50%) scale(1);   opacity:.9}
+  62%  {transform:translate(50%,-50%) scale(3.4); opacity:0}
+  100% {transform:translate(50%,-50%) scale(3.4); opacity:0}
+}
+.hnote:hover .hnote-pin,.hnote:focus-visible .hnote-pin,
+.hnote.pinned .hnote-pin{transform:scale(1.35)}
+.hnote:hover .hnote-pin::after,.hnote:focus-visible .hnote-pin::after,
+.hnote.pinned .hnote-pin::after{animation:none;opacity:0}
+
+/* Clicking keeps a note open, so you can read one and go on looking — and
+   a note that stays needs a way out. The cross only exists once the note is
+   pinned; while it is merely hovered there is nothing to close. It is the
+   one part of the panel that takes the pointer, so the text underneath can
+   still be selected and the dots behind it are not swallowed. */
+.hnote.pinned .hnote-card{opacity:1;transform:none}
+.hnote.pinned::before,.hnote.pinned::after{opacity:1}
+.hnote-x{position:absolute;top:-9px;inset-inline-end:-9px;width:20px;height:20px;
+  border-radius:50%;background:var(--accent-ink);
+  box-shadow:0 1px 3px rgba(16,15,13,.28);
+  display:none;place-items:center;pointer-events:auto;cursor:pointer}
+.hnote.pinned .hnote-x{display:grid}
+.hnote-x::before,.hnote-x::after{content:"";position:absolute;
+  width:9px;height:1px;background:var(--accent)}
+.hnote-x::before{transform:rotate(-45deg)}
+.hnote-x::after{transform:rotate(45deg)}
+.hnote-x:hover{background:#fff}
+
+/* The pointer carries a small crosshair and its own coordinates, easing
+   after it rather than pinned to it — the lag is what makes it read as an
+   instrument being moved across a drawing instead of a second cursor. */
+.hcross{position:absolute;right:0;top:0;z-index:1;pointer-events:none;
+  opacity:0;transition:opacity .4s var(--ease);will-change:transform;
+  /* white over a photograph that runs from bright sky to dark ground needs
+     something under it, or it disappears on the top half of the frame */
+  filter:drop-shadow(0 1px 2px rgba(16,15,13,.5))}
+.hcross.on{opacity:1}
+.hcross i{position:absolute;background:#fff;display:block}
+.hcross .hcx{right:-7px;top:0;width:15px;height:1px}
+.hcross .hcy{right:0;top:-7px;width:1px;height:15px}
+.hcross b{position:absolute;inset-inline-start:14px;top:9px;white-space:nowrap;
+  direction:rtl;font:400 clamp(9px,.56vw,11px)/1 var(--mono);letter-spacing:.06em;
+  color:#fff}
+
+/* the leaders, clipped by the opener's own overflow */
+.hnote::before,.hnote::after{content:"";position:absolute;right:50%;top:50%;
+  background:rgba(255,255,255,.32);opacity:0;
+  transition:opacity .38s var(--ease)}
+.hnote::before{width:220vw;height:1px;transform:translate(50%,-50%)}
+.hnote::after{height:220vh;width:1px;transform:translate(50%,-50%)}
+.hnote:hover::before,.hnote:hover::after,
+.hnote:focus-visible::before,.hnote:focus-visible::after{opacity:1}
+
+.hnote-card{position:absolute;top:calc(50% + 18px);inset-inline-start:calc(50% + 18px);
+  width:max-content;min-width:190px;max-width:min(300px,52vw);
+  background:var(--accent);color:var(--accent-ink);padding:11px 13px 13px;
+  text-align:start;opacity:0;transform:translateY(7px);pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.hnote.flip .hnote-card{inset-inline-start:auto;inset-inline-end:calc(50% + 18px)}
+.hnote.up   .hnote-card{top:auto;bottom:calc(50% + 18px)}
+.hnote:hover .hnote-card,.hnote:focus-visible .hnote-card{opacity:1;transform:none}
+.hnote-code{display:block;
+  font-size:clamp(10px,.6vw,12px);line-height:1;letter-spacing:.04em;
+  opacity:.82;margin-bottom:7px}
+.hnote-txt{display:block;font-size:clamp(12px,.78vw,15px);font-weight:400;line-height:1.45}
+
+
+@media (hover:none){ .hnotes{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .hnote-pin,.hnote-card,.hnote::before,.hnote::after{transition-duration:.01ms}
+  .hnote-pin::after{animation:none;opacity:.5}
+  .hcross{display:none}
+}
+
+.opener-txt{position:absolute;inset-inline:0;
+  inset-block-end:calc(clamp(30px,5.4vh,74px) + env(safe-area-inset-bottom,0px));
+  color:#fff;will-change:transform,opacity}
+.opener-claim{font-weight:300;font-size:var(--t-hero);line-height:1.02;color:#fff;margin:0}
+.opener-lede{min-width:0}
+/* the practice's name, set small over the film — the same wording the
+   header lockup carries, as type rather than the mark */
+.opener-kicker{font-weight:400;font-size:var(--t-micro);line-height:1.4;letter-spacing:.36px;
+  color:rgba(255,255,255,.72);margin:0 0 10px}
+/* a project carries its plan, scale and field on the picture, ranged
+   under the title rather than waiting below the fold */
+.opener-txt .attrs{margin-block-start:clamp(14px,1.6vh,22px);gap:8px clamp(12px,1.2vw,22px)}
+.opener-txt .attr{color:#fff}
+
+/* the claim keeps the reading side, the scroll cue takes the empty left
+   corner. Source order puts the claim first so it still reads first; in
+   RTL flex that lands it on the right and the cue on the left. */
+.opener-row{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+/* Three chevrons stacked on the same spot, each starting 300ms after the
+   last, so the cue reads as a run of arrows falling rather than one
+   blinking. overflow stays visible: the travel is longer than the box and
+   clipping it cuts the glyph in half at the end of each pass. */
+.opener-scroll{flex:none;position:relative;width:20px;height:40px;padding:0;border:0;
+  background:none;color:#fff;cursor:pointer;overflow:visible}
+.opener-scroll svg{position:absolute;inset-inline-start:0;top:0;display:block;
+  width:20px;height:15.2px;animation:opener-arrow 2s linear infinite}
+.opener-scroll svg:nth-of-type(2){animation-delay:.3s}
+.opener-scroll svg:nth-of-type(3){animation-delay:.6s}
+/* the chevron drifts down through its own box, fading in and back out */
+@keyframes opener-arrow{
+  0%  {opacity:0;transform:translateY(0);animation-timing-function:ease-in-out}
+  50% {opacity:1;animation-timing-function:ease-in-out}
+  100%{opacity:0;transform:translateY(40px);animation-timing-function:ease-in-out}
+}
+
+/* the layer that climbs over the film */
+.over{position:relative;z-index:1;background:var(--paper)}
+/* The clip that lets a plate start wider than the window without the page
+   scrolling sideways. It is lifted while the map has the screen: a clip
+   on an ancestor catches a fixed descendant too, and the full-screen map
+   came out shifted and short of the left edge. Nothing is animating in
+   here at that moment anyway. */
+body:not(.map-full) .over{overflow-x:clip}
+
+@media (max-width:760px){
+  /* the floating contact buttons sit in the bottom corner on the reading
+     side; at phone gutters the title runs straight into them */
+  .opener-txt{inset-block-end:calc(118px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .opener-txt{transform:none!important;opacity:1!important}
+  .opener-scroll svg{animation:none;opacity:1}
+  .opener-zoom{animation:none}
+  .opener-film{transform:scale(1.07)!important}
+}
+.sec{padding-block:var(--gap-sec)}
+/* the head ranges to the same edge the large setting does, so the title
+   above a rail lines up with the paragraph above the plate */
+.sec-head{display:grid;justify-items:start;gap:18px;margin-bottom:var(--gap-tie);
+  width:var(--lede-w);margin-inline:auto}
+.sec-head.mid{justify-items:center;text-align:center}
+/* the carousel and the map are one section: a second head inside it,
+   and a single way out at the end of both */
+/* ---- bands ----------------------------------------------------------
+   The page alternates between the warm ground and a clean white, so the
+   beige reads as a choice rather than as the only option there is.
+   Bands are full-bleed: .wrap caps at --maxw, and a background on it
+   alone would leave the ground showing down both margins on a wide
+   screen.
+   --------------------------------------------------------------------- */
+.strip{position:relative}
+.strip-hi{background:var(--paper-hi)}
+
+/* the office, between what the practice says and what it believes */
+/* a <figure> carries `margin: 1em 40px` from the browser; unreset it
+   put a white rule above the picture and a white strip down each side */
+/* The studio photograph arrives edge to edge and draws itself into the
+   page's own measure as you come to it — full bleed while it is still
+   below the fold, the container's width by the time it has settled. --sf
+   is the progress, written once a frame by the parallax loop that is
+   already reading scroll for this same picture; with motion reduced it
+   simply starts where it ends. */
+/* The margins close rather than the width shrinking: subtracting one
+   percentage from another inside `width` collapsed the box to zero at the
+   end of the travel in Chromium, where the same arithmetic in a margin
+   resolves cleanly. A block with auto width fills whatever the margins
+   leave it, which is the same result by a road the engine likes. */
+/* The frame carries the photograph's own proportion — 2400 by 1182 — so
+   as it closes the picture is reduced rather than trimmed. It had a fixed
+   height instead, and a frame that keeps its height while its width comes
+   in grows proportionally taller than the picture in it: object-fit then
+   fills the height and takes the difference off the sides, which is why
+   the sides were being cut. At the picture's own ratio there is no
+   difference to take, at any width. */
+.shopfront{--sf:0;position:relative;margin-block:0;
+  margin-inline:calc((100% - var(--plate-open)) / 2 * (1 - var(--sf))
+                   + (100% - var(--plate-w)) / 2 * var(--sf));
+  aspect-ratio:2400 / 1182;overflow:hidden;background:var(--vind-20)}
+@media (prefers-reduced-motion:reduce){ .shopfront{--sf:1} }
+/* The studio photograph itself does not drift — only its frame closes on
+   the measure as you come to it, and the reveal wipes it in. Nothing
+   writes a transform here, so it needs no layer of its own. */
+.shopfront img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---- the vision set -------------------------------------------------
+   Read as a sheet of drawings rather than three cards: each cell is
+   ruled off top and bottom, labelled and numbered like a detail on a
+   plan, and carries an isometric study of what the words claim. The
+   millimetre grid and the corner registration marks come up under the
+   cell you are reading.
+   --------------------------------------------------------------------- */
+.values{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;
+  border-block:1px solid var(--sand);         /* the frame was open at the foot */
+  border-inline:1px solid var(--sand);
+  margin-top:clamp(28px,3.4vh,50px)}
+.vcell{display:flex;flex-direction:column;position:relative;
+  border-inline-start:1px solid var(--sand);padding:0}
+.vcell:first-child{border-inline-start:0}
+
+
+.vcell-art{position:relative;aspect-ratio:1/.94;overflow:hidden;
+  border-block-end:1px solid var(--sand);display:grid;place-items:center}
+.vcell-grid{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease);
+  background-image:linear-gradient(to left,var(--sand) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--sand) 1px,transparent 1px);
+  background-size:clamp(26px,2.4vw,40px) clamp(26px,2.4vw,40px);
+  background-position:center center}
+.vx{position:absolute;width:11px;height:11px;opacity:0;transition:opacity .45s var(--ease)}
+.vx::before,.vx::after{content:"";position:absolute;background:var(--walnut)}
+.vx::before{inset-block:0;inset-inline-start:5px;width:1px}
+.vx::after{inset-inline:0;inset-block-start:5px;height:1px}
+.vx.tl{top:14px;right:14px} .vx.tr{top:14px;left:14px}
+.vx.bl{bottom:14px;right:14px} .vx.br{bottom:14px;left:14px}
+
+.iso{position:relative;z-index:1;width:82%;height:auto;display:block;overflow:visible}
+.iso path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso .g-ground{stroke:var(--vind-40);stroke-width:1}
+.iso .g-ghost {stroke:var(--vind-60);stroke-width:1}
+.iso .g-edge  {stroke:var(--ink);stroke-width:1.4}
+.iso .g-ring  {stroke:var(--vind-60);stroke-width:1}
+.iso .g-mark  {fill:var(--accent);stroke:none;opacity:0;transition:opacity .35s var(--ease)}
+
+.vcell:hover .vcell-grid{opacity:.5}
+.vcell:hover .vx{opacity:.85}
+
+.vcell:hover .iso .g-mark{opacity:1}
+.vcell:hover .iso .g-edge{stroke:var(--ink)}
+.iso .g-edge{transition:stroke .4s var(--ease)}
+
+.vcell-body{padding:clamp(20px,2vw,30px) clamp(14px,1.3vw,22px) clamp(24px,2.6vw,40px)}
+.vcell-body h3{margin:0 0 .5em}
+
+@media (max-width:900px){
+  .values{grid-template-columns:1fr}
+  .vcell{border-inline-start:0;border-block-end:1px solid var(--sand)}
+  .vcell-art{aspect-ratio:1/.6}
+}
+/* the practice draws plans — so do its icons: one stroke weight, one accent */
+/* Sections are divided by a rule that draws itself across as it comes
+   into view, the way the reference does it — a hairline arriving is a
+   quieter division than two shades of white meeting. */
+/* The reveal is watched on the hairline itself, not on the block around
+   it: the wide wrapper carries 170px of air above the line, so the
+   observer fired on the padding and the rule had finished drawing by the
+   time the line itself came over the fold. */
+.rule{height:1px;background:var(--sand);transform-origin:0% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .rv-pre .rule,.rule.rv-pre{transform:scaleX(0)}
+  .rv-in .rule,.rule.rv-in{transform:scaleX(1);
+    transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+}
+.rule-wrap{padding-block:clamp(10px,1.4vh,22px)}
+
+/* selected-projects carousel: right-aligned track that bleeds off the left page edge */
+.crsl{position:relative}
+/* The arrows stand in the white between the middle picture and the one
+   beside it, not over the neighbour's image — so they are drawn in the
+   page's own black and need no shadow to hold themselves off a photograph.
+   The band's centre is half a card plus half the gap out from the middle,
+   and the min()/max() keep them inside the measure on a narrow page, where
+   the cards take nearly the whole width and there is no white to stand in. */
+.crsl{position:relative;--cbtn-sz:44px;
+  --cbtn-off:calc(var(--csl-w) / 2 + var(--csl-gap) / 2)}
+.cbtn{position:absolute;top:0;width:var(--cbtn-sz);z-index:6;border:0;background:none;
+  padding:0;direction:rtl;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s ease-in-out}
+.cbtn svg{width:15.6px;height:26px}
+/* Only the arrow you are reaching for. The pointer's own side of the rail
+   says which one that is, so the other never lights up and the middle
+   picture is never flanked by two invitations at once. */
+.crsl.side-prev .cbtn.prev,
+.crsl.side-next .cbtn.next,
+.cbtn:focus-visible{opacity:1;pointer-events:auto}
+.cbtn[disabled]{opacity:0!important;pointer-events:none}
+.cbtn.prev{right:min(calc(50% + var(--cbtn-off) - var(--cbtn-sz) / 2),
+                    calc(100% - var(--cbtn-sz)))}
+.cbtn.prev svg{transform:scaleX(-1)}
+.cbtn.next{right:max(calc(50% - var(--cbtn-off) - var(--cbtn-sz) / 2), 0px)}
+@media (hover:none){.cbtn{opacity:1;pointer-events:auto}}
+/* One slide holds the middle of the frame with both neighbours showing at
+   the edges. The side padding is whatever is left over once the slide has
+   taken its share, so the first and last cards centre like the rest; the
+   numbers live in that margin, turned on their end, which is why what you
+   read in the peek zones are the neighbours' numbers. */
+/* The side padding and the slide width have to agree, and a percentage on
+   the slide would resolve against the box the padding just shrank. So the
+   padding alone sets the peek and the slide simply fills what is left:
+   10% either side leaves a slide 80% of the rail, the reference's ratio. */
+/* The reference keeps the rail edge to edge and the card a fixed size:
+   a wider screen shows more of the neighbours rather than a bigger
+   card. Ours had made the card a share of the rail, so once the rail
+   reached the glass the card grew with the window. */
+/* The slide is 84% of the frame — the peek either side is what is left.
+   A flat pixel cap is what shrank it on a laptop: below 1280 it was held
+   to 760px, so from about 900px wide up the rail stopped growing with the
+   screen and the ratio fell away to two thirds. The cap that matters is
+   the screen's height, not its width: the picture is 1.82 times as wide as
+   it is tall, so 112vh is what keeps it from standing taller than the
+   window on a short one. */
+/* The plate takes the large setting's measure — that is the rule, and it
+   is what decides the width on every ordinary window. What keeps it from
+   being tall with it is the proportion: 1.95 rather than 1.55, so a plate
+   at full measure is a long low band rather than a block.
+
+   The ceiling under it is a backstop only. At 92% it catches nothing but
+   a window too short to hold a plate of that measure at all; there the
+   height settles first and the width is read back from it, so the card
+   comes down whole rather than flattening further. */
+.crsl{--csl-gap:30px;
+  --csl-meta:calc(var(--t-display) * 2.4 + 18px);
+  --csl-ratio:1.95;
+  --csl-cap:calc(var(--vh,100vh) * .92);
+  --csl-h:min(calc(var(--lede-w) / var(--csl-ratio)),calc(var(--csl-cap) - var(--csl-meta)));
+  --csl-w:min(calc(var(--csl-h) * var(--csl-ratio) + 76px),92vw)}
+
+/* The rail runs to both edges of the window at every width, the way the
+   reference does. Negating the gutter was not enough: .wrap caps at
+   --maxw and centres, so a wide screen still left the auto margin on
+   either side. A percentage margin resolves against this box, so half the
+   window less half the box reaches the glass exactly — and --vw is the
+   document's own width, which is what keeps the scrollbar out of it. */
+/* The window clips; the track moves. Nothing here scrolls, so the rail
+   puts no second scrollable box under the pointer and has no snap to
+   fight — pan-y leaves the page its own axis and keeps this one. */
+.crsl-win{overflow:hidden;width:var(--vw,100vw);
+  margin-inline:calc(50% - var(--vw,100vw) / 2)}
+.carousel{display:flex;gap:var(--csl-gap);width:max-content;
+  touch-action:pan-y;cursor:grab;user-select:none;will-change:transform}
+.carousel.dragging{cursor:grabbing}
+.crsl .cslide{flex:none;width:var(--csl-w);display:block;position:relative;
+  padding-inline:38px}
+/* The running count, as the reference carries it: on its side, level with
+   the top of the picture and clear of it in the slide's own gutter, in the
+   text tone — on sand it was the colour of a hairline and simply went
+   missing. The logical inset is no use on a box that has turned its own
+   axes ninety degrees, which is how it ended up on the drawing's corner;
+   the gutter it belongs in is the right one, so it says so. */
+.csl-num{position:absolute;left:6px;right:auto;top:0;bottom:auto;height:auto;
+  writing-mode:vertical-rl;direction:rtl;font-size:16px;line-height:25px;letter-spacing:.04em;
+  color:var(--vind-text);white-space:nowrap;transition:color .35s var(--ease)}
+.cslide:hover .csl-num{color:var(--accent)}
+.cslide .shot{overflow:hidden;background:var(--vind-20);position:relative}
+/* Hovering brings the drawing up: it lifts and clears, a hairline
+   closes around it, and the markers rise off the bottom edge. */
+.cslide .shot::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  border:1px solid rgba(255,255,255,0);transition:border-color .55s var(--ease)}
+.cslide:hover .shot::after{border-color:rgba(255,255,255,.55)}
+/* The three marks stand in the picture's reading-start corner — the right
+   one, in Hebrew — and rise with it on hover, the way the old plate did.
+   Over a photograph the exported icon's pale disc is not a reliable ground,
+   so each keeps its own white one.
+
+   The word sits centred over its own icon, and the picture clips whatever
+   leaves it, so the row stands off the reading edge by half the widest
+   label rather than by an eye-pleasing 12px: the plan mark is the one on
+   that edge, and 'תוכנית מפורטת' is 93px of tooltip to centre. */
+.shot-marks{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;
+  inset-inline-start:clamp(36px,3vw,44px);bottom:clamp(14px,1.6vw,24px);
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.cslide:hover .shot-marks,.cslide:focus-visible .shot-marks,.card:hover .shot-marks,.card:focus-visible .shot-marks{
+  opacity:1;transform:none;pointer-events:auto}
+.shot-marks img.icoimg,.shot-marks .ico,
+.opener-txt img.icoimg,.opener-txt .ico{flex:none;
+  border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.opener-txt img.icoimg,.opener-txt .ico{width:26px;height:26px}
+.shot-marks .ico,.opener-txt .ico{background:var(--marker-tint);border:1px solid var(--marker);color:var(--marker)}
+.opener-txt .ico{font-size:calc(26px * .56)}
+.crsl .shot{aspect-ratio:auto;height:var(--csl-h)}
+.crsl .cslide .shot>img{will-change:transform}
+/* Only the transform moves. A filter on the picture has to re-raster the
+   whole image on every frame, which is what made the first pass stutter,
+   so the wash it used to carry is now a sheet of its own whose opacity
+   fades — opacity and transform are both handed straight to the
+   compositor and neither touches the pixels. */
+.cslide .shot>img{width:100%;height:100%;object-fit:cover;transform:scale(1.001);
+  backface-visibility:hidden;
+  transition:transform .65s var(--ease)}
+.cslide:hover .shot>img{transform:scale(1.018)}
+.cslide .shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:var(--paper);opacity:.12;transition:opacity .45s var(--ease)}
+.cslide:hover .shot::before{opacity:0}
+/* The careers rail is a row of photographs, not a set of links. Nothing in
+   it lifts, nothing closes a hairline around it, and nothing sits under a
+   wash waiting to be cleared by a hover that leads nowhere — the pictures
+   are simply themselves. */
+.cslide.career .shot::before,.cslide.career .shot::after{content:none}
+.cslide.career:hover .shot>img{transform:scale(1.001)}
+.cslide .meta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
+/* the title block is shared by the cards and the carousel; only the
+   carousel centres, and centring it here quietly centred the grid too */
+.titles{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%}
+.cslide .titles{align-items:center;text-align:center}
+.cslide h3{margin:0}
+.cslide .place{font-weight:300;font-size:var(--t-display);line-height:1.2;letter-spacing:-.46px;color:var(--vind-80)}
+
+/* The careers rail drifts on its own and can be taken hold of, the way
+   the reference's gallery does: the position is written frame by frame
+   rather than run off a keyframe, so a hand on it interrupts the drift
+   instead of fighting it, and letting go carries the throw before the
+   drift picks up again. Full-bleed, and nothing in it is clickable. */
+.ticker{overflow:hidden;margin-inline:calc(50% - var(--vw,100vw) / 2);direction:rtl;
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ticker.dragging{cursor:grabbing}
+.ticker-track{display:flex;gap:30px;width:max-content;will-change:transform}
+@media (prefers-reduced-motion:reduce){.ticker{cursor:default}}
+.ticker .cslide{direction:ltr;margin:0}
+/* The marquee is never more than 60% of the screen, and keeps its shape
+   while it obeys that: the height is capped and the width is read back
+   from it, rather than the card staying wide and the picture flattening.
+   The caption's allowance is its own line plus the gap over it. */
+/* 58 rather than 60, and the caption's allowance carries the rail's own
+   chrome as well as the line: measured, the two together were putting the
+   marquee at 61 and 64 per cent where the arithmetic said 60. */
+.cslide.career{--car-cap:calc(var(--t-body) * 1.6 + 26px);
+  --car-h:min(calc(var(--cw) * .373),calc(var(--vh,100vh) * .58 - var(--car-cap)));
+  width:calc(var(--car-h) / .666)}
+.cslide.career .shot{height:var(--car-h)}
+.cslide.career figcaption{margin-top:14px;color:var(--vind-80)}
+
+/* ---------- attribute rows (label + 25.6px avatar) ---------- */
+.attrs{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start}
+.attrs .attr{font-size:var(--attr-fs);line-height:1.3}
+.attr{display:flex;align-items:center;gap:7px}
+/* same two tones as the exported pin and icon-avatar assets, so a
+   drawn marker and a placed one are indistinguishable */
+.ico{width:var(--ico-sz);height:var(--ico-sz);border-radius:50%;display:grid;place-items:center;flex:none;
+  background:var(--marker-tint);border:1px solid var(--marker);color:var(--marker)}
+.ico.off{background:var(--vind-40);border-color:var(--vind-80);color:var(--vind-80)}
+.ico svg{width:calc(var(--ico-sz) * .47);height:calc(var(--ico-sz) * .47)}
+img.icoimg{width:var(--ico-sz);height:var(--ico-sz);flex:none;display:block;object-fit:contain;aspect-ratio:1}
+img.icoimg.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
+.opt img.icoimg{width:26px;height:26px}
+.ico{line-height:1}
+.ico.lt{font-weight:700;font-size:calc(var(--ico-sz) * .56);letter-spacing:0;line-height:1;font-family:inherit}
+.ico.big{width:var(--ico-sz-lg);height:var(--ico-sz-lg)}
+.ico.big svg{width:calc(var(--ico-sz-lg) * .47);height:calc(var(--ico-sz-lg) * .47)}
+.ico.big.lt{font-size:calc(var(--ico-sz-lg) * .56)}
+
+/* ---------- projects toolbar ---------- */
+.plan-bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:20px 16px}
+/* One toolbar, one control: a hairline pill on the ground. State is
+   carried by fill, never by a heavier line — a bar that answers every
+   press with more weight ends up shouting in five places at once. */
+.plan{display:inline-flex;align-items:center;gap:8px;background:transparent;
+  border:1px solid var(--sand);border-radius:999px;padding:9px 16px;color:var(--walnut);
+  transition:border-color .22s var(--ease),color .22s var(--ease),background .22s var(--ease)}
+.plan:hover{border-color:var(--walnut);color:var(--vind-text)}
+.plan[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.badge{height:20px;min-width:30px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 8px;border-radius:999px;box-sizing:border-box;
+  background:transparent;border:1px solid var(--sand);color:var(--walnut);
+  font-size:var(--t-badge);line-height:1;letter-spacing:0;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.badge.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* inside a tab that is already the colour the count inverts: the light
+   end of the ramp, with the colour on it — the same pairing the icon
+   beside it uses */
+.plan[aria-pressed="true"] .badge.on{background:var(--accent-050);
+  border-color:var(--accent-050);color:var(--accent)}
+
+.tool-rule{height:1px;background:var(--vind-20)}
+.tools{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:14px 24px;padding-block:16px 20px}
+.tool-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.count{display:inline-flex;align-items:center;gap:10px;margin-inline-end:6px;color:var(--vind-text)}
+
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;height:36px;padding:6px 14px;
+  border:1px solid var(--sand);border-radius:999px;background:transparent;color:var(--walnut);
+  transition:border-color .22s var(--ease),background .22s var(--ease),color .22s var(--ease)}
+.chip svg{width:16px;height:16px;color:currentColor;opacity:.85}
+.chip:hover{border-color:var(--walnut);color:var(--vind-text)}
+.chip.on{background:var(--accent-tint);border-color:var(--accent-tint);color:var(--accent)}
+.chip .x{font-size:1.05em;line-height:1;opacity:.8}
+.chip .cnt{font-size:var(--t-badge);background:var(--accent);color:var(--accent-ink);border-radius:999px;
+  min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  padding-inline:5px;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
+.reset{color:var(--vind-80);border-bottom:1px solid var(--vind-40);padding-bottom:2px}
+.reset:hover{color:var(--vind-dark);border-color:var(--vind-dark)}
+
+.pop{position:absolute;top:calc(100% + 8px);inset-inline-start:0;z-index:40;min-width:292px;
+  background:var(--white);border:1px solid var(--vind-20);border-radius:10px;padding:8px;
+  box-shadow:0 18px 44px -18px rgba(45,55,25,.34);display:none}
+.pop.open{display:block;animation:popIn .18s var(--ease)}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:6px;text-align:start;transition:background .15s var(--ease)}
+.opt:hover{background:var(--vind-10)}
+.opt .lbl{flex:1}
+.opt .box{width:20px;height:20px;border-radius:4px;border:1.5px solid var(--vind-40);flex:none;display:grid;place-items:center;color:transparent}
+.opt[aria-checked="true"] .box{background:var(--vind-dark);border-color:var(--vind-dark);color:var(--vind-light)}
+.opt .box svg{width:12px;height:12px}
+
+.views{display:flex;gap:10px}
+.view-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:6px 16px;border-radius:999px;
+  border:1px solid var(--sand);background:transparent;color:var(--walnut);
+  transition:background .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease)}
+.view-btn svg{width:16px;height:16px}
+.view-btn:hover{border-color:var(--walnut);color:var(--vind-text)}
+.view-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.view-btn[aria-pressed="true"]:hover{color:#fff}
+
+/* ---------- results ---------- */
+.results{padding-bottom:80px;min-height:420px}
+.fade{animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* gallery — 4 columns of 412.5, 30px column gap, 80px row gap, top aligned */
+/* the three views open at the same height — the index set the spacing
+   and the other two were starting right under the toolbar */
+/* Justified rows, after the reference: every card in a row shares one
+   height and the widths fall out of each photograph's own proportion, so
+   rows end ragged instead of marching in four identical columns. Both the
+   growth and the basis are proportional to the aspect ratio, which makes
+   every card in a row scale by the same factor — that shared factor is
+   what gives them a common height, with no measuring in JS. --gh is the
+   height a row settles near; the flex pass moves it either way to fill. */
+.grid{--gap:20px;--rowgap:clamp(52px,5.2vw,92px);--gh:clamp(225px,24vw,408px);
+  display:flex;flex-wrap:wrap;gap:var(--rowgap) var(--gap);align-items:flex-start;
+  margin-top:clamp(40px,6vh,64px)}
+.view-map{margin-top:clamp(40px,6vh,64px)}
+/* The map on the projects page is given the same two rules as the one at
+   home: the page's container decides its width, and its height stops at
+   95% of the screen. Drawn to its ratio it comes out 915 tall against an
+   889 screen — taller than the screen it is meant to be read on — so the
+   ratio is what gives, and the frame runs flatter when it has to. */
+.view-map .mapbox{aspect-ratio:auto;
+  height:min(calc(var(--cw) * 1080 / 1738),calc(var(--vh,100vh) * .95))}
+.card{display:block;min-width:0;
+  flex:var(--ar,1.6) 1 calc(var(--ar,1.6) * var(--gh))}
+.card .shot{position:relative;overflow:hidden;background:var(--vind-20);aspect-ratio:var(--ar,1.6)}
+.card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .shot img{transform:scale(1.04)}
+
+/* The caption is a whisper under the picture, not a second headline: the
+   name, then one quiet line carrying the kind of plan, the year and the
+   place. The three icon chips said the same thing louder and three times
+   over — the map pins already carry scale and plan. */
+/* Three lines and no more: the name, where it is, and the marks. The year
+   was the first thing to go — nearly every project reads 2025, so it told
+   the reader nothing while taking the strongest position in the caption.
+   It still carries in the index, where a column of years can be sorted and
+   compared.
+
+   The caption reads on the index's type, not its own: the name on --t-body
+   and the line under it on --t-micro, both Regular. Light belongs to the
+   display sizes on this site — at caption size it only made the gallery
+   look like a different page. */
+.card .meta{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:14px}
+.card h3{margin:0;font-size:var(--t-body);font-weight:400;letter-spacing:.02em;
+  line-height:1.3;color:var(--vind-text)}
+/* Where it is and what it is belong together on one line — they answer the
+   same question about the project. It wraps rather than squeezes, so a
+   narrow card drops the marks under the place instead of crushing them. */
+.card .sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.card .cap{font-size:var(--t-micro);font-weight:400;letter-spacing:.04em;
+  line-height:1.3;color:var(--walnut)}
+
+/* Plan, scale and domain are the same three marks the index carries, so they
+   are the same component — the icon alone, and the label on hover. Spelt out
+   in full they took three lines under a narrow card and shouted over the
+   name they were describing. */
+.card .marks{display:flex;align-items:center;gap:10px}
+/* and they are one size wherever they stand — a gallery card, a slide's
+   picture, the map's panel — so all three read as the same mark */
+.card .marks .wx-ico img.icoimg,.card .marks .wx-ico .ico,
+.shot-marks .wx-ico img.icoimg,.shot-marks .wx-ico .ico{
+  width:var(--mark-sz);height:var(--mark-sz)}
+.card:hover h3{color:var(--vind-dark)}
+
+/* list */
+.tablewrap{overflow:visible}
+
+/* ---- projects index ------------------------------------------------
+   Five columns on a shared grid so the header and every row share one
+   set of tracks. Rules are hairlines; the only hover feedback is the
+   row dimming and the picture that rides the cursor.
+   -------------------------------------------------------------------- */
+.windex{position:relative;margin-top:clamp(40px,6vh,64px)}
+.windex-head,.windex-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 1.2em;gap:clamp(14px,2vw,36px);align-items:center}
+.windex-head{padding:0 clamp(0px,.4vw,8px) 14px;border-bottom:1px solid var(--vind-20)}
+.windex-head span{font-size:var(--t-micro);font-weight:400;letter-spacing:.36px;
+  color:var(--walnut);text-align:start;justify-self:start}
+.windex-head .sortable{cursor:pointer;transition:color .3s var(--ease)}
+.windex-head .sortable:hover{color:var(--vind-text)}
+.windex-row{padding:clamp(18px,1.9vw,30px) clamp(0px,.4vw,8px);border-bottom:1px solid var(--vind-20);text-decoration:none;
+  color:inherit;transition:background .25s var(--ease)}
+.windex-row:hover{background:transparent}
+.windex-row:hover .wx-title{color:var(--accent)}
+.windex-row:hover .wx-place,.windex-row:hover .wx-year,.windex-row:hover .wx-text{color:var(--vind-text)}
+.wx-text{font-size:clamp(14px,1.1vw,19px);font-weight:400;color:var(--walnut);transition:color .25s var(--ease)}
+.wx-arrow{width:1em;height:1em;color:var(--walnut);justify-self:end;transition:color .25s,transform .35s var(--ease)}
+.windex-row:hover .wx-arrow{color:var(--accent);transform:translate(3px,-3px)}
+.windex-row:focus-visible{outline:2px solid var(--vind-text);outline-offset:-2px}
+.wx-title{font-size:clamp(16px,1.3vw,22px);font-weight:400;transition:color .25s var(--ease);line-height:1.1;letter-spacing:-.01em;color:var(--vind-text)}
+.wx-place,.wx-year{font-size:clamp(14px,1.1vw,19px);font-weight:400;color:var(--walnut)}
+.wx-type{font-size:var(--t-micro);font-weight:400;letter-spacing:.36px;color:var(--walnut)}
+/* the last two columns carry the marker rather than its name — the same
+   avatars the cards and the map use, so one glance reads across all
+   three views. The name is still there, on hover and to a reader. */
+.wx-type,.wx-size{display:flex;align-items:center;justify-content:flex-start}
+.windex-row>*{text-align:start;justify-self:start}
+.wx-ico{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.wx-ico img.icoimg,.wx-ico .ico{width:clamp(27px,1.75vw,34px);height:clamp(27px,1.75vw,34px)}
+/* Centred over its icon, and nudged by --tipdx only where the room beside
+   it runs out — a panel clips at its own edge and a picture at its frame.
+   placeTip() writes that, and writes 0 wherever the label already fits. */
+.wx-ico::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 9px);right:50%;
+  transform:translate(calc(-1*(-50% + var(--tipdx,0px))),5px);background:var(--ink);color:var(--paper);
+  font-size:11px;letter-spacing:.02em;line-height:1;white-space:nowrap;
+  padding:6px 10px;border-radius:7px;opacity:0;pointer-events:none;z-index:14;
+  transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.wx-ico:hover::after{opacity:1;transform:translate(calc(-1*(-50% + var(--tipdx,0px))),0)}
+/* the preview rides the pointer; it is never in the way, so it takes no events */
+.windex-preview{position:absolute;top:0;right:0;z-index:10;width:clamp(260px,21vw,360px);height:auto;aspect-ratio:3/2;
+  overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;
+  transition:opacity .3s var(--ease)}
+.windex-preview.tall{width:clamp(200px,15vw,260px)}
+.windex-preview.on{visibility:visible;opacity:1}
+.windex-preview img{width:100%;height:100%;object-fit:contain;display:block}
+@media (max-width:900px){
+  .windex-head,.windex-row{grid-template-columns:minmax(0,1fr) 1.2em}
+  .wx-place,.wx-year,.wx-text,.windex-head span:nth-child(n+2){display:none}
+  .wx-size{display:none}
+  .windex-preview{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .windex-preview{display:none} }
+table{width:100%;border-collapse:collapse;table-layout:auto}
+thead th{background:var(--vind-light);color:var(--vind-dark);font-weight:400;text-align:start;
+  height:50px;padding:0 16px;white-space:nowrap;border-bottom:.5px solid var(--vind-dark);
+  font-size:var(--t-body);line-height:1.2;letter-spacing:-.18px}
+thead th.sortable{cursor:pointer}
+thead th.sortable:hover{background:var(--vind-medium)}
+tbody td{height:80px;padding:0 16px;border-bottom:.5px solid rgba(0,0,0,.55);color:#000;
+  font-size:var(--t-body);line-height:1.2;letter-spacing:-.18px;vertical-align:middle}
+tbody tr{transition:background .15s var(--ease);cursor:pointer}
+tbody tr:hover{background:var(--accent-050)}
+tbody tr:focus-visible{outline:2px solid var(--vind-dark);outline-offset:-2px}
+td.year,td.units{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.client{color:var(--vind-text);max-width:360px}
+td.go>span{display:inline-flex;align-items:center;gap:8px;flex-direction:row-reverse;color:var(--vind-dark);
+  border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s var(--ease)}
+tbody tr:hover td.go>span{border-color:var(--vind-dark)}
+td.go svg{width:17px;height:11px}
+.status{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--vind-60);flex:none}
+.status.approved i{background:var(--accent)}
+.status.building i{background:var(--vind-dark)}
+.status.done i{background:var(--vind-80)}
+
+.tt{position:relative;display:inline-flex}
+.tt::after{content:attr(data-tt);position:absolute;top:calc(100% + 8px);inset-inline-start:50%;
+  transform:translateX(-50%) translateY(-4px);background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:0;
+  padding:5px 9px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .16s var(--ease),transform .16s var(--ease);z-index:30}
+.tt:hover::after,.tt:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- map ---------- */
+.mapbox{position:relative;overflow:hidden;background:#ededec;touch-action:none;
+  aspect-ratio:1738/1080;display:flex;align-items:center}
+/* On the home page the map arrives the way the studio plate does — edge to
+   edge while it is still below the fold, closed onto the page's measure by
+   the time you have come to it, off the same --sf and the same loop.
+   Its height is pinned to where it settles rather than left to the ratio:
+   a frame that grew taller as it widened would have moved everything below
+   it on every scroll frame, and the page eases toward a number. */
+/* Both plates now settle on the large setting's measure rather than the
+   full column, so the picture, the map and the paragraph above them all
+   end on one line down each side. The height is still pinned to where the
+   frame settles rather than left to the ratio — a frame that grew taller
+   as it widened would move everything below it on every scroll frame. */
+/* The map keeps the page's container for its width and gives up its
+   proportion instead: the height stops at 95% of the screen, and the
+   frame simply runs flatter than it was drawn when it has to. */
+.mapdraw{--sf:0;aspect-ratio:auto;
+  height:min(calc(var(--plate-w) * 1080 / 1738),calc(var(--vh,100vh) * .95));
+  margin-inline:calc((100% - var(--plate-open)) / 2 * (1 - var(--sf))
+                   + (100% - var(--plate-w)) / 2 * var(--sf))}
+@media (prefers-reduced-motion:reduce){ .mapdraw{--sf:1} }
+
+/* ---- the map, full screen ------------------------------------------
+   The frame leaves the flow and takes the viewport whole. Its aspect
+   ratio has to go with it, or the map would keep the letterbox it was
+   drawn into and leave bands top and bottom.
+   --------------------------------------------------------------------- */
+/* The margins that close the plate onto the page's container have to be
+   given up here, or they go on offsetting a box that is meant to be the
+   screen: fixed with inset:0 and a margin still on it came out eighty-odd
+   pixels to one side, with a strip of the page showing past the other. */
+.mapbox.full{position:fixed;inset:0;z-index:200;aspect-ratio:auto;
+  width:100vw;height:100dvh;max-width:none;justify-content:center;
+  margin-inline:0}
+/* The stage keeps its own ratio — the pins are placed as percentages of
+   it and calibrated to the raster, so stretching it would move every
+   one of them off its real position. It is scaled until it covers
+   instead, and the frame clips whatever runs past. */
+.mapbox.full .mapstage{width:auto;height:100%;min-width:100%;margin-inline:0}
+body.map-full{overflow:hidden}
+/* Full screen means the map and nothing else. The bar and the floating
+   contacts are hidden outright rather than stacked under it — z-index
+   alone was not settling it, since the map sits inside a context of its
+   own and cannot climb out of one. */
+body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease)}
+.mapfull-btn,.mapfull-out{position:absolute;z-index:9;width:38px;height:38px;border-radius:7px;
+  background:var(--accent-050);display:grid;place-items:center;
+  box-shadow:0 4px 12px -5px rgba(0,0,0,.3);color:var(--vind-80);
+  transition:color .25s var(--ease),background .25s var(--ease)}
+.mapfull-btn:hover,.mapfull-out:hover{color:var(--accent)}
+.mapfull-btn{top:62px;left:14px}
+.mapfull-out{top:14px;left:14px;display:none}
+.mapfull-btn svg{width:15px;height:15px}
+.mapbox.full .mapfull-btn{display:none}
+.mapbox.full .mapfull-out{display:grid}
+.mapbox.full .mapsearch{display:none}
+/* the two crossed rules, same as the drawer's */
+.mapfull-out span{position:relative;display:block;width:15px;height:1.5px;border-radius:2px;
+  background:currentColor;transform:rotate(-45deg)}
+.mapfull-out span:after{content:"";position:absolute;inset:0;border-radius:2px;
+  background:currentColor;transform:rotate(90deg)}
+.mapstage{position:relative;width:122.3%;margin-inline:-11.15%;flex:none;
+  aspect-ratio:1738/883;transform-origin:center;
+  transition:transform .46s cubic-bezier(.4,0,.2,1);cursor:grab}
+.mapstage.dragging{transition:none;cursor:grabbing}
+.mapstage>img.base{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+#gmap{position:absolute;inset:0;z-index:3}
+.mapnote{position:absolute;bottom:16px;right:16px;z-index:8;background:var(--accent-050);
+  border:1px solid var(--vind-20);border-radius:999px;padding:7px 14px;color:var(--vind-80);
+  font-size:13px;letter-spacing:0;box-shadow:0 4px 14px -8px rgba(0,0,0,.4);
+  transition:color .18s var(--ease),border-color .18s var(--ease)}
+.mapnote:hover{color:var(--vind-dark);border-color:var(--vind-medium)}
+.pin{position:absolute;transform:translate(50%,-100%) scale(var(--pz,1));transform-origin:50% 100%;
+  z-index:2;line-height:0;transition:filter .18s var(--ease),transform .18s var(--ease)}
+.pin{animation:pinPop .3s var(--ease) both}
+@keyframes pinPop{from{opacity:0}to{opacity:1}}
+.pin .cpin{display:block;height:clamp(32px,calc(var(--cw) * .03),50px);width:auto;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.pin .cpin text{font-family:var(--face);font-weight:700;fill:#fff}
+.pin img{height:clamp(32px,calc(var(--cw) * .03),50px);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.pin img.off,.pin .cpin.off{filter:none}
+.pin:hover,.pin.sel{z-index:6;transform:translate(50%,-100%) scale(calc(var(--pz,1) * 1.16))}
+.mapzoom{position:absolute;bottom:16px;left:16px;display:flex;gap:8px;z-index:8}
+.mapzoom button{width:40px;height:40px;border-radius:8px;background:var(--accent-050);color:var(--accent);
+  display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+.mapzoom button:hover{background:var(--accent-100)}
+/* the drawer owns the frame while it is open */
+.mapbox.panel-open .mapzoom{opacity:.35;pointer-events:none}
+.mapzoom{transition:opacity .3s var(--ease)}
+.mapsearch{position:absolute;top:14px;left:14px;z-index:8;width:38px;height:38px;border-radius:7px;
+  background:var(--accent-050);display:grid;place-items:center;box-shadow:0 4px 12px -5px rgba(0,0,0,.3)}
+.mapsearch svg{width:16px;height:16px;color:var(--vind-80)}
+.mappanel{position:absolute;top:0;left:0;height:100%;width:33.43%;min-width:300px;max-width:581px;z-index:10;
+  background:rgba(254,250,248,.92);backdrop-filter:blur(3px);overflow:hidden;
+  animation:panelIn .42s cubic-bezier(.22,.61,.36,1);
+  --pt:clamp(22px,calc(var(--cw) * .02414),42px);
+  --pp:clamp(15px,calc(var(--cw) * .01264),22px);
+  --pc:clamp(12px,calc(var(--cw) * .0092),16px);
+  --pb:clamp(12px,calc(var(--cw) * .00805),14px)}
+@keyframes panelIn{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes panelOut{from{transform:none}to{transform:translateX(-100%)}}
+.mappanel.closing{animation:panelOut .36s cubic-bezier(.55,0,.7,.2) forwards;pointer-events:none}
+.mappanel img.shot{width:100%;aspect-ratio:396/224;object-fit:cover;display:block;background:var(--vind-20)}
+.pinner>.rv-img{flex:none;width:100%}
+/* direction:ltr on the scroller puts the bar on the right of an RTL page;
+   the inner wrapper flips the content back */
+/* Setting one axis to auto makes the other compute to auto as well, so the
+   drawer could be dragged sideways by whatever stuck out — a marker's
+   tooltip, a rounding remainder. It is a column of text: there is nothing
+   to read off to the side, so the axis is closed outright. */
+.pscroll{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;direction:rtl;
+  scrollbar-width:thin;scrollbar-color:var(--vind-60) transparent}
+.pscroll::-webkit-scrollbar{width:6px}
+.pscroll::-webkit-scrollbar-track{background:transparent}
+.pscroll::-webkit-scrollbar-thumb{background:var(--vind-60);border-radius:3px}
+.pinner{direction:ltr;display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+  padding:calc(var(--cw) * .046) calc(var(--cw) * .023) 28px}
+.mappanel .head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
+.mappanel h4{margin:0;font-weight:400;font-size:var(--pt);line-height:1.2;letter-spacing:0;color:var(--vind-text);text-align:left}
+.mappanel .place{font-weight:400;font-size:var(--pp);letter-spacing:.44px;color:var(--vind-dark)}
+/* the panel carries the same four marks the rest of the site does — the
+   icon alone, its word centred over it on hover — rather than spelling
+   each one out beside its own icon down the side of the picture */
+.pchips{display:flex;flex-wrap:wrap;gap:10px clamp(12px,1.1vw,18px);justify-content:flex-start;width:100%}
+.pchips .wx-ico img.icoimg,.pchips .wx-ico .ico{width:var(--mark-sz);height:var(--mark-sz)}
+.pchips .ico{border-width:.875px}
+.pchips .ico svg{width:calc(var(--mark-sz) * .47);height:calc(var(--mark-sz) * .47)}
+.pchips .ico.lt{font-size:calc(var(--mark-sz) * .56)}
+.pspecs{display:flex;flex-direction:column;gap:4px;width:100%}
+.pspecs div{border-bottom:1px solid var(--vind-dark);font-size:var(--pb);line-height:24px;color:var(--vind-dark);text-align:left;padding-bottom:2px}
+.pspecs b{font-weight:700}
+.pdesc{margin:0;font-size:var(--pb);line-height:20px;color:var(--vind-dark);text-align:left;width:100%}
+.pclose{position:absolute;top:0;left:0;width:40px;height:40px;z-index:4;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-size:19px;line-height:1;z-index:2;transition:background .18s var(--ease)}
+.pclose:hover{background:var(--accent-900)}
+/* The black does not replace the orange, it is swept over it — a sheet
+   drawn in from the reading edge and, when the cursor leaves, carried out
+   the far side rather than pulled back the way it came. Same gesture as
+   the sheet between pages, on the same ease. */
+.pcta{display:inline-flex;align-items:center;gap:50px;flex-direction:row-reverse;height:41px;padding:4px 14px;
+  position:relative;isolation:isolate;
+  background:var(--accent);border-bottom:1px solid var(--accent);color:#fff;
+  font-size:var(--pp);line-height:1.2;letter-spacing:-.22px;margin-top:8px;
+  transition:border-color .45s var(--ex-e)}
+.pcta::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;
+  transform:scaleX(0);transform-origin:0% 50%;
+  transition:transform .45s var(--ex-e)}
+/* at rest the origin sits at the far edge, so the next retreat leaves
+   that way instead of rewinding */
+.pcta:not(:hover)::before{transform-origin:100% 50%}
+.pcta:hover::before,.pcta:focus-visible::before{transform:scaleX(1)}
+.pcta:hover{border-color:#000;color:#fff}
+.pcta svg{width:19px;height:12px;flex:none;transition:transform .45s var(--ex-e)}
+.pcta:hover svg{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){
+  .pcta::before,.pcta svg{transition:none}
+}
+@media (max-width:900px){
+  .mappanel{width:100%;max-width:none;min-width:0;background:rgba(254,250,248,.97)}
+  .pinner{padding:52px 20px 24px}
+  .pcta{gap:24px}
+}
+.maphint{position:absolute;bottom:16px;right:16px;z-index:8;background:var(--accent-050);
+  border-radius:6px;padding:6px 10px;font-size:12px;letter-spacing:0;color:var(--vind-80)}
+
+.empty{padding:80px 0;text-align:center;color:var(--vind-80)}
+.empty b{display:block;font-weight:300;font-size:var(--t-title);color:var(--vind-text);margin-bottom:8px}
+
+/* ---------- footer ---------- */
+/* ---- the footer ------------------------------------------------------
+   A panel in the colour, read in near-black, everything ruled into cells
+   — the reference's structure, running from the right.
+   ---------------------------------------------------------------------- */
+.ft{background:var(--accent);color:#141414;
+  padding-block:clamp(34px,4.2vw,70px) clamp(16px,1.8vw,28px);margin-top:0}
+.ft a{color:inherit;text-decoration:none}
+/* the closing claim is one of the page's large texts, so it is set at the
+   size the ledes are — it breaks on its own line rather than on a measure */
+/* the break is written into the copy, so the measure does not need to
+   guess one: a 20ch cap was folding the first sentence in half again */
+.ft-say{margin:0 0 clamp(22px,2.8vw,44px);max-width:none;font-weight:300;
+  font-size:var(--t-hero);line-height:calc(var(--t-hero) * var(--lede-lh));letter-spacing:var(--lede-ls)}
+
+.ft-cells{display:flex;flex-wrap:wrap;
+  border-block:1px solid currentColor}
+.ft-cell{display:flex;align-items:center;white-space:nowrap;
+  padding:clamp(10px,.9vw,15px) clamp(14px,1.2vw,22px);
+  font-size:var(--t-micro);line-height:1;
+  border-inline-start:1px solid currentColor}
+.ft-cell:first-child{border-inline-start:0}
+/* the cells take no hover: a darker patch on the colour reads as a stain
+   on the panel rather than as a button lighting up. Keyboard focus still
+   draws its own outline. */
+.ft-grow{flex:1 1 auto;justify-content:flex-start}
+/* no direction override on the Latin cells: border-inline-start resolves
+   against the element's own direction, so setting it moved their divider
+   to the wrong side and hung one off the end of the row. A run of Latin
+   reads left-to-right inside an RTL line on its own. */
+
+.ft-base{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:clamp(20px,2.4vw,40px);margin-top:clamp(26px,3.2vw,52px);flex-wrap:wrap-reverse}
+/* the line under the band is not a second table — one ruled row is
+   enough, and the rest reads as a line of text */
+.ft-legal{display:flex;flex-wrap:wrap;align-items:center;
+  gap:6px clamp(16px,1.6vw,30px);font-size:clamp(11px,.72vw,15px)}
+.ft-legal a{transition:opacity .2s var(--ease)}
+.ft-legal a:hover{opacity:.62}
+
+.ft-mark{display:flex;align-items:center;gap:13px;flex:none}
+/* the mark is drawn solid here, not knocked out — a graded knockout on
+   this ground reads as a stain rather than a logo */
+.ft-mark svg{width:52px;height:52px;display:block;flex:none}
+.ft-mark>span{font-weight:700;font-size:var(--t-micro);line-height:1.35;letter-spacing:.36px}
+.ft-mark>span>span{display:block;font-weight:400;opacity:.72}
+
+@media (max-width:760px){
+  .ft-cell{font-size:12px;padding:10px 12px}
+  .ft-base{align-items:flex-start}
+}
+
+.floats{position:fixed;inset-inline-start:14px;inset-block-end:22px;z-index:50;display:grid;gap:10px}
+.floats button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-050);color:var(--accent);box-shadow:0 4px 14px -6px rgba(0,0,0,.4)}
+.floats button.wa{color:var(--accent)}
+.floats svg{width:19px;height:19px}
+
+/* ============================================================
+   Motion layer — entrance only. Nothing here changes layout,
+   colour or type; every rule resolves to the page's resting
+   state, so the page is correct with JS off or motion reduced.
+   ============================================================ */
+:root{--ease-rv:cubic-bezier(.16,1,.3,1);--rv-t:.92s;--rv-step:70ms;
+  --ex-e:cubic-bezier(.19,1,.22,1);--ex-t:1s}
+
+.ln{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.ln>i{display:block;font-style:inherit;font-weight:inherit;letter-spacing:inherit}
+.rv-img{position:relative;overflow:hidden}
+.rv-img::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:var(--vind-light-b);transform:scaleY(0);transform-origin:top}
+
+@media (prefers-reduced-motion:no-preference){
+  .hdr{opacity:1}
+  body.booting .hdr{opacity:0}
+  body.booted .hdr{transition:var(--hdr-tr),opacity .55s cubic-bezier(.4,0,.2,1)}
+
+  /* above the fold on first paint: no colour block, images just resolve
+     into the space already reserved for them */
+  .rv.soft.rv-pre .rv-img::after{transform:scaleY(0)}
+  .rv.soft.rv-pre .rv-img>img,.rv.soft.rv-pre.rv-img>img,
+  .rv.soft.rv-pre .rv-img>video,.rv.soft.rv-pre.rv-img>video{opacity:0}
+  .rv.soft.rv-in .rv-img>img,.rv.soft.rv-in.rv-img>img,
+  .rv.soft.rv-in .rv-img>video,.rv.soft.rv-in.rv-img>video{opacity:1;
+    transition:opacity .8s cubic-bezier(.4,0,.2,1);transition-delay:.22s}
+  .rv.soft.rv-in .ln>i{transition-duration:.85s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+  .rv.soft.rv-in .rv-i{transition-duration:.8s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+
+  /* the copy that holds the box open is never seen; the one over it is
+     the one that fills. Together they occupy exactly one text's worth of
+     space, which is the whole point of keeping both. */
+  [data-typed]{position:relative}
+  .tp-ghost{opacity:0}
+  .tp-live{position:absolute;inset-inline-start:0;top:0;width:100%}
+  /* While a passage is being written it breaks its lines as it goes. The
+     orphan control rebalances the whole block on every character, so
+     lines already read would shuffle about under the reader — it comes
+     back on once the sentence has finished. The ghost has carried it the
+     whole time, so the box was always the finished text's height and
+     nothing moves when the live copy adopts it. */
+  .tp-live{text-wrap:auto}
+  .tp-live.done{text-wrap:pretty}
+
+  .rv-pre .ln>i{transform:translateY(108%)}
+  .rv-in  .ln>i{transform:translateY(0);
+    transition:transform var(--rv-t) var(--ease-rv);
+    transition-delay:calc(var(--li,0) * var(--rv-step))}
+
+  .rv-pre .rv-i{opacity:0;transform:translateY(16px)}
+  .rv-in  .rv-i{opacity:1;transform:none;
+    transition:opacity .72s var(--ease-rv),transform .72s var(--ease-rv);
+    transition-delay:calc(var(--li,0) * var(--rv-step) + 90ms)}
+
+  .rv-pre .rv-img::after{transform:scaleY(1);transform-origin:bottom}
+  .rv-pre .value-rule{transform:scaleX(0)}
+  .rv-in  .value-rule{transform:scaleX(1);transition:transform .95s var(--ease-rv) .1s}
+  .rv-in  .rv-img::after{transform:scaleY(0);transform-origin:top;
+    transition:transform .82s var(--ease-rv);
+    transition-delay:calc(var(--li,0) * var(--rv-step))}
+  .rv-pre .rv-img>img,.rv-pre.rv-img>img,
+  .rv-pre .rv-img>video,.rv-pre.rv-img>video{opacity:0}
+  .rv-in  .rv-img>img,.rv-in.rv-img>img,
+  .rv-in  .rv-img>video,.rv-in.rv-img>video{opacity:1;
+    transition:opacity .5s linear;
+    transition-delay:calc(var(--li,0) * var(--rv-step) + 320ms)}
+
+  /* The rail's slides arrive the way the reference's do: each a hundred
+     pixels to the reading side of where it belongs, fading as it comes, on
+     one long soft curve — the reference's own 1s and cubic-bezier. They
+     enter together rather than in sequence, because side by side they all
+     cross the fold at the same moment. */
+  .rv-pre.cslide{opacity:0;transform:translate3d(-100px,0,0)}
+  .rv-in.cslide{opacity:1;transform:translate3d(0,0,0);
+    transition:opacity 1s cubic-bezier(.54,.41,.5,.89),
+               transform 1s cubic-bezier(.54,.41,.5,.89)}
+
+  .rv-pre tbody tr{opacity:0;transform:translateY(10px)}
+  .rv-in  tbody tr{opacity:1;transform:none;
+    transition:opacity .5s var(--ease-rv),transform .5s var(--ease-rv);
+    transition-delay:calc(min(var(--ri,0),13) * 45ms)}
+
+  .rv-pre .pin{opacity:0;transform:translate(50%,-100%) translateY(-10px) scale(calc(var(--pz,1) * .8))}
+  .rv-in  .pin{opacity:1;transform:translate(50%,-100%) scale(var(--pz,1));
+    transition:opacity .45s var(--ease-rv),transform .55s var(--ease-rv);
+    transition-delay:calc(min(var(--li,0),22) * 26ms + 280ms)}
+}
+
+/* ============================================================
+   Preloader — the mark's terrain bands settle into the disc,
+   the wordmark wipes in beside them, a hairline tracks the real
+   load, then the whole lockup flies into the header.
+   ============================================================ */
+/* ---- preloader -----------------------------------------------------
+   A hairline drawing itself across the top of the sheet and a number
+   counting under it. Nothing else: the site itself is the reveal, and
+   a logo held up for two seconds only delays it.
+   -------------------------------------------------------------------- */
+.veil{position:fixed;inset:0;z-index:120;background:var(--paper);
+  transition:opacity .6s var(--ease-rv)}
+.veil[hidden]{display:none}
+.veil.gone{opacity:0;pointer-events:none}
+.veil-rule{position:absolute;inset-block-start:0;inset-inline-start:0;
+  height:1.5px;width:0;background:var(--ink);will-change:width}
+.veil-num{position:absolute;inset-block-end:clamp(18px,2.6vh,34px);
+  inset-inline-start:clamp(16px,2vw,30px);direction:rtl;
+  font:400 clamp(11px,.78vw,14px)/1 var(--mono);letter-spacing:.06em;
+  color:var(--ink);font-variant-numeric:tabular-nums}
+.veil.lift .veil-num{opacity:0;transition:opacity .28s linear}
+
+@media (prefers-reduced-motion:reduce){ .veil{transition:none} }
+
+/* ---- rules that draw themselves -------------------------------------
+   The reference grows a hairline from nothing to the full width of its
+   column over two seconds, on an ease that starts and ends at rest.
+   Ours does the same, from the reading edge.
+
+   The element keeps its own border declaration and only holds it
+   transparent while the bar does the drawing, so nothing shifts by a
+   pixel and any rule the script never reaches still has its line.
+   -------------------------------------------------------------------- */
+.rl{position:absolute;inset-inline-start:0;width:0;pointer-events:none;
+  transition:width 2s cubic-bezier(.76,0,.24,1)}
+.rl.on{width:100%}
+
+/* ---- selection -------------------------------------------------------
+   Dragging over the text paints it in the primary with black on top —
+   the reference's own rule, and the whole reason the orange was lifted
+   until black read cleanly on it. Where the ground is already dark or
+   already the colour, the pair inverts: black ground, orange letters,
+   so a selection is never the colour on the colour.
+   -------------------------------------------------------------------- */
+::selection{background:var(--accent);color:#000}
+.ft ::selection,.ft::selection,
+.menu ::selection,.menu::selection,
+.opener ::selection,.opener::selection{background:#000;color:var(--accent)}
+
+/* ---- the curtain between pages --------------------------------------
+   The first load has its own sheet; every page after it gets this one.
+   It wipes rather than fades — closing from the reading edge, opening
+   away from it — so a page change reads as one sweep across the frame
+   in the direction the eye already travels.
+   -------------------------------------------------------------------- */
+.curtain{position:fixed;inset:0;z-index:110;background:var(--ink);
+  pointer-events:none;clip-path:inset(0 0 0 100%)}
+.curtain.in{pointer-events:auto;clip-path:inset(0 0 0 0);
+  transition:clip-path .5s var(--ease-rv)}
+.curtain.out{clip-path:inset(0 100% 0 0);
+  transition:clip-path .58s var(--ease-rv)}
+@media (prefers-reduced-motion:reduce){ .curtain{display:none} }
+@media (prefers-reduced-motion:reduce){ :root{--ex-t:0s} }
+
+
+/* ============================================================
+   Inner pages — vision, team, about, join us, job, article
+   ============================================================ */
+.band{position:relative;width:100%;height:clamp(180px,28.5vw,548px);overflow:hidden;background:var(--vind-20)}
+.band img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.band-title{position:absolute;inset-block-end:clamp(16px,2.2vw,40px);inset-inline-start:var(--gutter);
+  font-weight:300;font-size:var(--t-display);line-height:1.2;letter-spacing:-.46px;color:var(--vind-text)}
+
+.page-head{padding-block:clamp(36px,4vw,80px) clamp(20px,2.4vw,40px);display:grid;gap:18px;justify-items:start}
+/* the studio page opens on the paragraph itself rather than a title —
+   the heading stays for the document outline and for a reader */
+.team-head{justify-items:start;text-align:start;
+  padding-block:clamp(40px,5vw,90px) clamp(28px,3.4vw,56px)}
+/* the opening paragraph is set as the page's heading would be — the same
+   size, leading and tracking as .t-display, ranged to the reading edge */
+.team-head .meas{max-width:46ch;font-size:var(--t-display);line-height:1.2;
+  letter-spacing:-.46px;font-weight:300;
+  /* the reference sets the copy on its white pages in pure black rather
+     than the softened ink the rest of this site reads in */
+  color:#000}
+
+/* principle rows (vision) */
+.rows{display:grid}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  padding-block:clamp(26px,3vw,60px);border-top:1px solid var(--vind-20);align-items:start}
+.prow:first-child{border-top:0}
+.prow .side{display:flex;align-items:flex-start;gap:20px;justify-content:flex-start}
+.prow .side .txt{display:grid;gap:0;flex:1}
+.prow .side .kick{font-weight:300;font-size:var(--t-display);line-height:1.2;letter-spacing:-.46px;color:var(--vind-80)}
+.prow .body{display:grid;gap:30px;justify-items:start}
+.prow .body>p{font-weight:300;font-size:var(--t-title);line-height:1.2;letter-spacing:.74px;color:var(--vind-text);margin:0}
+
+/* the expander under each principle */
+.pex{display:inline-flex;align-items:center;gap:50px;flex-direction:row-reverse;height:41px;padding:4px 14px;
+  border-bottom:1px solid var(--vind-60);color:var(--vind-text);font-size:var(--t-ui);letter-spacing:.4px;
+  transition:border-color .18s var(--ease),color .18s var(--ease)}
+.pex:hover{color:var(--vind-dark);border-color:var(--vind-dark)}
+.pex .pm{width:26px;height:26px;flex:none;display:grid;place-items:center;position:relative}
+/* the plus turns into a cross rather than losing a stroke: both bars
+   take the same 45 degrees, on the reference's own long ease-out */
+.pex .pm::before,.pex .pm::after{content:"";position:absolute;background:currentColor;
+  transition:transform var(--ex-t) var(--ex-e)}
+.pex .pm::before{width:15px;height:1.4px}
+.pex .pm::after{width:1.4px;height:15px}
+.prow.open .pex .pm::before,.prow.open .pex .pm::after{transform:rotate(-45deg)}
+/* A drawer, not a switch. The wrapper carries the height — a grid track
+   eased from nothing to its content — and the list inside is clipped to
+   whatever the track currently allows.
+   The 30px the row's own gap would put under the button is taken back by
+   the wrapper and handed to the list as padding, so when the track is at
+   zero the gap collapses with it and the button sits closed against the
+   rule below. */
+.pxwrap{display:grid;grid-template-rows:0fr;width:100%;margin-block-start:-30px;
+  transition:grid-template-rows var(--ex-t) var(--ex-e)}
+.prow.open .pxwrap{grid-template-rows:1fr}
+.pxlist{display:grid;min-height:0;overflow:hidden;padding-block-start:30px}
+.pxrow{display:flex;align-items:flex-start;gap:30px;padding-block:30px;border-top:1px solid var(--vind-20)}
+.pxrow:first-child{border-top:0;padding-top:0}
+.pxrow img{width:264px;height:176px;object-fit:cover;background:var(--vind-20);flex:none;order:2}
+.pxrow .t{flex:1;display:grid;gap:0;justify-items:start}
+.pxrow h4{margin:0;font-weight:300;font-size:clamp(19px,1.5625vw,30px);line-height:1.2;color:var(--vind-text)}
+.pxrow .pl{font-weight:300;font-size:clamp(19px,1.5625vw,30px);line-height:1.2;color:var(--vind-80)}
+.pxrow .link-btn{margin-top:12px}
+@media (max-width:620px){
+  .pxrow{flex-direction:column}
+  .pxrow img{width:100%;height:auto;aspect-ratio:264/176;order:0}
+}
+
+/* people grid (team) */
+/* ---- one person -----------------------------------------------------
+   The portrait holds the left of the sheet and the record runs beside
+   and under it in ruled rows — a CV reads as a table, not as prose.
+   --------------------------------------------------------------------- */
+.cv{padding-block:clamp(28px,4vh,60px) clamp(60px,9vh,140px)}
+.cv-back{margin-bottom:clamp(28px,4vh,56px)}
+.cv-top{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);
+  gap:clamp(24px,3.4vw,64px);align-items:start;
+  padding-block-end:clamp(32px,4.4vh,64px);border-block-end:1px solid var(--sand)}
+.cv-shot{aspect-ratio:3/4;background:var(--vind-20);overflow:hidden}
+.cv-shot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);will-change:transform}
+.cv-head h1{margin:0}
+.cv-role{font-size:var(--t-ui);color:var(--walnut);letter-spacing:.36px;margin-block-start:6px}
+.cv-intro{max-width:56ch;margin-block-start:clamp(18px,2.4vh,34px)}
+
+.cv-body{display:grid;gap:0}
+.cv-block{padding-block:clamp(26px,3.4vh,48px);border-block-end:1px solid var(--sand)}
+.cv-h{margin:0 0 clamp(14px,1.6vh,24px);font-weight:400;font-size:clamp(11px,.7vw,13px);
+  letter-spacing:.14em;color:var(--walnut)}
+.cv-rows{margin:0;display:grid;gap:0}
+.cv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) 90px;
+  gap:clamp(12px,1.6vw,28px);align-items:baseline;padding-block:clamp(10px,1.2vh,16px)}
+.cv-row+.cv-row{border-block-start:1px solid var(--vind-20)}
+.cv-row dt{margin:0;font-size:var(--t-body);color:var(--vind-text)}
+.cv-row dd{margin:0;font-size:var(--t-body);color:var(--walnut)}
+.cv-row span{font:400 clamp(11px,.68vw,13px)/1 var(--mono);direction:rtl;
+  color:var(--vind-60);text-align:end;font-variant-numeric:tabular-nums}
+
+@media (max-width:820px){
+  .cv-top{grid-template-columns:1fr}
+  .cv-shot{max-width:320px}
+  .cv-row{grid-template-columns:1fr;gap:2px}
+  .cv-row span{text-align:start}
+}
+
+/* ---- the studio ----------------------------------------------------
+   Five across, three to four, with a hairline of white between people
+   and the name set under the picture rather than over it. The run is
+   full-bleed: the portraits make the grid rather than sitting in one.
+   --------------------------------------------------------------------- */
+/* columns run flush, the way the reference does — the only white in the
+   run is the band between rows, where the names sit */
+/* 100vw counts the scrollbar, so the run was wider than the page could
+   show and the caption in the last column fell off the edge. The section
+   is already full width; take that instead. */
+.people{display:grid;grid-template-columns:repeat(5,1fr);
+  column-gap:0;row-gap:clamp(40px,4.4vw,72px);
+  width:100%;margin-inline:0;box-sizing:border-box}
+.person{display:block;position:relative}
+.person .ph{width:100%;aspect-ratio:3/4;background:var(--vind-20);overflow:hidden;position:relative}
+.person .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);
+  transform:scale(1.015);
+  transition:transform 1s var(--ease),filter .6s var(--ease)}
+.person:hover .ph img{transform:scale(1.055);filter:grayscale(0)}
+.person .ph::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(-135deg,var(--vind-20) 0%,var(--vind-40) 100%)}
+.person .ph:has(img)::after{display:none}
+
+/* the caption is inset from the reading edge of its own picture, the way
+   the reference sets it — the tiles run flush, the words do not */
+.person .cap{display:flex;flex-direction:column;align-items:flex-start;
+  gap:2px;padding-block-start:clamp(12px,1vw,18px);
+  padding-inline:clamp(12px,1.1vw,20px)}
+.person h3{margin:0;font-weight:400;font-size:var(--t-body);letter-spacing:.36px;color:var(--vind-text)}
+.person .role{font-size:clamp(11px,.72vw,13px);color:var(--vind-80);letter-spacing:.36px}
+/* the way in sits under the role as a small link, not as a control */
+.person .cv-link{margin-block-start:6px;font-size:clamp(10px,.64vw,12px);
+  letter-spacing:.04em;color:var(--walnut);
+  border-block-end:1px solid var(--sand);padding-block-end:2px;
+  transition:color .25s var(--ease),border-color .25s var(--ease)}
+.person.has-profile{cursor:pointer}
+.person.has-profile:hover .cv-link{color:var(--accent);border-color:var(--accent)}
+
+@media (max-width:1100px){ .people{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:640px){ .people{grid-template-columns:repeat(2,1fr)} }
+
+/* card grids (about) */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 30px;align-items:start}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
+.mini .ph{width:100%;aspect-ratio:415/300;background:var(--vind-20);object-fit:cover;display:block}
+.mini h3{margin:20px 0 10px;font-weight:300;font-size:var(--t-title);line-height:1.12;letter-spacing:.74px;color:var(--vind-text)}
+.mini p{margin:0;font-size:var(--t-body);line-height:1.4;letter-spacing:.54px;color:var(--vind-80)}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.logos span{height:clamp(40px,4.2vw,76px);background:var(--vind-20)}
+
+/* timeline (join us) */
+.tl{position:relative;display:grid;gap:clamp(24px,3vw,56px);padding-block:10px}
+.tl::before{content:"";position:absolute;inset-block:14px;inset-inline-start:50%;width:1px;background:var(--vind-40)}
+.tl-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,80px);align-items:center;position:relative}
+.tl-row::after{content:"";position:absolute;inset-inline-start:50%;top:50%;width:13px;height:13px;border-radius:50%;
+  background:var(--vind-light-b);border:1px solid var(--vind-medium);transform:translate(-50%,-50%)}
+.tl-row .ph{width:100%;aspect-ratio:660/440;background:var(--vind-20);object-fit:cover;display:block}
+.tl-row .txt{display:grid;gap:10px;justify-items:start}
+.tl-row:nth-child(even) .ph{order:2}
+.tl-row:nth-child(even) .txt{order:1;justify-items:end;text-align:end}
+
+/* testimonial cards (join us) */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.quote{background:var(--vind-light-b);padding:clamp(16px,1.5vw,26px);display:grid;gap:14px;justify-items:start}
+.quote p{margin:0;font-size:var(--t-body);line-height:1.45;letter-spacing:.54px;color:var(--vind-text)}
+.quote .who{font-size:var(--t-body);color:var(--vind-dark);letter-spacing:.36px}
+.quote .who b{display:block;font-weight:700}
+
+/* job rows */
+.jobs{display:grid}
+.jobrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;
+  padding-block:clamp(16px,1.6vw,26px);border-top:1px solid var(--vind-20);width:100%;text-align:start;
+  transition:padding-inline .2s var(--ease),color .2s var(--ease)}
+.jobrow:hover{color:var(--vind-dark);padding-inline-end:10px}
+.jobrow h3{margin:0;font-weight:300;font-size:var(--t-title);line-height:1.1;letter-spacing:.74px}
+.jobmeta{display:flex;flex-wrap:wrap;gap:8px 10px}
+.jobmeta span{display:inline-flex;align-items:center;gap:7px;height:32px;padding-inline:12px;border-radius:999px;
+  border:1px solid var(--vind-80);background:transparent;font-size:var(--t-micro);color:var(--vind-text)}
+.jobmeta svg{width:13px;height:13px;color:var(--vind-80)}
+
+/* job detail + form */
+.jobwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:clamp(24px,4vw,80px);align-items:start;
+  padding-block:clamp(30px,3.4vw,64px)}
+.jobinfo{display:grid;gap:22px;justify-items:start}
+.reqs{display:grid;gap:8px;justify-items:start;font-size:var(--t-body);line-height:1.5;letter-spacing:.54px;color:var(--vind-text)}
+.form{background:var(--vind-10);padding:clamp(18px,1.8vw,32px);display:grid;gap:14px}
+.form h3{margin:0 0 6px;font-weight:300;font-size:var(--t-title);line-height:1.1;letter-spacing:.74px;color:var(--vind-text)}
+.field{display:grid;gap:6px}
+.field label{font-size:var(--t-micro);color:var(--vind-80);letter-spacing:.36px}
+.field input,.field textarea{font:inherit;font-size:var(--t-body);color:var(--vind-text);background:var(--accent-050);
+  border:1px solid var(--vind-40);border-radius:2px;padding:9px 12px;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--vind-60)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:var(--accent-100)}
+.upload{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:9px;
+  border-bottom:1px solid var(--vind-40);font-size:var(--t-body);color:var(--vind-text);width:100%;text-align:start}
+.upload:hover{color:var(--vind-dark);border-color:var(--vind-dark)}
+.upload svg{width:14px;height:14px}
+.submit{justify-self:start;height:41px;padding-inline:22px;background:var(--vind-light);
+  border-bottom:1px solid var(--vind-dark);color:var(--vind-dark);font-size:var(--pp,20px);line-height:1.2;
+  transition:background .18s var(--ease)}
+.submit:hover{background:var(--vind-medium)}
+
+/* article */
+.artwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(24px,4vw,80px);align-items:start;
+  padding-block:clamp(26px,3vw,56px)}
+.toc{background:var(--vind-10);padding:clamp(16px,1.5vw,26px);display:grid;gap:2px;position:sticky;top:110px}
+.toc h3{margin:0 0 10px;font-weight:300;font-size:var(--t-title);line-height:1.1;letter-spacing:.74px;color:var(--vind-text)}
+.toc a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:9px;
+  border-bottom:1px solid var(--vind-20);font-size:var(--t-body);color:var(--vind-text)}
+.toc a:hover{color:var(--vind-dark)}
+.toc a span{color:var(--vind-60);font-size:var(--t-micro)}
+.prose{display:grid;gap:22px;justify-items:start;width:100%}
+.prose h3{margin:12px 0 0;font-weight:300;font-size:var(--t-title);line-height:1.12;letter-spacing:.74px;color:var(--vind-text)}
+.prose p{margin:0;font-size:var(--t-body);line-height:1.6;letter-spacing:.54px;color:var(--vind-text)}
+.prose img{width:100%;aspect-ratio:1141/642;object-fit:cover;background:var(--vind-20)}
+.byline{color:var(--vind-80);font-size:var(--t-body);letter-spacing:.54px}
+.prose .byline{margin:0}
+
+/* news */
+.news{display:grid;gap:clamp(48px,6vw,110px)}
+.nitem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:start}
+.nitem:nth-child(even) .nimgs{order:2}
+.nimgs{display:grid;gap:12px}
+.nimgs img{width:100%;height:auto;display:block;background:var(--vind-20)}
+.nimgs.n2{grid-template-columns:1fr 1fr}
+.nimgs.n2 img{aspect-ratio:4/5;object-fit:cover}
+.ntxt{display:grid;gap:16px;justify-items:start;padding-top:8px}
+.ntxt h2{margin:0;font-weight:300;line-height:1.12;letter-spacing:.74px;color:var(--vind-text)}
+.ntxt p{margin:0;line-height:1.6;letter-spacing:.54px;color:var(--vind-text)}
+.ndate,.ncredit{color:var(--vind-60);letter-spacing:.54px}
+@media (max-width:900px){.nitem{grid-template-columns:1fr}.nitem:nth-child(even) .nimgs{order:0}}
+
+@media (max-width:1280px){
+  .people,.cards4{grid-template-columns:repeat(3,1fr)}
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .quotes{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .people,.cards4,.cards3,.quotes{grid-template-columns:repeat(2,1fr)}
+  .prow,.jobwrap,.artwrap{grid-template-columns:1fr}
+  .tl::before{inset-inline-start:8px}
+  .tl-row{grid-template-columns:1fr;padding-inline-start:32px}
+  .tl-row::after{inset-inline-start:8px;top:18px}
+  .tl-row:nth-child(even) .ph{order:0}
+  .tl-row:nth-child(even) .txt{order:0;justify-items:start;text-align:start}
+  .toc{position:static}
+}
+@media (max-width:620px){
+  .people,.cards4,.cards3,.quotes{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+}
+
+
+/* ---------- single project ---------- */
+.pj-head{padding-block:clamp(26px,3vw,52px) clamp(16px,1.8vw,32px);display:grid;gap:12px;justify-items:start}
+/* the still that opens a project keeps the frame it was given */
+/* The closing frame is copied in here when the film ends (see wireFilm) —
+   the ink is only what shows until there is a picture to show. */
+.opener-film{background:var(--ink) center/cover no-repeat}
+.pj-head .attrs{margin-top:0}
+/* The claim opens the reading column and the map starts level with it —
+   both columns are aligned to their tops, so the two begin on one line. */
+.pj-body{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);gap:clamp(24px,4vw,80px);
+  padding-block:clamp(36px,4.6vw,96px) clamp(56px,7vw,150px);align-items:start}
+.pj-copy{display:grid;gap:20px;justify-items:start}
+.pj-copy h2{margin:0;font-weight:300;font-size:var(--t-display);line-height:1.12;
+  letter-spacing:-.46px;color:var(--vind-text);max-width:20ch}
+.pj-copy p{margin:0;font-size:var(--t-body);line-height:1.55;letter-spacing:.54px;color:var(--vind-text)}
+.pj-copy p.more{display:none}
+.pj-copy.open p.more{display:block}
+.pj-more{display:inline-flex;align-items:center;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--vind-40);
+  font-size:var(--t-ui);letter-spacing:.4px;color:var(--vind-text)}
+.pj-more:hover{color:var(--vind-dark);border-color:var(--vind-dark)}
+.pj-more i{font-style:normal;font-size:1.15em;line-height:1}
+
+.pj-meta{display:grid;gap:26px}
+/* the record opens the reading column, above the account of the project
+   rather than beside it; the left column is the map alone */
+.pj-specs{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,2.4vw,44px);align-items:start;
+  width:100%;margin-block-end:clamp(6px,1vw,18px)}
+.pj-specs dl{margin:0;display:grid;gap:14px;align-content:start}
+.pj-specs .row{display:grid;gap:4px}
+.pj-specs dt{font-size:var(--t-micro);color:var(--vind-80);letter-spacing:.36px}
+.pj-specs dd{margin:0;font-size:var(--t-body);letter-spacing:.54px;color:var(--vind-text);
+  display:flex;align-items:center;gap:8px}
+.pj-map{position:relative;width:100%;aspect-ratio:1040/620;overflow:hidden;background:var(--vind-20)}
+.pj-stage{position:absolute;inset:0;transform-origin:50% 50%;
+  transition:transform .46s cubic-bezier(.4,0,.2,1)}
+.pj-map img.base{position:absolute;width:340%;height:289.75%;max-width:none}
+.pj-map .pin{z-index:3}
+/* the pin holds its drawn size whatever the stage is scaled to */
+.pj-map .pin{--pz:var(--pjz,1)}
+.pj-map .mapfull-out{display:none}
+.pj-map.full{position:fixed;inset:0;z-index:200;width:100vw;height:100dvh;
+  aspect-ratio:auto;max-width:none}
+.pj-map.full .mapfull-btn{display:none}
+.pj-map.full .mapfull-out{display:grid}
+.pj-map .mapfull-btn{top:14px;left:14px}
+.pj-credits{font-size:clamp(11px,.72vw,13px);line-height:1.6;color:var(--vind-80);letter-spacing:.2px}
+.pj-credits b{font-weight:700;color:var(--vind-text)}
+
+/* a set of drawings, not a contact sheet: the rows stand apart, and the
+   set as a whole clears the sections either side of it */
+.pj-grid{display:grid;gap:clamp(30px,3.6vw,76px);
+  padding-block:0 clamp(56px,7vw,150px)}
+.pj-grid .row{display:grid;gap:clamp(20px,2.2vw,44px)}
+.pj-grid img{width:100%;object-fit:cover;background:var(--vind-20);display:block;aspect-ratio:16/10}
+/* The plate that opens the set is a band, not a picture in the column:
+   .wrap caps at --maxw and centres, so negating the gutter still left the
+   auto margin on a wide screen. It sits outside the wrap instead, runs
+   edge to edge at any width, and drifts against the page as it passes —
+   the same treatment the home page gives the studio photograph. */
+.pj-band{position:relative;width:100%;margin:0 0 clamp(56px,7vw,150px);overflow:hidden;
+  height:clamp(300px,46vw,900px);background:var(--vind-20)}
+.pj-band img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.r2{grid-template-columns:1fr 1fr}
+.r3{grid-template-columns:repeat(3,1fr)}
+.r4{grid-template-columns:repeat(4,1fr)}
+.r633{grid-template-columns:6fr 3fr 3fr}
+.r83{grid-template-columns:8fr 4fr}
+@media (max-width:900px){
+  .pj-body{grid-template-columns:1fr}
+  .r3,.r4,.r633,.r83{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .pj-specs,.r2,.r3,.r4,.r633,.r83{grid-template-columns:1fr}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1280px){
+  .values{grid-template-columns:repeat(2,1fr);row-gap:48px}
+  .grid{--gh:clamp(190px,26vw,320px)}
+  .cslide .shot{height:min(43.5vw,424px)}
+  .cslide.career{width:min(58vw,540px)}
+  .cslide.career .shot{height:min(38.7vw,360px)}
+}
+@media (max-width:900px){
+  .grid{--gh:clamp(170px,30vw,260px);--gap:16px}
+  .crsl{--cbtn-sz:38px}
+  .cbtn svg{width:14.3px;height:23.4px}
+  .tablewrap{overflow-x:auto}          /* only a phone needs to pan the table */
+  table{min-width:900px}
+  .hdr-in{height:74px}.menu{padding-top:74px}
+  .brand-mark{width:48px;height:48px}
+  .intro{padding-block:48px 28px}.sec{padding-block:48px}
+}
+@media (max-width:620px){
+  .values{grid-template-columns:1fr}
+  .grid{--gap:14px}
+  .grid .card{flex:1 1 100%}
+  .crsl{--csl-w:86vw}
+  .cslide.career{width:86vw}
+  .cslide .shot,.cslide.career .shot{height:48vw}
+  .tools{align-items:stretch}.tool-right,.views{width:100%}
+}
+
+/* ---- tags: hairline black pills for the primary set, soft grey pills for the
+   secondary one, solid black when selected. Icons stay, but in grey. ---- */
+.plan{border:1px solid var(--vind-text);color:var(--vind-text);background:transparent;padding:8px 18px}
+.plan:hover{border-color:var(--vind-text);background:var(--vind-10)}
+.plan[aria-pressed="true"]{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.chip,.view-btn{background:#ececec;border-color:#ececec;color:var(--vind-text)}
+.chip:hover,.view-btn:hover{background:#e0e0e0;border-color:#e0e0e0;color:var(--vind-text)}
+.chip.on,.view-btn[aria-pressed="true"],.view-btn[aria-pressed="true"]:hover{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.chip .cnt{background:#fff;color:var(--vind-text)}
+.badge{border-color:currentColor;color:inherit;font-weight:400}
+.badge.on,.plan[aria-pressed="true"] .badge.on{background:#fff;border-color:#fff;color:var(--vind-text)}
+.count .badge.on{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.plan img.icoimg,.plan .ico{width:26px;height:26px;filter:grayscale(1)}
+.plan[aria-pressed="true"] img.icoimg,.plan[aria-pressed="true"] .ico{filter:grayscale(1) brightness(1.15)}
+.chip svg,.view-btn svg{opacity:1}
+
+/* ---- toolbar, refined: line icons, quiet counts, softer edges ---- */
+.plan-bar{gap:12px;padding-block:28px 22px}
+.plan{border:1px solid rgba(0,0,0,.16);padding:0 20px 0 22px;height:50px;gap:12px;letter-spacing:.1px}
+.plan:hover{border-color:var(--vind-text);background:transparent}
+.plan[aria-pressed="true"]{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.plan-ico{width:22px;height:22px;flex:none;stroke-width:1.5}
+.pcount{font-size:.78em;font-variant-numeric:tabular-nums;opacity:.5;margin-inline-start:2px;position:relative;top:-.35em}
+.plan[aria-pressed="true"] .pcount{opacity:.65}
+.count{gap:6px}
+.count .pcount{top:-.2em;font-size:.8em}
+.tools{padding-block:20px 26px}
+.chip,.view-btn{height:40px;padding:0 20px;background:#f2f2f0;border-color:#f2f2f0;gap:10px}
+.chip:hover,.view-btn:hover{background:#e8e8e5;border-color:#e8e8e5}
+.chip .cnt{background:#fff;color:var(--vind-text);min-width:20px;height:20px;font-weight:600}
+.chip .x{font-size:.85em;opacity:.7;margin-inline-start:2px}
+.chip .x:hover{opacity:1}
+.view-btn svg{width:18px;height:18px}
+.views{gap:8px}
+.reset{border-bottom:0;color:var(--vind-80);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---- the icon family ---- */
+.mk{width:var(--mark-sz);height:var(--mark-sz);flex:none;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--vind-text);transition:color .25s var(--ease)}
+.mk.off{opacity:.4}
+.attr .mk,.row dd .mk,.opt .mk{width:22px;height:22px}
+.card .marks{color:var(--vind-80)}
+.card .marks .mk,.wx-ico .mk{color:inherit}
+.card:hover .marks{color:var(--accent)}
+.card .shot-marks{inset-inline-start:14px;bottom:12px}
+.card .shot-marks .mk,.card .shot-marks .marks .mk{--mark-sz:22px;color:#fff}
+.shot-marks .mk{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.opt[aria-checked="true"] .mk,.opt:hover .mk{color:var(--accent)}
+.row dd .mk,.pchips .mk{color:var(--accent)}
+.attr .mk{color:var(--vind-80)}
+.windex-row:hover .mk{color:var(--accent)}
+.mappanel .wx-ico .mk{color:var(--accent)}
+.opt .badge{border:0;background:none;color:var(--vind-80);font-weight:400;min-width:0}
+.pcount{font-size:.95em;opacity:.6;top:-.2em;margin-inline-start:4px}
+.plan[aria-pressed="true"] .pcount{opacity:.75}
+.count .pcount{font-size:.95em;top:-.1em}
+.mk.lt{display:inline-grid;place-items:center;width:auto;min-width:var(--mark-sz);font-weight:600;
+  font-size:calc(var(--mark-sz) * .68);letter-spacing:0;line-height:1;font-style:normal}
+.attr .mk.lt,.row dd .mk.lt,.opt .mk.lt{min-width:22px;font-size:15px}
+
+/* ---- map: a quieter ground, controls in the tag language ---- */
+.mapbox{background:#f3f3f1}
+.mapstage>img.base{filter:grayscale(1) brightness(1.22) contrast(.95)}
+.mapzoom button,.mapfull-btn,.mapfull-out,.mapsearch{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--vind-text);
+  box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:background .22s var(--ease),color .22s var(--ease)}
+.mapzoom button{font-size:22px;font-weight:300;color:var(--vind-text)}
+.mapzoom button:hover,.mapfull-btn:hover,.mapfull-out:hover{background:var(--vind-text);color:#fff}
+.mapsearch svg,.mapfull-btn svg{color:currentColor}
+.mapfull-btn{top:72px}
+.mapnote{background:#fff;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.08);color:var(--vind-80)}
+
+/* ---- careers ---- */
+.jn-hero{padding-top:clamp(56px,9vw,150px);padding-bottom:clamp(48px,6vw,110px)}
+.jn-kicker{font-size:var(--t-ui);color:var(--accent);letter-spacing:.4px;margin-bottom:clamp(18px,2vw,32px)}
+.jn-h1{font-weight:300;font-size:clamp(44px,7.2vw,132px);line-height:1.02;letter-spacing:-.025em;margin:0;max-width:14ch}
+.jn-lede{font-size:clamp(18px,1.55vw,28px);line-height:1.5;color:var(--vind-80);max-width:46ch;margin:clamp(28px,3.4vw,60px) 0 0}
+.jn-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(32px,4vw,72px);max-width:62em}
+.jn-tag{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:#f2f2f0;
+  font-size:var(--t-ui);color:var(--vind-text);letter-spacing:.2px}
+.jn-track{padding-bottom:clamp(48px,6vw,110px)}
+.jn-list{list-style:none;margin:clamp(20px,2.4vw,40px) 0 0;padding:0;border-top:1px solid var(--vind-20)}
+.jn-row{display:grid;grid-template-columns:clamp(56px,6vw,110px) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,60px);
+  align-items:baseline;padding-block:clamp(22px,2.6vw,44px);border-bottom:1px solid var(--vind-20)}
+.jn-n{font-size:var(--t-ui);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.jn-t{margin:0;font-weight:400;font-size:clamp(20px,1.9vw,34px);line-height:1.2;letter-spacing:-.01em}
+.jn-b{margin:0;font-size:clamp(15px,1.15vw,20px);line-height:1.6;color:var(--vind-80)}
+.jn-alumni{padding-block:clamp(40px,6vw,120px)}
+.jn-quote{font-weight:300;font-size:clamp(26px,3.3vw,60px);line-height:1.22;letter-spacing:-.015em;max-width:30ch;margin:0}
+@media (max-width:760px){.jn-row{grid-template-columns:44px minmax(0,1fr);}.jn-b{grid-column:2}}
+.mlbl{position:absolute;transform-origin:100% 0;transform:scale(var(--pz,1)) translate(50%,7px);z-index:1;pointer-events:none;white-space:nowrap;
+  font-size:clamp(11px,calc(var(--cw) * .0088),16px);letter-spacing:.02em;color:#5f5f5b;line-height:1}
+.mlbl.water{transform:scale(var(--pz,1)) translate(50%,-50%);color:#8a96a0;font-style:italic;letter-spacing:.14em}
+.pj-map .mlbl{font-size:clamp(9px,calc(var(--cw) * .0075),13px)}
+
+/* ---- search ---- */
+.menu-search{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3vh,34px);padding-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.32);max-width:360px}
+.menu-search svg{width:16px;height:16px;flex:none;color:#fff;opacity:.8}
+.menu-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:clamp(17px,1.5vw,22px);font-weight:300}
+.menu-search input::placeholder{color:rgba(255,255,255,.6)}
+.menu-search:focus-within{border-bottom-color:#fff}
+.srch{padding-top:clamp(56px,8vw,130px);padding-bottom:clamp(60px,8vw,140px);min-height:70vh}
+.srch-kicker{font-size:var(--t-ui);color:var(--accent);letter-spacing:.4px;margin-bottom:clamp(16px,2vw,28px)}
+.srch-form{display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);border-bottom:1px solid var(--vind-text);padding-bottom:clamp(14px,1.6vw,26px)}
+.srch-form svg{width:clamp(22px,2.4vw,40px);height:clamp(22px,2.4vw,40px);flex:none;color:var(--vind-text)}
+.srch-form input{flex:1;min-width:0;background:none;border:0;outline:0;font:inherit;font-weight:300;color:var(--vind-text);
+  font-size:clamp(30px,5vw,88px);letter-spacing:-.02em;line-height:1.1;-webkit-appearance:none;appearance:none}
+.srch-form input::placeholder{color:var(--vind-40)}
+.srch-form input::-webkit-search-cancel-button{display:none}
+.srch-meta{margin-top:clamp(22px,2.6vw,40px);font-size:var(--t-ui);color:var(--vind-80)}
+.srch-hint{margin:clamp(26px,3vw,48px) 0 14px;color:var(--vind-80);font-size:var(--t-ui)}
+.srch-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.srch-tag{height:40px;padding:0 20px;border-radius:999px;background:#f2f2f0;color:var(--vind-text);font:inherit;font-size:var(--t-ui);
+  transition:background .22s var(--ease),color .22s var(--ease)}
+.srch-tag:hover{background:#e8e8e5}
+.srch-tag.on{background:var(--vind-text);color:#fff}
+.srch-tag sup{font-size:.7em;opacity:.6;margin-inline-start:6px}
+.srch-list{margin-top:clamp(22px,2.6vw,40px);border-top:1px solid var(--vind-20)}
+.srch-row{display:grid;grid-template-columns:clamp(64px,7vw,112px) minmax(0,1fr) 1.2em;gap:clamp(16px,2.4vw,40px);align-items:center;
+  padding-block:clamp(18px,2vw,32px);border-bottom:1px solid var(--vind-20);text-decoration:none;color:inherit}
+.srch-th{display:block;aspect-ratio:4/3;background:#f2f2f0;overflow:hidden;display:grid;place-items:center}
+.srch-th img{width:100%;height:100%;object-fit:cover;display:block}
+.srch-th i{font-style:normal;font-size:clamp(20px,2vw,32px);font-weight:300;color:var(--vind-80)}
+.srch-body{display:grid;gap:6px;justify-items:start;min-width:0}
+.srch-type{font-size:12px;letter-spacing:.3px;color:var(--accent)}
+.srch-title{font-weight:400;font-size:clamp(20px,2vw,34px);line-height:1.2;letter-spacing:-.01em;transition:color .25s var(--ease)}
+.srch-sub{font-size:var(--t-ui);color:var(--vind-80)}
+.srch-snip{font-size:clamp(14px,1.05vw,18px);line-height:1.55;color:var(--vind-80);max-width:70ch}
+.srch mark{background:rgba(229,84,41,.16);color:inherit;border-radius:3px;padding:0 2px}
+.srch-row .wx-arrow{width:1em;height:1em;color:var(--walnut);justify-self:end;transition:color .25s,transform .35s var(--ease)}
+.srch-row:hover .srch-title{color:var(--accent)}
+.srch-row:hover .wx-arrow{color:var(--accent);transform:translate(3px,-3px)}
+@media (max-width:760px){.srch-row{grid-template-columns:64px minmax(0,1fr)}.srch-row .wx-arrow{display:none}}
+
+/* ---- full-screen menu ---- */
+.menu-backdrop{display:none}
+.menu{right:0;left:0;top:0;bottom:0;width:auto;padding:0;background:#121212;color:#fff;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;transform:none;overflow:hidden;
+  clip-path:inset(0 0 100% 0);visibility:hidden;
+  transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s .85s}
+.menu.open{transform:none;clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s}
+.menu-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);height:100%}
+.mn-main{display:flex;flex-direction:column;min-height:0;padding:clamp(88px,12vh,130px) var(--gutter) clamp(24px,4vh,44px)}
+.menu-search{max-width:none;margin-bottom:clamp(14px,3vh,34px)}
+.menu nav{gap:0;flex:1;justify-content:center;min-height:0}
+.menu nav a{display:flex;align-items:baseline;gap:clamp(14px,1.6vw,28px);padding-block:clamp(2px,.7vh,8px);
+  font-size:clamp(32px,6.2vh,80px);line-height:1.04;letter-spacing:-.025em;
+  transition:opacity .35s var(--ease),color .3s var(--ease),transform .5s var(--ease-settle);
+  animation:mnIn .8s var(--ease) backwards;animation-delay:calc(.25s + var(--i) * 55ms)}
+@keyframes mnIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.menu nav:hover a{opacity:.28}
+.menu nav:hover a:hover{opacity:1;color:#fff;transform:translateX(14px)}
+.menu nav a:hover .mn-i{color:var(--accent)}
+.menu nav a[aria-current="page"] .mn-t{color:var(--accent)}
+.menu nav a[aria-current="page"]:before{display:none}
+.mn-i{font-size:13px;font-weight:400;letter-spacing:.1em;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums;
+  min-width:2.2em;transition:color .3s var(--ease)}
+.mn-pv{position:relative;overflow:hidden;background:#1b1b1b}
+.mn-pv figure{position:absolute;inset:0;margin:0;opacity:0;clip-path:inset(100% 0 0 0);
+  transition:opacity .5s var(--ease),clip-path .75s cubic-bezier(.76,0,.24,1)}
+.mn-pv figure.on{opacity:1;clip-path:inset(0)}
+.mn-pv img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) brightness(.82);transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.mn-pv figure.on img{transform:scale(1)}
+.mn-pv figcaption{position:absolute;inset-inline:clamp(20px,2.4vw,40px);bottom:clamp(20px,3vh,40px);font-size:clamp(14px,1.1vw,19px);font-weight:300;
+  letter-spacing:.02em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.menu-close{inset-inline-start:auto;inset-inline-end:var(--gutter);top:clamp(28px,4.4vh,44px);z-index:3}
+.menu-contact{margin-top:clamp(10px,2vh,24px)}
+@media (max-width:860px){
+  .menu-in{grid-template-columns:1fr}.mn-pv{display:none}
+  .menu nav a{font-size:clamp(30px,6.4vh,52px)}
+}
+@media (prefers-reduced-motion:reduce){.menu,.menu.open{transition:opacity .2s}.menu{clip-path:none;opacity:0}.menu.open{opacity:1}}
+
+/* ---- map panel: a clean card, tags and a quiet spec list ---- */
+.mappanel{top:14px;bottom:14px;left:14px;height:auto;border-radius:16px;background:#fff;backdrop-filter:none;
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05)}
+.pinner{gap:20px;padding:14px 14px 26px}
+.pinner>.rv-img{border-radius:10px;overflow:hidden}
+.mappanel img.shot{aspect-ratio:16/10;border-radius:10px}
+.mappanel .head{gap:8px;padding-inline:8px}
+.mappanel h4{font-weight:300;font-size:clamp(26px,calc(var(--cw) * .0245),40px);line-height:1.12;letter-spacing:-.015em}
+.mappanel .place{font-size:var(--t-ui);color:var(--vind-80);letter-spacing:.2px}
+.pclose{top:24px;left:24px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--vind-text);
+  font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pclose:hover{background:var(--vind-text);color:#fff}
+.pchips{gap:8px;padding-inline:8px}
+.pchip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 14px;border-radius:999px;background:#f2f2f0;
+  font-size:13px;color:var(--vind-text);white-space:nowrap;border:0;font-family:inherit;cursor:pointer;transition:background .2s var(--ease)}
+.pchip:hover{background:#e8e8e5}
+.pchip .mk{width:18px;height:18px;color:var(--accent)}
+.pchip .mk.lt{min-width:18px;font-size:12px}
+.pspecs{margin:0;gap:0;padding-inline:8px;border-top:1px solid var(--vind-20)}
+.pspec{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;padding-block:12px;border-bottom:1px solid var(--vind-20);align-items:baseline}
+.pspec dt{font-size:12px;letter-spacing:.3px;color:var(--vind-80)}
+.pspec dd{margin:0;font-size:var(--pb);line-height:1.55;color:var(--vind-text)}
+.pdesc{padding-inline:8px;font-size:clamp(13px,.95vw,15px);line-height:1.7;color:var(--vind-80)}
+.pcta{align-self:stretch;margin:6px 8px 0;height:50px;padding:0 22px;border-radius:999px;background:var(--vind-text);border:0;
+  justify-content:space-between;font-size:var(--t-ui);letter-spacing:0;transition:background .3s var(--ease)}
+.pcta::before{display:none}
+.pcta:hover{background:var(--accent);color:#fff}
+
+/* ---- menu, softened: a white page, light type, hairlines ---- */
+.menu{background:#fff;color:var(--vind-text);clip-path:none;opacity:0;transform:translateY(-10px);
+  transition:opacity .5s var(--ease),transform .6s var(--ease-settle),visibility 0s .6s}
+.menu.open{opacity:1;transform:none;clip-path:none;transition:opacity .5s var(--ease),transform .6s var(--ease-settle),visibility 0s}
+.menu-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.menu-search{border-bottom-color:var(--vind-20);margin-bottom:clamp(8px,2vh,22px)}
+.menu-search svg{color:var(--vind-text);opacity:.7}
+.menu-search input{color:var(--vind-text);font-size:clamp(16px,1.3vw,20px)}
+.menu-search input::placeholder{color:var(--vind-60)}
+.menu-search:focus-within{border-bottom-color:var(--vind-text)}
+.menu nav{justify-content:flex-start;align-items:stretch}
+.menu nav a{color:var(--vind-text);font-weight:300;font-size:clamp(24px,4.4vh,44px);letter-spacing:-.015em;line-height:1.1;
+  padding-block:clamp(9px,1.7vh,18px);border-bottom:1px solid var(--vind-20);align-items:center;width:100%}
+.menu nav a::after{content:"↖";margin-inline-start:auto;font-size:.5em;color:var(--accent);opacity:0;transform:translate(-6px,6px);
+  transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.menu nav:hover a{opacity:.55}
+.menu nav a[aria-current=page]{color:var(--accent)}
+.menu nav:hover a[aria-current=page]{opacity:.8}
+.menu nav:hover a:hover{opacity:1;color:var(--vind-text);transform:none}
+.menu nav a:hover::after{opacity:1;transform:none}
+.menu nav a:hover .mn-i{color:var(--accent)}
+.mn-i{color:var(--vind-60);font-size:12px}
+.menu-contact span{color:var(--vind-80)}
+.mn-pv{background:none;overflow:visible}
+.mn-pv figure{inset:auto;top:50%;right:50%;width:min(100%,calc(66vh*.8));aspect-ratio:4/5;transform:translate(50%,-52%)}
+.mn-pv figure.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;aspect-ratio:3/2;width:min(88%,calc(62vh*1.5))}
+.mn-pv figure.collage img{min-height:0}
+.mn-pv figure.collage figcaption{grid-column:1/-1}
+.mn-pv img{filter:none;border-radius:4px}
+.mn-pv figcaption{inset-inline:0;bottom:auto;top:calc(100% + 14px);color:var(--vind-80);text-shadow:none;font-size:13px}
+.menu-close span,.menu-close span:after{background:var(--vind-text);height:1.5px}
+@media (max-width:860px){.menu nav a{font-size:clamp(24px,4.6vh,38px)}}
+/* ---- filter menu inside the home map ---- */
+.mf-wrap{position:absolute;top:14px;right:14px;z-index:12}
+.mf-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--vind-text);
+  box-shadow:0 2px 10px rgba(0,0,0,.12);transition:background .25s var(--ease),color .25s var(--ease)}
+.mf-btn:hover,.mf-btn[aria-expanded=true]{background:var(--vind-text);color:#fff}
+.mf-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.mf-n{position:absolute;top:-3px;left:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;display:grid;place-items:center}
+.mf-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(360px,calc(100vw - 56px));padding:6px 22px 18px;border-radius:20px;
+  background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.16);display:none;flex-direction:column;max-height:calc(100vh - 120px);overflow:auto}
+.mf-panel.open{display:flex;animation:popIn .2s var(--ease)}
+.mf-grp{padding:12px 0 14px;border-bottom:1px solid var(--vind-20)}
+.mf-grp:last-of-type{border-bottom:0}
+.mf-t{color:var(--vind-60);margin-bottom:9px;letter-spacing:.04em}
+.mf-opts{display:flex;flex-wrap:wrap;gap:6px 5px}
+.mf-o{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+  color:var(--vind-text);font-size:13px;font-weight:300;transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+.mf-o .mk{width:15px;height:15px;color:var(--vind-80)}
+.mf-o:hover{box-shadow:inset 0 0 0 1px var(--vind-text)}
+.mf-o[aria-pressed=true]{background:var(--vind-text);color:#fff;box-shadow:none}
+.mf-o[aria-pressed=true] .mk{color:#fff}
+.mf-c{font-size:11px;opacity:.45}
+.mf-reset{align-self:flex-start;margin-top:4px;color:var(--vind-80);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.mf-reset:hover{color:var(--accent)}
+/* ---- real map (Leaflet) ---- */
+#gmap.leaflet-container{background:#e1e7ec;font-family:var(--face);outline:0}
+.lf-base{filter:grayscale(1) brightness(1.04) contrast(.92)}
+.lf-lbl{filter:grayscale(1);opacity:.8}
+.lf-city{width:0;height:0;overflow:visible}
+.lf-city span{position:absolute;transform:translate(50%,7px);white-space:nowrap;font-size:12px;color:#3f3f3c;text-shadow:0 0 3px #fafaf8,0 0 3px #fafaf8,0 0 2px #fafaf8;pointer-events:none}
+.lf-city.water span{transform:translate(50%,-50%);color:#76858f;font-style:italic;letter-spacing:.14em}
+.lf-zoomed .lf-city{display:none}
+.lf-pin{width:0!important;height:0!important;overflow:visible}
+.lf-pin .pin{right:0;top:0;animation:none}
+.lf-pin .pin:hover,.lf-pin .pin.sel{z-index:6}
+#gmap .leaflet-control-attribution{background:rgba(255,255,255,.7);color:var(--vind-60);font-size:10px;font-family:var(--face)}
+#gmap .leaflet-control-attribution a{color:inherit}
+/* ---- live results inside the menu ---- */
+.menu.searching nav,.menu.searching .menu-contact{display:none}
+.menu-live{display:flex;flex-direction:column;animation:popIn .2s var(--ease)}
+.menu-live[hidden]{display:none}
+.ml-row{display:grid;grid-template-columns:56px minmax(0,1fr) 1.1em;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--vind-20);color:var(--vind-text)}
+.ml-th{width:56px;height:56px;border-radius:6px;overflow:hidden;background:#f2f2f0;display:grid;place-items:center;color:var(--vind-60);font-style:normal}
+.ml-th img{width:100%;height:100%;object-fit:cover}
+.ml-th i{font-style:normal;font-size:18px;font-weight:300}
+.ml-b{display:grid;gap:2px;min-width:0}
+.ml-type{font-size:11px;color:var(--vind-60);letter-spacing:.06em}
+.ml-t{font-weight:300;font-size:clamp(18px,1.6vw,26px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-s{font-size:13px;color:var(--vind-80);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-row mark,.ml-t mark{background:none;color:var(--accent)}
+.ml-row .wx-arrow{width:1em;height:1em;color:var(--vind-60);transition:color .25s,transform .35s var(--ease)}
+.ml-row:hover .ml-t,.ml-row:focus-visible .ml-t{color:var(--accent)}
+.ml-row:hover .wx-arrow,.ml-row:focus-visible .wx-arrow{color:var(--accent);transform:translate(3px,-3px)}
+.ml-row:focus-visible{outline:0}
+.ml-all{align-self:flex-start;margin-top:16px;height:40px;padding:0 20px;border-radius:999px;background:var(--vind-text);color:#fff;font-size:14px;transition:background .25s var(--ease)}
+.ml-all:hover{background:var(--accent)}
+.ml-none{padding:20px 0;color:var(--vind-80)}
+/* quiet scrollbar for the map filter panel */
+.mf-panel{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.16) transparent}
+.mf-panel::-webkit-scrollbar{width:4px}
+.mf-panel::-webkit-scrollbar-track{background:transparent;margin:14px 0}
+.mf-panel::-webkit-scrollbar-thumb{background:rgba(0,0,0,.16);border-radius:4px}
+.mf-panel::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.32)}
+/* project panel button: outlined, light, the arrow sits in its own small disc */
+.mappanel .pcta{height:52px;padding:0 22px 0 10px;border-radius:999px;background:transparent;color:var(--vind-text);
+  border:1px solid rgba(0,0,0,.22);font-weight:300;letter-spacing:.01em;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.mappanel .pcta svg{box-sizing:border-box;width:34px;height:34px;padding:11px 9px;border-radius:50%;background:var(--vind-text);color:#fff;
+  stroke:currentColor;transition:background .35s var(--ease),color .35s var(--ease),transform .45s var(--ease)}
+.mappanel .pcta:hover{background:var(--vind-text);border-color:var(--vind-text);color:#fff}
+.mappanel .pcta:hover svg{background:#fff;color:var(--vind-text);transform:translateX(4px)}
+/* the scale letter always sits in a ring, like the other marks' weight */
+.mk.lt,.attr .mk.lt,.row dd .mk.lt,.opt .mk.lt,.pchip .mk.lt,.mf-o .mk.lt{box-sizing:border-box;width:var(--mark-sz);height:var(--mark-sz);min-width:0;border-radius:50%;
+  box-shadow:inset 0 0 0 1px currentColor;font-size:calc(var(--mark-sz) * .5);font-weight:500;padding:0}
+.mk.lt.xl,.attr .mk.lt.xl,.row dd .mk.lt.xl,.opt .mk.lt.xl,.pchip .mk.lt.xl,.mf-o .mk.lt.xl{font-size:calc(var(--mark-sz) * .42);letter-spacing:-.04em}
+.pchip .mk.lt{width:20px;height:20px;font-size:9px}
+.pchip .mk.lt.xl{font-size:7.5px}
+.mf-o .mk.lt{width:17px;height:17px;font-size:8.5px}
+.mf-o .mk.lt.xl{font-size:7.5px}
+/* the filter button is one of the map's round controls, identical to search / full screen / zoom */
+.mf-btn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--vind-text);box-shadow:0 0 0 1px rgba(0,0,0,.08);
+  transition:background .22s var(--ease),color .22s var(--ease)}
+.mf-btn:hover,.mf-btn[aria-expanded=true]{background:var(--vind-text);color:#fff}
+.mf-ico{width:16px;height:16px;stroke-width:1.6}
+/* project panel button, clearer: firmer outline, larger arrow in the disc */
+.mappanel .pcta{height:54px;border-color:rgba(0,0,0,.38);font-weight:400;font-size:clamp(15px,1.05vw,17px);color:var(--vind-text)}
+.mappanel .pcta svg{width:38px;height:38px;padding:11px 8px;stroke-width:1.6}
+.mappanel .pcta svg *{stroke-width:1.6}
+.mappanel .pcta:hover{border-color:var(--vind-text)}
+/* a live map does not breathe in with the scroll: the frame is already at full measure, so the map never slides sideways */
+.mapdraw.live{--sf:1!important}
+/* scale ring sized to the glyphs beside it, so the three marks read as one row */
+.card .marks,.shot-marks .marks{gap:16px}
+.card .mk.lt,.windex-row .mk.lt{width:calc(var(--mark-sz) * .86);height:calc(var(--mark-sz) * .86);box-shadow:inset 0 0 0 1px currentColor;
+  font-size:calc(var(--mark-sz) * .44);font-weight:400}
+.card .mk.lt.xl,.windex-row .mk.lt.xl{font-size:calc(var(--mark-sz) * .36);font-weight:500;letter-spacing:-.05em}
+/* project panel button, third pass: one solid pill, label and arrow together, centred */
+.mappanel .pcta{height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--vind-text);color:#fff;
+  justify-content:center;gap:14px;flex-direction:row;font-weight:400;font-size:clamp(15px,1.05vw,17px);letter-spacing:.01em;
+  transition:background .3s var(--ease)}
+.mappanel .pcta svg{width:20px;height:20px;padding:0;border-radius:0;background:none;color:#fff;stroke:currentColor;stroke-width:1.4;transition:transform .4s var(--ease)}
+.mappanel .pcta svg *{stroke-width:1.4}
+.mappanel .pcta:hover{background:var(--accent);border:0;color:#fff}
+.mappanel .pcta:hover svg{background:none;color:#fff;transform:translateX(5px)}
+/* the project carousel on the home page: titles arrive as a soft fade, not a mask sliding up */
+@media (prefers-reduced-motion:no-preference){
+  .cslide .ln{overflow:visible}
+  .cslide .ln>i{transform:none!important;opacity:1!important;transition:none!important}
+  .rv-pre.cslide .titles{opacity:0;transform:translateY(8px)}
+  .rv-in.cslide .titles{opacity:1;transform:none;transition:opacity 1.2s cubic-bezier(.4,0,.2,1) .3s,transform 1.4s var(--ease-rv) .3s}
+}
+/* ---- the map panel: gallery, facts, neighbours ---- */
+.pgl{position:relative;width:100%;display:flex;flex-direction:column;gap:14px}
+.pg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;direction:rtl}
+.pg-track::-webkit-scrollbar{display:none}
+.pg-track img.shot{flex:none;width:100%;scroll-snap-align:start;aspect-ratio:396/250;object-fit:cover;border-radius:0}
+.pg-ctl{display:flex;align-items:center;gap:14px;padding-inline:2px}
+.pg-bar{flex:1;display:flex;gap:5px}
+.pg-seg{flex:1;height:14px;position:relative;background:none}
+.pg-seg::before{content:"";position:absolute;inset-inline:0;top:6px;height:2px;border-radius:2px;background:var(--vind-20);transition:background .3s var(--ease)}
+.pg-seg:hover::before{background:var(--vind-60)}
+.pg-seg.on::before{background:var(--vind-text)}
+.pg-count{font-size:12px;letter-spacing:.06em;color:var(--vind-60);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg-count b{font-weight:400;color:var(--vind-text)}
+.pg-nav{width:26px;height:26px;display:grid;place-items:center;color:var(--vind-text);border-radius:50%;transition:background .2s var(--ease),color .2s var(--ease)}
+.pg-nav:hover{background:var(--vind-text);color:#fff}
+.pg-nav:focus{outline:0}
+.pg-nav:focus-visible{box-shadow:0 0 0 1.5px var(--vind-text)}
+.pg-nav svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pfacts{display:grid;grid-template-columns:repeat(3,1fr);width:100%;padding:14px 8px 0;margin-top:2px;border-top:1px solid var(--vind-20)}
+.pfacts div{display:grid;gap:2px;justify-items:start}
+.pfacts b{font-weight:300;font-size:clamp(18px,1.45vw,24px);line-height:1.15;color:var(--vind-text)}
+.pfacts span{font-size:12px;color:var(--vind-60)}
+.pnear{width:100%;padding:6px 8px 4px;margin-top:6px;border-top:1px solid var(--vind-20)}
+.pn-t{color:var(--vind-60);padding:14px 0 6px}
+.pn-row{display:grid;grid-template-columns:48px minmax(0,1fr) 10px;gap:14px;align-items:center;width:100%;padding:9px 0;text-align:start;border-bottom:1px solid var(--vind-20)}
+.pn-row:last-child{border-bottom:0}
+.pn-th{width:48px;height:48px;border-radius:6px;overflow:hidden;background:#f2f2f0}
+.pn-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pn-b{display:grid;gap:1px;min-width:0}
+.pn-b b{font-weight:300;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-b span{font-size:12px;color:var(--vind-60)}
+.pn-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.pn-dot.off{background:#bdbdba}
+.pn-row:hover .pn-b b{color:var(--accent)}
+/* ---- the menu, designed: brand, big quiet primary links, small secondary row, one tall picture ---- */
+.menu-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);height:100%;
+  padding:clamp(18px,3vh,30px) var(--gutter) clamp(22px,3.4vh,36px);box-sizing:border-box;max-width:none}
+.mn-main{display:flex;flex-direction:column;min-height:0;height:100%}
+.mn-brand{display:flex;align-items:center;gap:14px;color:var(--vind-text);flex:none;margin-bottom:clamp(14px,3.4vh,34px)}
+.mn-brand svg{width:46px;height:46px;flex:none}
+.mn-brand span{display:grid;gap:3px;font-size:14px;font-weight:500;line-height:1.1}
+.mn-brand small{font-size:12px;font-weight:300;color:var(--vind-60)}
+.menu-search{flex:none;margin-bottom:clamp(14px,3vh,30px);padding-bottom:10px;border-bottom:1px solid var(--vind-20)}
+.menu nav{flex:1;min-height:0;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;align-items:baseline;column-gap:clamp(20px,2.4vw,36px);justify-content:flex-start}
+.menu nav a{border:0;width:auto;padding:0}
+.menu nav a.pri{flex:0 0 100%;display:flex;align-items:baseline;gap:16px;font-size:clamp(34px,6.2vh,66px);font-weight:300;line-height:1.08;letter-spacing:-.02em;padding-block:.06em}
+.menu nav a.pri .mn-i{font-size:11px;letter-spacing:.08em;color:var(--vind-60);transform:translateY(-.9em);min-width:18px}
+.menu nav a.pri::after{content:"";margin-inline-start:.4em;width:.42em;height:.42em;align-self:center;flex:none;
+  border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);opacity:0;transform:translate(-8px,8px) rotate(0deg);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.menu nav a.pri:hover::after{opacity:1;transform:none}
+.menu nav a.sec{font-size:clamp(15px,2.1vh,19px);font-weight:300;color:var(--vind-80);padding-block:6px;position:relative}
+.menu nav a.sec::after{display:none}
+.menu nav a.sec::before{content:"";position:absolute;inset-inline:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0% 50%;transition:transform .4s var(--ease)}
+.menu nav a.sec:hover::before{transform:scaleX(1)}
+.menu nav a.sec:hover{color:var(--vind-text)}
+.menu nav a[aria-current=page]{color:var(--accent)}
+.menu nav:hover a.pri{opacity:.3}
+.menu nav:hover a.pri:hover,.menu nav:hover a.pri[aria-current=page]:hover{opacity:1;color:var(--vind-text)}
+.menu nav:hover a.sec{opacity:1}
+.mn-hr{flex:0 0 100%;margin:clamp(14px,3vh,30px) 0 clamp(6px,1.4vh,14px);border:0;border-top:1px solid var(--vind-20)}
+.menu-contact{flex:none;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--vind-20)}
+.menu-contact span{font-size:12px;letter-spacing:.06em;color:var(--vind-60)}
+.mn-lang b{color:var(--vind-text);font-weight:400}
+.mn-lang button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mn-lang button:hover{color:var(--vind-text)}
+/* the picture: one tall plate that fills its column */
+.mn-pv{position:relative;overflow:visible;background:none;align-self:stretch;min-height:0}
+.mn-pv figure{position:absolute;inset:clamp(52px,8vh,84px) 0 0 0;top:auto;right:0;width:100%;height:calc(100% - clamp(52px,8vh,84px));aspect-ratio:auto;transform:none;
+  clip-path:none;margin:0;border-radius:6px;overflow:hidden;background:#f2f2f0;opacity:0;transition:opacity .7s var(--ease)}
+.mn-pv figure.on{opacity:1}
+.mn-pv figure img{width:100%;height:100%;object-fit:cover;border-radius:0;transform:scale(1.05);transition:transform 1.6s var(--ease)}
+.mn-pv figure.on img{transform:scale(1)}
+.mn-pv figure.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:none;border-radius:0;aspect-ratio:auto;max-height:none;width:100%}
+.mn-pv figure.collage img{border-radius:6px;transform:none}
+.mn-pv figcaption{position:absolute;inset-inline-start:16px;bottom:16px;top:auto;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--vind-text);font-size:13px;letter-spacing:.02em;width:auto}
+.mn-pv figure.collage figcaption{grid-column:auto}
+.menu-close{top:clamp(26px,3.6vh,38px)}
+@media (max-width:860px){
+  .menu-in{grid-template-columns:1fr}.mn-pv{display:none}
+  .menu nav a.pri{font-size:clamp(30px,5.4vh,44px)}
+}
+.mn-main{padding:0}
+.mn-pv figcaption{inset-inline:auto;inset-inline-start:16px;width:max-content;max-width:calc(100% - 32px)}
+.menu-contact{flex-direction:row}
+.menu nav a.pri::after{content:"↖";width:auto;height:auto;border:0;font-size:.38em;color:var(--accent)}
+.menu nav:hover a.pri{opacity:.42}
+/* ---- menu, third direction: a floating white card beside the burger, picture as a second card ---- */
+.menu-backdrop{display:block;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.menu{background:transparent;overflow:visible;transform:none;transition:opacity .35s var(--ease),visibility 0s .35s}
+.menu.open{transform:none;transition:opacity .35s var(--ease),visibility 0s}
+.menu-in{display:contents}
+.mn-main{--mw:min(420px,calc(100vw - 24px));position:absolute;top:14px;right:14px;bottom:auto;height:auto;flex:none;width:var(--mw);max-height:calc(100vh - 28px);overflow:auto;
+  padding:26px 26px 20px;background:#fff;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);
+  transform:translateY(-8px) scale(.985);transform-origin:top right;transition:transform .5s var(--ease-settle)}
+.menu.open .mn-main{transform:none}
+.mn-brand{margin-bottom:18px}
+.menu-close{top:30px;inset-inline:auto;right:40px}
+.mn-main{padding-top:30px}
+.menu-search{margin-inline-end:44px}
+.menu-search{margin-bottom:10px}
+.menu nav{flex-direction:row;flex-wrap:wrap;align-items:center;flex:none}
+.menu nav a.pri{width:100%;font-size:clamp(22px,3.4vh,26px);padding-block:clamp(8px,1.5vh,12px);gap:16px}
+.menu nav a.pri .mn-i{font-size:11px;width:22px}
+.menu nav a.sec{width:auto;font-size:14px;font-weight:400;letter-spacing:0;padding:8px 16px;margin:16px 0 0 6px;border:0;border-radius:999px;background:#f2f2f0}
+.menu nav a.sec::after{display:none}
+.menu nav:hover a.sec{opacity:.6}
+.menu nav:hover a.sec:hover{opacity:1;background:#e8e8e5}
+.mn-hr{display:none}
+.menu-contact{margin-top:22px;padding-top:14px;border-top:1px solid var(--vind-20);font-size:12px;display:flex;justify-content:space-between}
+.mn-pv{position:absolute;top:14px;right:calc(14px + min(420px,calc(100vw - 24px)) + 12px);width:min(380px,calc(100vw - 480px));height:min(620px,calc(100vh - 28px));
+  border-radius:24px;overflow:hidden;background:#eee;box-shadow:0 24px 70px rgba(0,0,0,.12)}
+.mn-pv figure,.mn-pv figure.collage{inset:0;top:0;right:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
+.mn-pv figure.collage{width:100%}
+.mn-pv img{border-radius:0}
+.mn-pv figcaption{inset-inline:auto;inset-inline-start:14px;top:auto;bottom:14px;color:var(--vind-text);text-shadow:none}
+@media (max-width:1000px){.mn-pv{display:none}}
+/* ---- gallery grid, after motherdesign.com/work: equal columns, one picture ratio, quiet caption ---- */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,4.6vw,72px) 20px;align-items:start}
+.grid .card{flex:none;min-width:0}
+.grid .card:nth-child(10n+3),.grid .card:nth-child(10n+8){grid-column:span 2}
+.card .shot{aspect-ratio:1.3}
+.card.off{cursor:default}.card.off .shot img{filter:grayscale(1) opacity(.55)}.card.off h3,.card.off .cap{color:#b4b4b0}.card.off:hover .shot img{filter:grayscale(1) opacity(.55)}
+.card .shot img{transition:filter .4s var(--ease),transform .6s var(--ease)}
+.card:hover .shot img{transform:none;filter:brightness(.62)}
+.card .meta{margin-top:12px;gap:4px}
+.card h3{font-weight:500;font-size:var(--t-body);letter-spacing:0;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;transition:background-size .4s var(--ease);display:inline;padding-bottom:2px}
+.card:hover h3{background-size:100% 1px}
+.card .cap{color:var(--vind-60);font-size:var(--t-body);line-height:1.3;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-child(n){grid-column:auto}.grid .card:nth-child(3n){grid-column:span 2}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.grid .card:nth-child(n){grid-column:auto}}
+/* ---- list, after motherdesign.com/work ---- */
+.windex-head .sortable{cursor:pointer}
+.windex-head .sortable:hover,.windex-head .sortable.on{color:var(--vind-text)}
+.windex-head .srt{font-style:normal;margin-inline-start:6px}
+.windex-head,.windex-row{grid-template-columns:clamp(34px,4vw,70px) minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,2vw,36px);align-items:start}
+.windex-head{border-bottom:0;padding:0 0 10px}
+.windex-head span{color:var(--vind-60)}
+.windex-row{padding:14px 0 clamp(22px,2.6vw,40px);min-height:clamp(84px,7vw,104px);border-top:1px solid #1d1d1d;border-bottom:0}
+.windex-row:last-of-type{border-bottom:1px solid #1d1d1d}
+.windex-row .wx-n,.windex-row .wx-title{font-size:var(--t-body);font-weight:400;color:var(--vind-text);letter-spacing:0;line-height:1.3}
+.windex-row .wx-text,.windex-row .wx-place{font-size:var(--t-body);color:var(--vind-text);line-height:1.3}
+.windex-row.off .wx-n,.windex-row.off .wx-title,.windex-row.off .wx-text,.windex-row.off .wx-place{color:#b4b4b0}
+.windex-row.off{cursor:default}
+.wx-go{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-body);color:var(--vind-text);line-height:1.3;white-space:nowrap}
+.wx-go svg{width:.85em;height:.85em;flex:none;transition:transform .35s var(--ease)}
+.windex-row:hover .wx-go svg{transform:translate(3px,-3px)}
+.windex-row:hover .wx-go{color:var(--accent)}
+.windex-row:hover .wx-title{color:var(--vind-text)}
+.windex-row.off:hover .wx-text,.windex-row.off:hover .wx-place{color:#b4b4b0}
+.wx-th{justify-self:end;width:56px;height:40px;overflow:hidden;background:var(--vind-20)}
+.wx-th img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){
+  .windex-head,.windex-row{grid-template-columns:34px minmax(0,1fr)}
+  .windex-head span:nth-child(n+3),.windex-row .wx-text,.windex-row .wx-place,.windex-row .wx-go{display:none}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+/* ---- view switch, after motherdesign.com: quiet text links with a hairline underline, a slash between ---- */
+.views{gap:26px;align-items:center}
+.views .view-btn{position:relative;height:auto;padding:0 0 4px;border:0;border-radius:0;background:transparent!important;color:var(--vind-60);gap:8px;
+  box-shadow:inset 0 -1px 0 currentColor;font-size:var(--t-body)}
+.views .view-btn svg{width:16px;height:16px;opacity:.9}
+.views .view-btn:hover{color:var(--vind-text)}
+.views .view-btn[aria-pressed="true"],.views .view-btn[aria-pressed="true"]:hover{color:var(--vind-text);background:transparent!important}
+.views .view-btn+.view-btn::before{content:"/";position:absolute;inset-inline-start:-17px;top:0;color:var(--vind-60);box-shadow:none}
+/* ---- filters, after motherdesign.com: "Filter by:" and quiet underlined words ---- */
+.tool-right{gap:10px 22px;align-items:center}
+.flt-l{color:var(--vind-text);font-size:var(--t-body)}
+.tools .chip-holder{display:inline-flex}
+.tools .chip,.tools .chip:hover,.tools .chip.on{height:auto;padding:0 0 4px;border:0;border-radius:0;background:transparent!important;color:var(--vind-60);
+  box-shadow:inset 0 -1px 0 currentColor;font-size:var(--t-body);gap:6px}
+.tools .chip:hover,.tools .chip.on,.tools .chip[aria-expanded=true]{color:var(--vind-text)}
+.tools .chip .cnt{background:transparent;color:inherit;min-width:0;height:auto;padding:0;font-size:inherit}
+.tools .chip .cnt{color:var(--accent)}
+.tools .chip .x{margin-inline-start:2px;font-size:.8em}
+.tools .count,.tools .count .pcount,.tools .flt-l,.tools .chip,.tools .chip.on,.tools .reset,.tools .chip .cnt,.tools .chip .x{font-size:var(--t-body)!important;font-weight:400!important;letter-spacing:0}
+.tools .count .pcount{color:var(--vind-60)}
+.tools .reset{text-decoration:none;color:#74746f;box-shadow:none;border:0;border-bottom:1px solid currentColor;padding:0 0 3px}
+.tools .reset:hover{color:var(--accent)}
+.tools .chip .x{font-size:.85em!important;opacity:.7}
+.tools .chip,.views .view-btn,.windex-head span,.card .cap{color:#74746f}
+.tools .count .pcount{color:#74746f}
+.tools .chip:hover,.tools .chip.on,.tools .chip[aria-expanded=true],.views .view-btn:hover,.views .view-btn[aria-pressed="true"],.windex-head .sortable:hover,.windex-head .sortable.on{color:var(--vind-text)}
+.views .view-btn+.view-btn::before{color:#74746f}
+/* black by default, the chosen one in orange */
+.tools .chip,.views .view-btn,.windex-head span,.tools .count .pcount{color:var(--vind-text)}
+.views .view-btn+.view-btn::before{color:var(--vind-text)}
+.tools .chip:hover{color:var(--accent)}
+.tools .chip.on,.tools .chip[aria-expanded=true],.views .view-btn[aria-pressed="true"],.views .view-btn[aria-pressed="true"]:hover,.windex-head .sortable.on{color:var(--accent)}
+.views .view-btn:hover,.windex-head .sortable:hover{color:var(--accent)}
+.tools .chip .cnt{color:inherit}
+/* everything in the toolbar sits on one baseline */
+.tools{align-items:baseline}
+.tool-right{align-items:baseline}
+.tools .count{align-items:baseline}
+.tools .chip-holder{align-items:baseline}
+.tools .chip{align-items:baseline}
+.views{align-items:baseline}
+.views .view-btn{align-items:baseline}
+.views .view-btn svg{align-self:center}
+.tools .count .pcount,.tools .chip .cnt,.tools .chip .x{line-height:1.3}
+/* a number is plain grey; only a chosen one sits in an orange circle */
+.pcount,.tools .count .pcount,.pop .badge{color:#74746f}
+.tools .count .pcount,.pop .opt .badge{transform:none}
+.plan[aria-pressed="true"] .pcount,.tools .count .pcount,.tools .chip .cnt,.pop .opt[aria-checked="true"] .badge{display:inline-grid;place-items:center;box-sizing:border-box;min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+  background:var(--accent)!important;color:#fff!important;font-size:12px!important;font-weight:400;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;opacity:1!important;align-self:center;position:static!important;top:0!important;margin-inline-start:6px}
+.tools .chip .cnt,.tools .count .pcount{transform:translateY(-3px)}
+.plan .pcount{display:inline-grid;place-items:center;box-sizing:border-box;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ecece9;color:var(--vind-text);
+  font-size:12px;line-height:1;opacity:1;position:static;top:0;margin-inline-start:6px;font-variant-numeric:tabular-nums}
+.plan[aria-pressed="true"] .pcount{display:none!important}
+.windex-row>.wx-go{justify-self:end}
+/* active filters: orange word, a quiet count dot and a small cross, all on one line */
+.tools .chip{align-items:center;gap:8px;line-height:1.3;padding-bottom:5px}
+.tools .chip .cnt,.tools .count .pcount{min-width:20px!important;height:20px!important;padding:0 5px!important;font-size:11px!important;transform:none!important;margin:0!important;align-self:center}
+.tools .chip .x{font-size:11px!important;line-height:1;opacity:.55;margin:0;padding:2px 2px 2px 0}
+.tools .chip .x:hover{opacity:1}
+.tools .count{gap:8px;align-items:center}
+.tools .reset{color:#74746f;padding-bottom:5px}
+.tools .reset,.tools .reset:hover{border:0!important;border-bottom:0!important;box-shadow:none!important;text-decoration:none!important}
+/* menu search results: a small picture, the name, one grey line */
+.menu-search input[type=search]::-webkit-search-cancel-button,.menu-search input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.menu-search input{font-size:17px}
+.menu-live{padding-top:4px}
+.ml-row{grid-template-columns:48px minmax(0,1fr) auto;gap:14px;padding:11px 0;align-items:center}
+.ml-th{width:48px;height:48px;border-radius:4px}
+.ml-b{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;row-gap:2px}
+.ml-t{order:1;width:100%;font-size:17px;font-weight:400;line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ml-type{order:2;font-size:12.5px;letter-spacing:0;color:var(--vind-60)}
+.ml-s{order:3;font-size:12.5px;color:var(--vind-60);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ml-s::before{content:"·";margin-inline:6px}
+.ml-row .wx-arrow{width:12px;height:12px;opacity:.5}
+.ml-row:hover .wx-arrow{opacity:1}
+.ml-all{margin-top:12px;height:36px;font-size:13px}
+
+/* vision: link-like underline replaced by orange text */
+.umark{background-image:none!important;color:inherit;transition:color .9s var(--ease)}
+.umark.on,.prin.on .umark{color:var(--accent)}
+.umark.set{transition:none}
+/* examples slider */
+.psl{margin-top:clamp(28px,3.4vw,56px);font-size:var(--t-body)}
+.psl-h{display:flex;align-items:center;gap:18px;margin-bottom:18px;font-size:var(--t-micro);color:var(--walnut)}
+.psl-ctl{margin-inline-start:auto;display:flex;gap:6px}
+.psl-b{width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--vind-text);display:grid;place-items:center}
+.psl-b svg{width:11px;height:19px}
+.psl-b[data-psl="1"] svg{transform:scaleX(-1)}
+.psl-b:hover{color:var(--accent)}
+.psl-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.psl-track::-webkit-scrollbar{display:none}
+.psl-c{flex:0 0 min(340px,78%);scroll-snap-align:start;display:grid;gap:0;grid-auto-rows:min-content;align-content:start;text-decoration:none;color:inherit}
+.psl[data-n="1"] .psl-c{flex-basis:min(520px,100%)}
+.psl-c figure{margin:0;aspect-ratio:1.3;overflow:hidden;background:var(--vind-20)}
+.psl-c img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s}
+.psl-c:hover img{filter:brightness(.7)}
+.psl-c b{font-weight:500;margin:8px 0 2px;line-height:1.3}
+.psl-c span{line-height:1.3;font-size:var(--t-micro);color:#74746f}
+.psl-c:hover b{color:var(--accent)}
+
+/* about: the page in the same voice as vision and home */
+.ab-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,56px);width:var(--lede-w);margin-inline:auto;padding-block:clamp(28px,4vw,64px);border-top:1px solid #1d1d1d;margin-top:clamp(20px,3vw,48px)}
+.ab-facts b{display:block;font-weight:300;font-size:clamp(44px,6.4vw,104px);line-height:1;letter-spacing:-.03em;color:var(--accent)}
+.ab-facts span{display:block;margin-top:14px;font-size:var(--t-body);color:var(--vind-60);line-height:1.4}
+.ab-split{display:grid;grid-template-columns:minmax(150px,.32fr) minmax(0,1fr);gap:clamp(20px,3vw,56px);width:var(--lede-w);margin-inline:auto;padding-block:clamp(28px,4vw,64px);border-top:1px solid var(--vind-20)}
+.ab-k{margin:0;font-weight:400;font-size:var(--t-micro);color:var(--walnut)}
+.ab-t{margin:0;font-weight:300;font-size:var(--t-title);line-height:1.5;color:var(--vind-80);max-width:62ch;text-wrap:pretty}
+.ab-areas{list-style:none;margin:clamp(28px,3.2vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,56px)}
+.ab-areas li{display:flex;gap:18px;align-items:baseline;padding:16px 0;border-top:1px solid #1d1d1d;font-size:var(--t-body);color:var(--vind-text)}
+.ab-areas i{font-style:normal;font-size:11px;color:#74746f;min-width:22px}
+.ab-work,.ab-next{width:var(--lede-w);margin-inline:auto;padding-block:clamp(40px,5vw,84px);border-top:1px solid var(--vind-20)}
+.ab-next{display:grid;gap:22px}
+.ab-next .ticker{margin-top:clamp(20px,3vw,48px)}
+.ab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(24px,3vw,48px);align-items:start}
+.ab-cards .ph{width:100%;aspect-ratio:1.3;object-fit:cover;display:block;background:var(--vind-20)}
+.ab-cards i{display:block;font-style:normal;margin-top:16px;font-size:11px;color:var(--accent)}
+.ab-cards h3{margin:6px 0 10px;font-weight:400;font-size:var(--t-title);line-height:1.2;color:var(--vind-text)}
+.ab-cards p{margin:0;font-size:var(--t-body);line-height:1.5;color:var(--vind-80)}
+@media (max-width:900px){
+  .ab-facts{grid-template-columns:1fr}
+  .ab-split{grid-template-columns:1fr;gap:12px}
+  .ab-areas{grid-template-columns:1fr}
+  .ab-cards{grid-template-columns:1fr}
+}
+
+/* project page: the set at natural proportions, captions under */
+.pj-set .row{align-items:start}
+.pj-set .r1{grid-template-columns:1fr}
+.pj-set img,.pj-set video{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;background:var(--vind-20)}
+.pj-fig{margin:0}
+.pj-fig figcaption{margin-top:12px;font-size:var(--t-micro);color:#74746f;line-height:1.4}
+@media (max-width:900px){.pj-set .r2,.pj-set .r3{grid-template-columns:1fr}}
+.pj-map .pj-lf{position:absolute;inset:0;z-index:1}
+.pj-map .pj-lf.leaflet-container{background:#e1e7ec;font-family:var(--face);outline:0}
+.pj-map .mapzoom,.pj-map .mapfull-btn,.pj-map .mapfull-out{z-index:5}
+.pj-map .lf-pin .pin{pointer-events:none}
+/* opener attribute marks: white, larger and heavier so they read over the picture */
+.opener-txt .attrs{gap:10px 26px}
+.opener-txt .attr{gap:11px;font-size:clamp(14px,1.05vw,17px);text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.opener-txt .attr .mk{color:#fff;--mark-sz:34px;width:34px;height:34px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
+.opener-txt .attr .mk svg{stroke-width:1.9}
+.opener-txt .attr .mk.lt{border-width:2px;font-size:13px}
+.opener-txt .attr .mk.lt.xl{font-size:calc(34px * .42)}
+
+
+/* ---- English (LTR) overrides — appended to the rtlcss mirror of the Hebrew sheet ---- */
+svg.flip{scale:-1 1}
+.link-btn:hover svg{transform:translateX(-4px)}
+.link-btn.back svg{transform:none}
+.link-btn.back:hover svg{transform:translateX(4px)}
+.pcta:hover svg{transform:translateX(-6px)}
+.menu nav a::after,.menu nav a.pri::after{content:"↗"}
+</style><!--EN-CSS-END-->
+<script>(function(){var l="he";try{var q=location.search.match(/lang=(en|he)/);if(q)localStorage.setItem("lang",q[1]);l=localStorage.getItem("lang")==="en"?"en":"he"}catch(e){}
+var d=document.documentElement;d.lang=l;d.dir=l==="en"?"ltr":"rtl";window.LANG=l;
+document.getElementById("css-en").disabled=(l!=="en");if(l==="en"){document.getElementById("css-he").disabled=true;document.write('<script src="assets/i18n/en.js"><\/script>')}})();</script>
 
 <svg class="sr" aria-hidden="true"><defs>
   <symbol id="i-arrow" viewBox="0 0 19 12"><path d="M18.5 6H1M6.5 1 1 6l5.5 5" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
@@ -2768,7 +5497,7 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
     </a>
     <div class="hdr-left">
       <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="פתיחת תפריט"><i></i><i></i><i></i></button>
-      <div class="lang t-ui"><button id="lang-he" aria-pressed="true">HEB</button><span aria-hidden="true">/</span><button id="lang-en" aria-pressed="false">EN</button></div>
+      <div class="lang t-ui"><button id="lang-he" aria-pressed="true">HEB</button><span aria-hidden="true">/</span><button id="lang-en" aria-pressed="false">EN</button></div><script>(function(){var e=window.LANG==="en";document.getElementById("lang-he").setAttribute("aria-pressed",String(!e));document.getElementById("lang-en").setAttribute("aria-pressed",String(e))})()</script>
     </div>
   </div>
 </header>
@@ -2814,6 +5543,42 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
 </div>
 
 <script>
+/* ============================================================
+   Language. Hebrew is the source text; English is a dictionary keyed by the
+   Hebrew string (assets/i18n/en.js, loaded only for ?lang=en / the EN switch) applied to
+   the DOM after every render. The mirrored stylesheet is generated by tools/build_en.py.
+   ============================================================ */
+const EN_ON = window.LANG==='en';
+const HEBRE = /[\u0590-\u05ff]/;
+const trNorm = s => s.replace(/\s+/g,' ').trim();
+const trMiss = new Set();
+function trStr(s){
+  const k=trNorm(s); if(!k) return s;
+  let v=window.EN_DICT[k];
+  if(v==null){ for(const [re,t] of window.EN_PAT){ const m=k.match(re); if(m){ v=t.replace(/\$(\d)/g,(_,i)=>{ const x=m[+i]; return window.EN_DICT[x]!=null?window.EN_DICT[x]:x; }); break; } } }
+  if(v==null){ if(HEBRE.test(k)) trMiss.add(k); return s; }
+  return s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0];
+}
+const TR_ATTR=['placeholder','aria-label','alt','title','data-ph','data-label'];
+function trTree(root){
+  if(!EN_ON||!root) return;
+  if(root.nodeType===3){ if(HEBRE.test(root.nodeValue)) root.nodeValue=trStr(root.nodeValue); return; }
+  if(root.nodeType!==1) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentNode&&n.parentNode.nodeName; return (p==='SCRIPT'||p==='STYLE')?NodeFilter.FILTER_REJECT:(HEBRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT);}});
+  const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n=>{ n.nodeValue=trStr(n.nodeValue); });
+  const els=[root,...root.querySelectorAll('['+TR_ATTR.join('],[')+']')];
+  els.forEach(el=>{ if(!el.getAttribute) return; TR_ATTR.forEach(a=>{ const v=el.getAttribute(a); if(v&&HEBRE.test(v)) el.setAttribute(a,trStr(v)); }); });
+}
+if(EN_ON){
+  document.title = trStr(document.title);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(trTree))).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('DOMContentLoaded',()=>trTree(document.body));
+}
+/* the data the user searches in: Hebrew source plus its English reading */
+const trT = s => EN_ON ? trStr(String(s)) : String(s);
+
 /* ============================================================
    Real Google map
    ------------------------------------------------------------
@@ -3363,10 +6128,12 @@ const PORDER = {
  11:['frontage','location','annex','segment','prog_main','prog_secondary','topography','wind','carfree_anim','mainstreet','carfree','segment_aerial'],
  12:['west','annex','section','sea_road','connectivity','statutory_hires','statutory_anim','trees_final','trees_anim','aerial','aerial_flood','east']
 };
+const PREND = {1:['view','aerial','street','plaza'],4:['aerial1','aerial2','street'],5:['view02','logistics'],7:['v1','v2','v3'],8:['v1','v2','v3'],
+  9:['market_after','market_before','convent_before','convent_after','aerial'],11:['frontage','mainstreet','carfree','segment_aerial'],12:['west','east','aerial','aerial_flood']};
 Object.keys(PORDER).forEach(k=>{ const o=PORDER[k], g=PGAL[k]; if(!g) return;
   const idx=f=>{ const i=o.indexOf(f[0].split('/')[1]); return i<0?99:i; };
   PGAL[k]=g.map((x,i)=>[x,i]).sort((a,b)=>idx(a[0])-idx(b[0])||a[1]-b[1]).map(x=>x[0]); });
-P.forEach(p=>{ const g=PGAL[p.id]; if(g){ p.gallery=g.map(([f,c,v])=>v?({src:`assets/projects/${f}.mp4`,poster:`assets/projects/${f}.jpg`,cap:c,video:true}):({src:`assets/projects/${f}.jpg`,cap:c})); p.img=p.gallery[0].src; } });
+P.forEach(p=>{ const g=PGAL[p.id]; if(g){ p.gallery=g.map(([f,c,v])=>v?({src:`assets/projects/${f}.mp4`,poster:`assets/projects/${f}.jpg`,cap:c,video:true}):({src:`assets/projects/${f}.jpg`,cap:c,big:(PREND[p.id]||[]).includes(f.split('/')[1])||g.length<2})); p.img=p.gallery[0].src; } });
 
 
 /* Three sample projects so the site reads as fifteen. They are placeholders — not the firm's work — and
@@ -3575,7 +6342,7 @@ const state = {col:null,dir:1,page:'home',view:'grid',plan:'all',f:{status:[],si
   sort:'recent',recent:false,selected:null,zoom:1,pan:{x:0,y:0},stageW:0,job:0,project:1,person:0};
 
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const icon = id => `<svg aria-hidden="true"${EN_ON&&(id==='i-arrow'||id==='i-chevron')?' class="flip"':''}><use href="#${id}"/></svg>`;
 /* the circular avatars are the exported "Icon Avatar" components, used as-is */
 /* The icon and pin files get repainted in place and keep their names,
    so a browser that has seen them once will keep serving the old paint.
@@ -4497,8 +7264,11 @@ function pjMedia(p){
         ?`<video src="${g.src}" poster="${g.poster}" muted loop playsinline autoplay preload="metadata"></video>`
         :`<img src="${g.src}" alt="${esc(g.cap)}" loading="lazy" draggable="false">`}</span>
       <figcaption>${esc(g.cap)}</figcaption></figure>`;
-  const rows=[[rest[0]]]; let k=rest.slice(1);
-  while(k.length){ const n=(k.length===4||k.length===2)?2:(k.length>=3?3:1); rows.push(k.splice(0,n)); }
+  /* renderings run the full width; schemes and animations pair up */
+  const rows=[]; let sm=[];
+  const flush=()=>{ while(sm.length){ rows.push(sm.splice(0,Math.min(2,sm.length))); } };
+  rest.forEach(g=>{ if(g.big||g.video&&false){ flush(); rows.push([g]); } else { sm.push(g); if(sm.length===2) flush(); } });
+  flush();
   return `<section class="wrap pj-grid pj-set">${rows.map(r=>`<div class="row r${r.length}">${r.map(item).join('')}</div>`).join('')}</section>`;
 }
 
@@ -4620,7 +7390,7 @@ function cvHTML(){
    Search — one index over everything the site says
    ============================================================ */
 const normQ = s => String(s||'').normalize('NFKD').replace(/[\u0591-\u05C7]/g,'').toLowerCase();
-const flatText = x => x==null ? '' : typeof x==='string' ? x : Array.isArray(x) ? x.map(flatText).join(' ') : typeof x==='object' ? Object.values(x).map(flatText).join(' ') : String(x);
+const flatText = x => x==null ? '' : typeof x==='string' ? trT(x) : Array.isArray(x) ? x.map(flatText).join(' ') : typeof x==='object' ? Object.values(x).map(flatText).join(' ') : String(x);
 let _sidx=null;
 function searchIndex(){
   if(_sidx) return _sidx;
@@ -4635,6 +7405,7 @@ function searchIndex(){
   o.push({k:'page',type:'עמוד',title:'החזון שלנו',sub:'עקרונות העבודה',text:flatText(typeof VISION_SENT!=='undefined'?VISION_SENT:''),attr:'data-nav="vision"',img:''});
   o.push({k:'page',type:'עמוד',title:'קריירה',sub:'מסלול ההתפתחות והצטרפות למשרד',text:flatText([CAREERS_OPEN,TRACK,AREAS]),attr:'data-nav="join"',img:''});
   o.push({k:'page',type:'עמוד',title:'הצוות',sub:'השותפים והצוות',text:flatText(TEAM_ROLES.map(r=>[r[0],r[1]])),attr:'data-nav="team"',img:''});
+  if(EN_ON) o.forEach(r=>{ r.title=trT(r.title); r.sub=String(r.sub).split(' · ').map(trT).join(' · '); });
   return _sidx=o.map(r=>({...r,hay:normQ(r.title+' '+r.sub+' '+r.text),nt:normQ(r.title)}));
 }
 function searchRun(q){
@@ -4732,7 +7503,7 @@ function renderMenu(){
           ${NAV.map(([label,page],i)=>`<a class="pri" href="#/${page==='projects'?'projects':''}" ${page?`data-nav="${page}"`:'data-soon'} data-pv="${i}"
               style="--i:${i}" ${page===state.page?'aria-current="page"':''}><span class="mn-i">${String(i+1).padStart(2,'0')}</span><span class="mn-t">${label}</span></a>`).join('')}
         </nav>
-        <div class="menu-contact"><span>משרדים בירושלים ובתל אביב</span><span class="mn-lang"><b>HEB</b> / EN</span></div>
+        <div class="menu-contact"><span>משרדים בירושלים ובתל אביב</span><span class="mn-lang">${EN_ON?'<button type="button" data-setlang="he">HEB</button> / <b>EN</b>':'<b>HEB</b> / <button type="button" data-setlang="en">EN</button>'}</span></div>
       </div>
     </div>`;
   const m=document.getElementById('menu');
@@ -5011,7 +7782,7 @@ function pjFull(on){
 const app = document.getElementById('app');
 function render(reveal=true){
   app.innerHTML = (VIEWS[state.page] || homeHTML)();
-  renderMenu();
+  renderMenu(); trTree(app); trTree(document.getElementById('menu'));
   wireMap(); wirePjMap(); wireCarousels(); wireFilm(); wireOpener(); wireIndexPreview(); wireParallax();
   wireHeroNotes(); wirePrinciples(); wireSliders(); wireSearch();
   wireRules(); wireTicker(); fitLabels(); markPrinciples(); wireAutoType();
@@ -6236,10 +9007,10 @@ document.addEventListener('click',e=>{
   if(jump){e.preventDefault();const el=document.getElementById(jump.dataset.jump);
     if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:REDUCED?'auto':'smooth'});return}
 
-  const lang=t.closest('#lang-he,#lang-en');
+  const lang=t.closest('#lang-he,#lang-en,[data-setlang]');
   if(lang){
-    document.getElementById('lang-he').setAttribute('aria-pressed',String(lang.id==='lang-he'));
-    document.getElementById('lang-en').setAttribute('aria-pressed',String(lang.id==='lang-en'));
+    const want=(lang.dataset.setlang||(lang.id==='lang-en'?'en':'he'));
+    if(want!==window.LANG){ try{localStorage.setItem('lang',want)}catch(e){} location.reload(); }
     return;
   }
   const job=t.closest('[data-job]');

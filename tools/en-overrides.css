@@ -1,0 +1,8 @@
+
+/* ---- English (LTR) overrides — appended to the rtlcss mirror of the Hebrew sheet ---- */
+svg.flip{scale:-1 1}
+.link-btn:hover svg{transform:translateX(-4px)}
+.link-btn.back svg{transform:none}
+.link-btn.back:hover svg{transform:translateX(4px)}
+.pcta:hover svg{transform:translateX(-6px)}
+.menu nav a::after,.menu nav a.pri::after{content:"↗"}
