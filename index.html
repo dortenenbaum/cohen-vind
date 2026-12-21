@@ -9071,7 +9071,10 @@ document.addEventListener('click',e=>{
   if(lcl){
     const lm=document.getElementById('gmap')?._lmap;
     if(lm){ const ids=new Set(lcl.dataset.lcl.split(',').map(Number)); const mem=ALL.filter(p=>ids.has(p.id));
-      lm.fitBounds(L.latLngBounds(mem.map(p=>[p.lat,p.lng])),{padding:[90,90],maxZoom:15}); }
+      const bd=L.latLngBounds(mem.map(p=>[p.lat,p.lng]));
+      /* a smooth fly-in toward the cluster; the pins re-cluster when it lands */
+      if(REDUCED) lm.fitBounds(bd,{padding:[90,90],maxZoom:15});
+      else lm.flyToBounds(bd,{padding:[90,90],maxZoom:15,duration:1.25,easeLinearity:.2}); }
     return;
   }
   const cluster=t.closest('[data-cluster]');
