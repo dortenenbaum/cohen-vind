@@ -2689,6 +2689,18 @@ body.map-full .hdr,body.map-full .floats{opacity:0;pointer-events:none;
   .ab-areas{grid-template-columns:1fr}
   .ab-cards{grid-template-columns:1fr}
 }
+
+/* project page: the set at natural proportions, captions under */
+.pj-set .row{align-items:start}
+.pj-set .r1{grid-template-columns:1fr}
+.pj-set img,.pj-set video{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;background:var(--vind-20)}
+.pj-fig{margin:0}
+.pj-fig figcaption{margin-top:12px;font-size:var(--t-micro);color:#74746f;line-height:1.4}
+@media (max-width:900px){.pj-set .r2,.pj-set .r3{grid-template-columns:1fr}}
+.pj-map .pj-lf{position:absolute;inset:0;z-index:1}
+.pj-map .pj-lf.leaflet-container{background:#e1e7ec;font-family:var(--face);outline:0}
+.pj-map .mapzoom,.pj-map .mapfull-btn,.pj-map .mapfull-out{z-index:5}
+.pj-map .lf-pin .pin{pointer-events:none}
 </style>
 
 <svg class="sr" aria-hidden="true"><defs>
@@ -3328,7 +3340,17 @@ const PGAL = {
  11:[['p11/mainstreet','מבט לרחוב ראשי'],['p11/carfree','מבט לכיוון סמטא לדוגמה'],['p11/annex','מבט על'],['p11/location','מיקום הפרויקט']],
  12:[['p12/aerial','מבט על'],['p12/aerial_flood','מבט על - בינוי'],['p12/west','מבט מכיוון מערב'],['p12/east','מבט לחלק המזרחי'],['p12/annex','תכנית בינוי ופיתוח (בשיתוף משרד מנעד)'],['p12/section','בלוק טיפוסי - חתך עקרוני']]
 };
-P.forEach(p=>{ const g=PGAL[p.id]; if(g){ p.gallery=g.map(([f,c])=>({src:`assets/projects/${f}.jpg`,cap:c})); p.img=p.gallery[0].src; } });
+/* extra media: [file, caption, 'v'] — 'v' is a silent looping mp4 (converted from the source gif) with a same-named jpg poster */
+const PEXTRA = {
+ 4:[['p4/exist1','מצב קיים'],['p4/exist2','מצב קיים']],
+ 5:[['p5/park','הפארק המטרופוליני'],['p5/scenarios','תרחיש בינוי (אנימציה)','v'],['p5/design','בלוק בתוך הפרויקט (אנימציה)','v']],
+ 9:[['p9/photo_market','השוק בעיר העתיקה'],['p9/exist1','העיר העתיקה - מצב קיים'],['p9/exist2','העיר העתיקה - מצב קיים'],['p9/g85','מפת העיר: רשת רחובות ומסלולי הליכה'],['p9/g74','מפת העיר: קו הרק"ל, תחנות ואתרים'],['p9/g73','מפת העיר: צירי תחבורה'],['p9/g72','מפת העיר: כיווני תנועה'],['p9/historic','רמלה העתיקה (צילום היסטורי, אוסף Matson, Library of Congress)']],
+ 10:[['p10/anim','תכנון בסביבה א-פורמלית (אנימציה)','v']],
+ 11:[['p11/segment','תמונה למקטע מתכנית'],['p11/segment_aerial','מבט על למקטע מתכנית'],['p11/frontage','מבט לחזית רחוב'],['p11/prog_secondary','פרוגרמה: בלוק משני (אנימציה)','v'],['p11/prog_main','פרוגרמה: בלוק ראשי (אנימציה)','v'],['p11/topography','השתלבות הבינוי בטופוגרפיה (אנימציה)','v']],
+ 12:[['p12/trees_final','בלוק טיפוסי - מערך שטחי חלחול'],['p12/trees_anim','בלוק טיפוסי - מערך שטחי חלחול (אנימציה)','v'],['p12/statutory_hires','חלופה סטטוטורית למבנן עירוני'],['p12/statutory_anim','חלופה סטטוטורית למבנן עירוני (אנימציה)','v'],['p12/connectivity','שיפור הקישוריות ע"י מערך זיקות הנאה (אנימציה)','v'],['p12/sea_road','פיצול דרך הים (אנימציה)','v']]
+};
+Object.keys(PEXTRA).forEach(k=>{ PGAL[k]=(PGAL[k]||[]).concat(PEXTRA[k]); });
+P.forEach(p=>{ const g=PGAL[p.id]; if(g){ p.gallery=g.map(([f,c,v])=>v?({src:`assets/projects/${f}.mp4`,poster:`assets/projects/${f}.jpg`,cap:c,video:true}):({src:`assets/projects/${f}.jpg`,cap:c})); p.img=p.gallery[0].src; } });
 
 
 /* Three sample projects so the site reads as fifteen. They are placeholders — not the firm's work — and
@@ -3882,7 +3904,7 @@ function spec(p){
 }
 /* the panel's picture set: the project's own plate first, then the rest of what we have. Placeholders
    until each project carries its own set — the gallery itself is real. */
-const panelImgs = p => { if(p.gallery) return p.gallery.map(x=>x.src);  const i=Math.max(0,IMGS.indexOf(p.img)); return [...new Set([p.img,IMGS[(i+1)%IMGS.length],IMGS[(i+3)%IMGS.length],IMGS[(i+5)%IMGS.length]])]; };
+const panelImgs = p => { if(p.gallery) return p.gallery.map(x=>x.poster||x.src);  const i=Math.max(0,IMGS.indexOf(p.img)); return [...new Set([p.img,IMGS[(i+1)%IMGS.length],IMGS[(i+3)%IMGS.length],IMGS[(i+5)%IMGS.length]])]; };
 const nearTo = p => ALL.filter(q=>q.id!==p.id).map(q=>({q,d:Math.hypot((q.lat-p.lat)*1.1,(q.lng-p.lng))})).sort((a,b)=>a.d-b.d).slice(0,3).map(o=>o.q);
 function pGallery(p){
   const im=panelImgs(p);
@@ -4372,17 +4394,9 @@ function newsHTML(){
 const PJ_ZX = 3.4;
 const PJ_ZY = PJ_ZX * (MAPFIT.h/MAPFIT.w) / (620/1040);
 function pjMap(p){
-  const c=toPx(p);
-  /* the same three controls the big map carries, on a frame that holds one
-     pin: the stage scales about its centre, which is where the pin is, so
-     closing in on the project never moves it off the middle */
-  return `<div class="pj-map" id="pj-map">
-    <div class="pj-stage">
-      <img class="base" src="assets/map_base_clean.jpg" alt="" loading="lazy"
-        style="left:${(50-c.x*PJ_ZX).toFixed(2)}%;top:${(50-c.y*PJ_ZY).toFixed(2)}%">
-      <button class="pin" style="left:50%;top:50%"
-        aria-label="${esc(p.title)}, ${esc(p.place)}"><img src="${pinSrc(p)}" alt=""></button>
-    </div>
+  /* same styled map as the home page (vector base + orange pin), centred on the project's real position */
+  return `<div class="pj-map" id="pj-map" data-lat="${p.lat}" data-lng="${p.lng}">
+    <div class="pj-lf" id="pj-lf"></div>
     <div class="mapzoom">
       <button data-pjzoom="1" aria-label="התקרבות">+</button>
       <button data-pjzoom="-1" aria-label="התרחקות">−</button>
@@ -4390,6 +4404,46 @@ function pjMap(p){
     <button class="mapfull-btn" data-pjfull aria-label="הגדלת המפה למסך מלא">${icon('i-expand')}</button>
     <button class="mapfull-out" data-pjfull aria-label="יציאה ממסך מלא"><span></span></button>
   </div>`;
+}
+function wirePjMap(){
+  const box=document.getElementById('pj-map'); if(!box) return;
+  const host=document.getElementById('pj-lf');
+  const lat=+box.dataset.lat, lng=+box.dataset.lng;
+  loadLeaflet().then(()=>{
+    if(!host.isConnected) return;
+    const pr=ALL.find(x=>Math.abs(x.lat-lat)<1e-6&&Math.abs(x.lng-lng)<1e-6)||{title:'',place:''};
+    const map=L.map(host,{zoomControl:false,attributionControl:false,zoomSnap:.5,minZoom:7,maxZoom:17,
+      maxBounds:[[27.8,32.0],[35.0,39.5]],maxBoundsViscosity:1,scrollWheelZoom:false,worldCopyJump:false});
+    host._lmap=map; box._lmap=map;
+    const cv=L.canvas({padding:.5}); const vec=L.layerGroup().addTo(map);
+    fetch('assets/map/israel.json').then(r=>r.json()).then(D=>{
+      const add=(arr,style)=>arr.forEach(f=>L.geoJSON({type:'Feature',geometry:f.g},{renderer:cv,interactive:false,style:()=>style}).addTo(vec));
+      add(D.land,{fillColor:'#fcfcfa',fillOpacity:1,stroke:true,color:'#bfc5c9',weight:1});
+      add(D.urban,{fillColor:'#e9e7e1',fillOpacity:1,stroke:false});
+      add(D.lakes,{fillColor:'#e1e7ec',fillOpacity:1,stroke:true,color:'#cdd4d9',weight:.6});
+      add(D.rivers,{color:'#d3dce2',weight:1,fill:false});
+      const roads=D.roads.filter(f=>!/Ferry/.test(f.t.type||''));
+      add(roads.filter(f=>!/Major/.test(f.t.type||'')),{color:'#dcdbd5',weight:1,fill:false});
+      add(roads.filter(f=>/Major/.test(f.t.type||'')),{color:'#c9c8c2',weight:2.7,fill:false});
+      add(roads.filter(f=>/Major/.test(f.t.type||'')),{color:'#ffffff',weight:1.4,fill:false});
+      add(D.borders,{color:'#aeaea9',weight:1,dashArray:'3 5',fill:false});
+    }).catch(()=>{});
+    const base=L.tileLayer(TILES,{subdomains:'abcd',maxZoom:19,className:'lf-base'}).addTo(map);
+    let tiled=false; base.on('tileload',()=>{ if(!tiled){ tiled=true; map.removeLayer(vec); } });
+    L.tileLayer(TILES_LBL,{subdomains:'abcd',maxZoom:19,minZoom:12,className:'lf-lbl'}).addTo(map);
+    const lbl=L.layerGroup().addTo(map);
+    MAP_LABELS.forEach(([n,la,lo])=>{
+      const water=n.startsWith('ים')||n.startsWith('הים');
+      L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'lf-city'+(water?' water':''),html:`<span>${n}</span>`,iconSize:[0,0]})}).addTo(lbl);
+    });
+    map.on('zoomend',()=>{ map.getContainer().classList.toggle('lf-zoomed',map.getZoom()>=11.5); });
+    const q=ALL.find(x=>x.lat===lat&&x.lng===lng)||pr;
+    L.marker([lat,lng],{keyboard:false,icon:L.divIcon({className:'lf-pin',iconSize:[0,0],
+      html:`<button class="pin" tabindex="-1" aria-label="${esc(q.title||'')}"><img src="${pinSrc(q,true)}" alt="" draggable="false"></button>`})}).addTo(map);
+    map.setView([lat,lng],11);
+    setTimeout(()=>map.invalidateSize(),50);
+    box._pjCenter=()=>map.setView([lat,lng],map.getZoom());
+  }).catch(()=>{});
 }
 
 /* Six annotations over the project's photograph, in the reference's manner:
@@ -4416,12 +4470,25 @@ const heroNotesHTML = () => !HERO_NOTES.length ? '' : `<div class="hnotes" id="h
   </button>`).join('')}
 </div>`;
 
+/* The project's own pictures, once each: the first is the opener, the rest are laid out by how many
+   there are — one large, then rows of two or three. Drawings keep their own proportions (no crop) and
+   carry their caption; animations play silently in place. Nothing is repeated to fill a row. */
+function pjMedia(p){
+  const rest=(p.gallery||[]).slice(1);
+  if(!rest.length) return '';
+  const item=g=>`<figure class="pj-fig rv">
+      <span class="rv-img" style="display:block">${g.video
+        ?`<video src="${g.src}" poster="${g.poster}" muted loop playsinline autoplay preload="metadata"></video>`
+        :`<img src="${g.src}" alt="${esc(g.cap)}" loading="lazy" draggable="false">`}</span>
+      <figcaption>${esc(g.cap)}</figcaption></figure>`;
+  const rows=[[rest[0]]]; let k=rest.slice(1);
+  while(k.length){ const n=(k.length===4||k.length===2)?2:(k.length>=3?3:1); rows.push(k.splice(0,n)); }
+  return `<section class="wrap pj-grid pj-set">${rows.map(r=>`<div class="row r${r.length}">${r.map(item).join('')}</div>`).join('')}</section>`;
+}
+
 function projectHTML(){
   const p = P.find(x=>x.id===state.project) || P[0];
   const others = P.filter(x=>x.id!==p.id).slice(0,5);
-  const row = (cls,imgs)=>`<div class="row ${cls}">${imgs.map(src=>`<span class="rv-img" style="display:block"><img src="${src}" alt="" loading="lazy"></span>`).join('')}</div>`;
-  const G=p.gallery?p.gallery.map(x=>x.src):[p.img,'assets/pr3.jpg','assets/pr4.jpg','assets/pr6.jpg','assets/pr1.jpg','assets/pr5.jpg'];
-  const A=[0,1,2,3,4,5].map(i=>G[i%G.length]);
 
   return `
   <div class="opener" id="opener">
@@ -4468,18 +4535,7 @@ function projectHTML(){
     </div>
   </section>
 
-  <figure class="pj-band rv rv-img">
-    <img src="${A[1]}" alt="" loading="lazy" draggable="false" data-par="9">
-  </figure>
-
-  <section class="wrap pj-grid">
-    ${row('', [A[2]])}
-    ${row('r2',[A[3],A[4]])}
-    ${row('r3',[A[5],A[0],A[1]])}
-    ${row('r633',[A[2],A[3],A[4]])}
-    ${row('r4',[A[5],A[0],A[1],A[2]])}
-    ${row('r83',[A[3],A[4]])}
-  </section>
+  ${pjMedia(p)}
 
   <div class="wrap rule-wrap"><div class="rule rv"></div></div>
 
@@ -4923,21 +4979,16 @@ function selectProject(id){
    opens out, and can take the whole screen. It borrows the big map's
    controls and its full-screen body class, which is what hides the bar.
    --------------------------------------------------------------------- */
-let pjZ=1;
-function pjApply(){
-  const st=document.querySelector('#pj-map .pj-stage'); if(!st) return;
-  st.style.transform=`scale(${pjZ})`;
-  st.style.setProperty('--pjz',(1/pjZ).toFixed(4));
-}
 function pjZoom(d){
-  pjZ=Math.min(4,Math.max(1,+(pjZ+d*0.6).toFixed(2)));
-  pjApply();
+  const m=document.getElementById('pj-map')?._lmap; if(!m) return;
+  d>0?m.zoomIn():m.zoomOut();
 }
 function pjFull(on){
   const box=document.getElementById('pj-map'); if(!box) return;
   if(on===undefined) on=!box.classList.contains('full');
   box.classList.toggle('full',on);
   document.body.classList.toggle('map-full',on);
+  const m=box._lmap; if(m) setTimeout(()=>{ m.invalidateSize(); box._pjCenter&&box._pjCenter(); },60);
 }
 
 /* ---------- render / routing ---------- */
@@ -4945,7 +4996,7 @@ const app = document.getElementById('app');
 function render(reveal=true){
   app.innerHTML = (VIEWS[state.page] || homeHTML)();
   renderMenu();
-  wireMap(); wireCarousels(); wireFilm(); wireOpener(); wireIndexPreview(); wireParallax();
+  wireMap(); wirePjMap(); wireCarousels(); wireFilm(); wireOpener(); wireIndexPreview(); wireParallax();
   wireHeroNotes(); wirePrinciples(); wireSliders(); wireSearch();
   wireRules(); wireTicker(); fitLabels(); markPrinciples(); wireAutoType();
   if(reveal) initReveal();
@@ -5574,7 +5625,7 @@ function go(page,view,pre){
   closeMenu();
   behindCurtain(()=>{
     state.page=page; state.selected=null;
-    pjZ=1; document.body.classList.remove('map-full');
+    document.body.classList.remove('map-full');
     if(page==='projects'){                  /* the whole set, as a gallery unless asked for otherwise */
       state.view=view||'grid'; state.plan='all'; state.sort='recent'; state.recent=false; state.col=null; state.dir=1;
       state.f={status:[],size:[],domain:[],region:[]};
