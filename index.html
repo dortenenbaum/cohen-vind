@@ -5428,7 +5428,7 @@ svg.flip{scale:-1 1}
 .pcta:hover svg{transform:translateX(-6px)}
 .menu nav a::after,.menu nav a.pri::after{content:"↗"}
 </style><!--EN-CSS-END-->
-<script>(function(){var l="he";try{var q=location.search.match(/lang=(en|he)/);if(q)localStorage.setItem("lang",q[1]);l=localStorage.getItem("lang")==="en"?"en":"he"}catch(e){}
+<script>(function(){var l="he";var q=location.search.match(/lang=(en|he)/);if(q){l=q[1];window.name="lang="+l}else{var w=String(window.name).match(/^lang=(en|he)$/);if(w)l=w[1]}try{if(q)localStorage.setItem("lang",q[1]);else if(!w){var ls=localStorage.getItem("lang");if(ls==="en"||ls==="he")l=ls}}catch(e){}
 var d=document.documentElement;d.lang=l;d.dir=l==="en"?"ltr":"rtl";window.LANG=l;
 document.getElementById("css-en").disabled=(l!=="en");if(l==="en"){document.getElementById("css-he").disabled=true;document.write('<script src="assets/i18n/en.js"><\/script>')}})();</script>
 
@@ -9010,7 +9010,7 @@ document.addEventListener('click',e=>{
   const lang=t.closest('#lang-he,#lang-en,[data-setlang]');
   if(lang){
     const want=(lang.dataset.setlang||(lang.id==='lang-en'?'en':'he'));
-    if(want!==window.LANG){ try{localStorage.setItem('lang',want)}catch(e){} location.reload(); }
+    if(want!==window.LANG){ window.name='lang='+want; try{localStorage.setItem('lang',want)}catch(e){} location.reload(); }
     return;
   }
   const job=t.closest('[data-job]');
