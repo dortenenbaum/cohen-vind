@@ -6723,7 +6723,7 @@ function homeHTML(){
       <div class="crsl-win"><div class="carousel">
         ${CAROUSEL.map((c,i)=>`<a class="cslide rv" href="#/project" data-project="${c.p.id}">
           <span class="csl-num" aria-hidden="true">${i+1}/${CAROUSEL.length}</span>
-          <div class="shot rv-img"><img src="${c.img}" alt="${esc(c.p.title)}" decoding="async" draggable="false">
+          <div class="shot rv-img"><img src="${c.p.img||c.img}" alt="${esc(c.p.title)}" decoding="async" draggable="false">
             ${marks(c.p,'shot-marks')}
           </div>
           <div class="meta">
