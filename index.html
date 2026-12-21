@@ -3351,6 +3351,21 @@ const PEXTRA = {
  12:[['p12/trees_final','בלוק טיפוסי - מערך שטחי חלחול'],['p12/trees_anim','בלוק טיפוסי - מערך שטחי חלחול (אנימציה)','v'],['p12/statutory_hires','חלופה סטטוטורית למבנן עירוני'],['p12/statutory_anim','חלופה סטטוטורית למבנן עירוני (אנימציה)','v'],['p12/connectivity','שיפור הקישוריות ע"י מערך זיקות הנאה (אנימציה)','v'],['p12/sea_road','פיצול דרך הים (אנימציה)','v']]
 };
 Object.keys(PEXTRA).forEach(k=>{ PGAL[k]=(PGAL[k]||[]).concat(PEXTRA[k]); });
+/* The story of a project page: the hero is the best visualisation; after the text come the existing situation and
+   the diagrams (principles, skeleton, programme, animations), and only then the other visualisations. */
+const PORDER = {
+ 1:['view','landuse','skeleton','anim','aerial','street','plaza'],
+ 4:['aerial1','exist1','exist2','vision','principles','skeleton','aerial2','street'],
+ 5:['view02','park','aerial1','design','scenarios','logistics'],
+ 7:['v3','v1','v2'], 8:['v3','v1','v2'],
+ 9:['market_after','exist1','exist2','photo_market','street','historic','g85','g74','g73','g72','schemes','axes','squares','block','convent_before','convent_after','market_before','aerial'],
+ 10:['photo','roadplan','anim'],
+ 11:['frontage','location','annex','segment','prog_main','prog_secondary','topography','wind','carfree_anim','mainstreet','carfree','segment_aerial'],
+ 12:['west','annex','section','sea_road','connectivity','statutory_hires','statutory_anim','trees_final','trees_anim','aerial','aerial_flood','east']
+};
+Object.keys(PORDER).forEach(k=>{ const o=PORDER[k], g=PGAL[k]; if(!g) return;
+  const idx=f=>{ const i=o.indexOf(f[0].split('/')[1]); return i<0?99:i; };
+  PGAL[k]=g.map((x,i)=>[x,i]).sort((a,b)=>idx(a[0])-idx(b[0])||a[1]-b[1]).map(x=>x[0]); });
 P.forEach(p=>{ const g=PGAL[p.id]; if(g){ p.gallery=g.map(([f,c,v])=>v?({src:`assets/projects/${f}.mp4`,poster:`assets/projects/${f}.jpg`,cap:c,video:true}):({src:`assets/projects/${f}.jpg`,cap:c})); p.img=p.gallery[0].src; } });
 
 
