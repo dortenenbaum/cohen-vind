@@ -6162,7 +6162,7 @@ const DEMO = [
  {plan:'exec',domain:'infra',size:'S',status:'building',region:'north',lat:32.55,lng:35.13,tall:false}
 ].map((r,i)=>({id:100+i,demo:true,year:2026,title:'פרויקט לדוגמא '+(i+1),place:'טקסט כאן',
   units:0,client:'טקסט כאן',img:IMGS[(i+2)%IMGS.length],prog:[],partners:[],team:'',desc:[],blurb:'טקסט כאן',...r}));
-const ALL = [...P,...DEMO];
+const ALL = [...P];
 
 /* "אושר ב-12.2025" says more than "מאושר"; fall back to the plain label */
 const statusText = p => (p.statusNote && /\d/.test(p.statusNote)) ? p.statusNote : STATUS[p.status].label;
